@@ -1149,6 +1149,12 @@ export default function App() {
   const [showVoiceModal, setShowVoiceModal] = useState(false);
   const [availableVoices, setAvailableVoices] = useState([]);
   const [timeLeftSec, setTimeLeftSec] = useState(() => (save.profile.dailyTimeLimitMin || 15) * 60);
+  const [parentToast, setParentToast] = useState('');
+
+  const triggerParentToast = useCallback((msg) => {
+    setParentToast(msg);
+    setTimeout(() => setParentToast((cur) => (cur === msg ? '' : cur)), 3200);
+  }, []);
 
   const lang = save.profile.language || 'zh-HK';
   const t = useCallback((zh, en) => (lang === 'zh-HK' ? zh : en), [lang]);
@@ -1506,6 +1512,16 @@ export default function App() {
               <h2 className="font-black text-xl">👨‍👩‍👧 {t('家長專區與素材測試台', 'Parent Zone & Asset Tester')}</h2>
               <button onClick={() => setView('home')} className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm">{t('返回主頁', 'Back')}</button>
             </div>
+            {parentToast && (
+              <div className="px-4 py-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#4E7A56] text-[#3B6443] font-extrabold text-sm shadow-xs">
+                {parentToast}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2 text-xs font-extrabold">
+              <span className="px-3 py-1.5 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-[#8A6216]">🪙 {t(`目前扭蛋幣：${save.economy.gachaCoins}`, `Coins: ${save.economy.gachaCoins}`)}</span>
+              <span className="px-3 py-1.5 rounded-full bg-[#EBF5ED] border border-[#C8DEC9] text-[#4E7A56]">👕 {t(`已解鎖服飾：${save.wardrobe.ownedIds.length} / 25`, `Unlocked: ${save.wardrobe.ownedIds.length}/25`)}</span>
+              <span className="px-3 py-1.5 rounded-full bg-[#FAF7F0] border border-[#E6DFD1] text-[#6E5D4D]">🖼️ {t(`暫存試穿圖：${Object.keys(customImages).length} 張`, `Temp PNGs: ${Object.keys(customImages).length}`)}</span>
+            </div>
             <div className="space-y-2">
               <h3 className="font-extrabold text-sm text-[#6E5D4D]">{t('四則運算開關', 'Math Operations')}</h3>
               <div className="flex flex-wrap gap-2">
@@ -1517,23 +1533,69 @@ export default function App() {
             <div className="space-y-2">
               <h3 className="font-extrabold text-sm text-[#6E5D4D]">{t('快速測試工具', 'Quick Demo Tools')}</h3>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => setSave((prev) => ({ ...prev, economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 } }))} className="px-4 py-2 rounded-xl bg-[#F4B841] font-extrabold text-sm">+5 扭蛋幣</button>
-                <button onClick={() => setSave((prev) => ({ ...prev, wardrobe: { ...prev.wardrobe, ownedIds: WARDROBE_CATALOG.map((c) => c.id) } }))} className="px-4 py-2 rounded-xl bg-[#4E7A56] text-white font-extrabold text-sm">一鍵解鎖全 25 件服飾</button>
-                <button onClick={() => setSave(createInitialSave())} className="px-4 py-2 rounded-xl bg-[#FCE8E6] text-[#B83B2E] font-extrabold text-sm">重置全部進度</button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    const nextCoins = save.economy.gachaCoins + 5;
+                    setSave((prev) => ({ ...prev, economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 } }));
+                    triggerParentToast(t(`✅ 已增加 5 個扭蛋幣！（目前共有 ${nextCoins} 個）`, `✅ +5 Gacha Coins! (Total: ${nextCoins})`));
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#F4B841] hover:bg-[#E5A72F] active:scale-95 transition font-extrabold text-sm cursor-pointer"
+                >
+                  +5 扭蛋幣
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    setSave((prev) => ({ ...prev, wardrobe: { ...prev.wardrobe, ownedIds: WARDROBE_CATALOG.map((c) => c.id) } }));
+                    triggerParentToast(t('✅ 已解鎖全部 25 件服飾！而家可以返去「衣櫃換裝」試穿！', '✅ All 25 outfits unlocked! Go to Wardrobe to try them on!'));
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
+                >
+                  一鍵解鎖全 25 件服飾
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playClick();
+                    try { localStorage.removeItem(SAVE_KEY); } catch {}
+                    setSave(createInitialSave());
+                    setCustomImages({});
+                    triggerParentToast(t('🔄 已重置全部遊戲進度、扭蛋幣同暫存試穿圖！', '🔄 All progress, coins & uploaded test images reset!'));
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#FCE8E6] hover:bg-[#F9D6D2] active:scale-95 transition text-[#B83B2E] font-extrabold text-sm cursor-pointer"
+                >
+                  重置全部進度
+                </button>
               </div>
             </div>
             <div className="space-y-3 pt-2 border-t border-dashed border-[#E6DFD1]">
-              <h3 className="font-extrabold text-base flex items-center gap-2"><Upload className="w-4 h-4 text-[#4E7A56]" />{t('Nano Banana 2 透明 PNG 疊圖試穿測試', 'Custom PNG Layer Tester')}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-extrabold text-base flex items-center gap-2"><Upload className="w-4 h-4 text-[#4E7A56]" />{t('Nano Banana 2 透明 PNG 疊圖試穿測試', 'Custom PNG Layer Tester')}</h3>
+                {Object.keys(customImages).length > 0 && (
+                  <button
+                    onClick={() => {
+                      setCustomImages({});
+                      triggerParentToast(t('🧹 已清除所有暫存試穿圖片！', '🧹 Cleared all temporary test PNGs!'));
+                    }}
+                    className="px-3 py-1 rounded-xl bg-[#FAF7F0] border border-[#E6DFD1] text-xs font-extrabold text-[#B83B2E]"
+                  >
+                    {t('清除暫存試穿圖', 'Clear Temp PNGs')}
+                  </button>
+                )}
+              </div>
+              <div className="flex justify-center py-2 rounded-2xl bg-[#F1F8EE] border border-[#D7E8D2]">
+                <CharacterAvatar equipped={save.wardrobe.equipped} customImages={customImages} size={150} />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
                 <label className="p-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#C8DEC9] flex items-center justify-between cursor-pointer text-xs font-extrabold">
                   <span>🧍 基準素體 (char_base)</span>
-                  <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => handlePngUpload('char_base', e.target.files?.[0])} />
+                  <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => { handlePngUpload('char_base', e.target.files?.[0]); e.target.value = ''; triggerParentToast(t('✅ 已載入基準素體預覽！', '✅ Base sprite preview loaded!')); }} />
                   <span className="px-2 py-1 rounded-lg bg-white text-[#4E7A56]">{customImages.char_base ? '已上傳 ✓' : '上傳'}</span>
                 </label>
                 {WARDROBE_CATALOG.map((item) => (
                   <label key={item.id} className="p-3 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-between cursor-pointer text-xs font-bold">
                     <span className="truncate pr-2">{item.nameZh}</span>
-                    <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => handlePngUpload(item.id, e.target.files?.[0])} />
+                    <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => { handlePngUpload(item.id, e.target.files?.[0]); e.target.value = ''; triggerParentToast(t(`✅ 已載入「${item.nameZh}」預覽！`, `✅ Loaded ${item.nameEn}!`)); }} />
                     <span className="px-2 py-1 rounded-lg bg-white border border-[#E6DFD1] text-[#4E7A56] shrink-0">{customImages[item.id] ? '已上傳 ✓' : '上傳'}</span>
                   </label>
                 ))}
