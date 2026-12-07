@@ -1,0 +1,1618 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  Volume2,
+  VolumeX,
+  Settings,
+  Sparkles,
+  Shirt,
+  Gift,
+  ArrowLeft,
+  X,
+  Lock,
+  Clock,
+  Flame,
+  Eye,
+  RotateCw,
+  Upload,
+  Play,
+  Music,
+  Mic,
+  ChevronRight,
+  Layers
+} from 'lucide-react';
+
+const SAVE_KEY = 'forest_math_fun_save_v1';
+
+const BLOCK_COLORS = {
+  1: { bg: '#F3EFE6', border: '#D4C8B4', text: '#4A3B2C' },
+  2: { bg: '#F08A8A', border: '#D16666', text: '#FFFFFF' },
+  3: { bg: '#8CC272', border: '#6EA355', text: '#FFFFFF' },
+  4: { bg: '#9E7CC1', border: '#7F5CA3', text: '#FFFFFF' },
+  5: { bg: '#F4C063', border: '#D9A043', text: '#4A3B2C' },
+  6: { bg: '#4AA88D', border: '#34876F', text: '#FFFFFF' },
+  7: { bg: '#5E7C99', border: '#46617B', text: '#FFFFFF' },
+  8: { bg: '#D68945', border: '#B56D2E', text: '#FFFFFF' },
+  9: { bg: '#7E65A8', border: '#614A8A', text: '#FFFFFF' },
+};
+
+const AGE_TIERS = [
+  { id: 'tier_3_4', shortZh: '萌芽 (3–4歲)', labelEn: 'Sprout (3-4y)' },
+  { id: 'tier_5_6', shortZh: '建構 (5–6歲)', labelEn: 'Builder (5-6y)' },
+  { id: 'tier_7_8', shortZh: '飛躍 (7–8歲)', labelEn: 'Explorer (7-8y)' },
+];
+
+const SLOTS = [
+  { id: 'hat', labelZh: '帽飾', labelEn: 'Hat', icon: '🧢' },
+  { id: 'top', labelZh: '上衫', labelEn: 'Top', icon: '👕' },
+  { id: 'bottom', labelZh: '下裝', labelEn: 'Bottom', icon: '🩳' },
+  { id: 'socks', labelZh: '襪子', labelEn: 'Socks', icon: '🧦' },
+  { id: 'shoes', labelZh: '鞋子', labelEn: 'Shoes', icon: '👟' },
+];
+
+const OUTFIT_SETS = [
+  { id: 'dino', nameZh: '森林恐龍套裝', nameEn: 'Forest Dino Set', emoji: '🦖' },
+  { id: 'sport', nameZh: '活力運動套裝', nameEn: 'Sport Star Set', emoji: '⚽' },
+  { id: 'cat', nameZh: '軟萌貓仔套裝', nameEn: 'Cute Kitty Set', emoji: '🐱' },
+  { id: 'martial', nameZh: '小勇者武道服', nameEn: 'Martial Arts Set', emoji: '🥋' },
+  { id: 'princess', nameZh: '森靈小公主套裝', nameEn: 'Forest Princess Set', emoji: '👑' },
+];
+
+const WARDROBE_CATALOG = [
+  { id: 'dino_hat', setId: 'dino', slot: 'hat', nameZh: '恐龍連帽頭套', nameEn: 'Dino Hood' },
+  { id: 'dino_top', setId: 'dino', slot: 'top', nameZh: '恐龍爪印衛衣', nameEn: 'Dino Sweatshirt' },
+  { id: 'dino_bottom', setId: 'dino', slot: 'bottom', nameZh: '恐龍鱗紋連尾短褲', nameEn: 'Dino Tail Shorts' },
+  { id: 'dino_socks', setId: 'dino', slot: 'socks', nameZh: '淺黃綠波點中筒襪', nameEn: 'Dino Dot Socks' },
+  { id: 'dino_shoes', setId: 'dino', slot: 'shoes', nameZh: '恐龍白爪波鞋', nameEn: 'Dino Claw Sneakers' },
+
+  { id: 'sport_hat', setId: 'sport', slot: 'hat', nameZh: '森林綠白邊棒球帽', nameEn: 'Forest Cap' },
+  { id: 'sport_top', setId: 'sport', slot: 'top', nameZh: '活力橘白10號球衣', nameEn: 'No.10 Jersey' },
+  { id: 'sport_bottom', setId: 'sport', slot: 'bottom', nameZh: '深藍白邊運動短褲', nameEn: 'Sport Shorts' },
+  { id: 'sport_socks', setId: 'sport', slot: 'socks', nameZh: '雙紅間條運動襪', nameEn: 'Striped Sport Socks' },
+  { id: 'sport_shoes', setId: 'sport', slot: 'shoes', nameZh: '紅白氣墊輕跑鞋', nameEn: 'Red Runners' },
+
+  { id: 'cat_hat', setId: 'cat', slot: 'hat', nameZh: '奶油貓耳貝雷帽', nameEn: 'Cat Ear Beret' },
+  { id: 'cat_top', setId: 'cat', slot: 'top', nameZh: '粉白金鈴針織衫', nameEn: 'Kitty Bell Sweater' },
+  { id: 'cat_bottom', setId: 'cat', slot: 'bottom', nameZh: '焦糖微蓬連尾短褲', nameEn: 'Cat Tail Shorts' },
+  { id: 'cat_socks', setId: 'cat', slot: 'socks', nameZh: '灰虎斑條紋中筒襪', nameEn: 'Tabby Socks' },
+  { id: 'cat_shoes', setId: 'cat', slot: 'shoes', nameZh: '淺棕貓咪搭扣小鞋', nameEn: 'Kitty Strap Shoes' },
+
+  { id: 'martial_hat', setId: 'martial', slot: 'hat', nameZh: '「勇」字武道頭帶', nameEn: 'Brave Headband' },
+  { id: 'martial_top', setId: 'martial', slot: 'top', nameZh: '純白黑帶武道上衣', nameEn: 'Black Belt Gi Top' },
+  { id: 'martial_bottom', setId: 'martial', slot: 'bottom', nameZh: '純白綁腳武道長褲', nameEn: 'Martial Pants' },
+  { id: 'martial_socks', setId: 'martial', slot: 'socks', nameZh: '純白傳統武道短襪', nameEn: 'White Dojo Socks' },
+  { id: 'martial_shoes', setId: 'martial', slot: 'shoes', nameZh: '黑面白底布功夫鞋', nameEn: 'Kung-Fu Shoes' },
+
+  { id: 'princess_hat', setId: 'princess', slot: 'hat', nameZh: '玫瑰金葉片小皇冠', nameEn: 'Leaf Tiara Crown' },
+  { id: 'princess_top', setId: 'princess', slot: 'top', nameZh: '櫻花粉泡泡袖上衣', nameEn: 'Puff Sleeve Blouse' },
+  { id: 'princess_bottom', setId: 'princess', slot: 'bottom', nameZh: '粉白雙層蓬蓬紗裙', nameEn: 'Tulle Skirt' },
+  { id: 'princess_socks', setId: 'princess', slot: 'socks', nameZh: '荷葉蕾絲花邊白襪', nameEn: 'Lace Ruffle Socks' },
+  { id: 'princess_shoes', setId: 'princess', slot: 'shoes', nameZh: '淡粉蝴蝶結瑪麗珍鞋', nameEn: 'Bow Mary-Janes' },
+];
+
+const GAME_ISLANDS = [
+  { id: 'size_compare', icon: '🧸', titleZh: '大小比較', titleEn: 'Big & Small', descZh: '分辨大大個與細細個', descEn: 'Compare big vs small', badgeZh: '啟蒙感知', tiers: ['tier_3_4'] },
+  { id: 'spatial_hide', icon: '🐱', titleZh: '空間躲貓貓', titleEn: 'Spatial Hide & Seek', descZh: '上面・下面・盒入面', descEn: 'On, under & inside', badgeZh: '空間方位', tiers: ['tier_3_4'] },
+  { id: 'more_less', icon: '🍎', titleZh: '多與少對比', titleEn: 'More or Less', descZh: '一眼比較邊碟生果多', descEn: 'Compare quantities', badgeZh: '數量直覺', tiers: ['tier_3_4'] },
+  { id: 'color_sort', icon: '🧺', titleZh: '顏色分類配對', titleEn: 'Color Sorting', descZh: '幫生果搵返同色籃仔', descEn: 'Match same colors', badgeZh: '邏輯分類', tiers: ['tier_3_4'] },
+  { id: 'subitizing', icon: '🍓', titleZh: '瞬間識數森林', titleEn: 'Subitizing Forest', descZh: '一眼認出數量・數線感', descEn: 'Instant dot counting', badgeZh: '數感啟蒙', tiers: ['tier_3_4', 'tier_5_6'] },
+  { id: 'bridge_ten', icon: '🌉', titleZh: '合十積木斷橋', titleEn: 'Make-10 Bridge', descZh: '切開與拼合・湊十法', descEn: 'Split & build to 10', badgeZh: '加減湊十', tiers: ['tier_3_4', 'tier_5_6'] },
+  { id: 'balance_scale', icon: '⚖️', titleZh: '物理邏輯天秤', titleEn: 'Logic Balance Scale', descZh: '等號平衡・果實代換', descEn: 'Equation balance', badgeZh: '等號邏輯', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'spatial_workshop', icon: '🦋', titleZh: '空間拼砌工坊', titleEn: 'Spatial Workshop', descZh: '旋轉剪影・鏡像・立體積木', descEn: 'Rotate, symmetry & 3D', badgeZh: '幾何空間', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'rhythm_train', icon: '🚂', titleZh: '節奏規律火車', titleEn: 'Rhythm Train', descZh: '音樂節拍規律・積木樓梯', descEn: 'Audio & number patterns', badgeZh: '規律推理', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'place_value', icon: '🧱', titleZh: '百十個位值積木', titleEn: 'Place Value Blocks', descZh: '十格條・滿十進一拆解', descEn: 'Tens & ones blocks', badgeZh: '進退位加減', tiers: ['tier_5_6', 'tier_7_8'] },
+  { id: 'array_grid', icon: '🌻', titleZh: '面積方格陣乘除', titleEn: 'Array Mul & Div', descZh: '行列面積意義・免死背', descEn: 'Visual multiply & divide', badgeZh: '乘除原理', tiers: ['tier_7_8'] },
+  { id: 'creator_treehouse', icon: '🎨', titleZh: '小小出題家樹屋', titleEn: 'Creator Treehouse', descZh: '自己設計謎題考爸爸媽媽', descEn: 'Design puzzles for parents', badgeZh: '創造者模式', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+];
+
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+const getTodayStr = () => new Date().toISOString().slice(0, 10);
+
+class SoundFX {
+  constructor() { this.ctx = null; }
+  ensureCtx() {
+    if (!this.ctx && typeof window !== 'undefined') {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  }
+  playTone(freq, type = 'sine', duration = 0.15, delay = 0, vol = 0.22) {
+    try {
+      this.ensureCtx();
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(this.ctx.currentTime + delay);
+      osc.stop(this.ctx.currentTime + delay + duration);
+    } catch {}
+  }
+  playClick() { this.playTone(520, 'sine', 0.08, 0, 0.15); }
+  playCorrect() {
+    this.playTone(523.25, 'triangle', 0.14, 0, 0.25);
+    this.playTone(659.25, 'triangle', 0.14, 0.1, 0.25);
+    this.playTone(783.99, 'triangle', 0.25, 0.2, 0.28);
+  }
+  playWrong() {
+    this.playTone(260, 'sine', 0.18, 0, 0.18);
+    this.playTone(220, 'sine', 0.22, 0.14, 0.18);
+  }
+  playGachaSpin() {
+    [330, 392, 440, 494, 523, 587, 659].forEach((f, i) => this.playTone(f, 'triangle', 0.1, i * 0.08, 0.2));
+  }
+  playGachaPop() {
+    this.playTone(587.33, 'triangle', 0.15, 0, 0.28);
+    this.playTone(880, 'triangle', 0.35, 0.12, 0.3);
+  }
+  playInstrument(kind) {
+    if (kind === 'dong') this.playTone(150, 'sine', 0.22, 0, 0.35);
+    else if (kind === 'pa') this.playTone(420, 'square', 0.12, 0, 0.2);
+    else this.playTone(987.77, 'sine', 0.28, 0, 0.25);
+  }
+}
+const soundFX = new SoundFX();
+
+const getCantoneseVoices = (voices) => {
+  if (!voices || voices.length === 0) return [];
+  const hk = voices.filter((v) => {
+    const l = (v.lang || '').toLowerCase();
+    const n = (v.name || '').toLowerCase();
+    return l.includes('hk') || l.includes('yue') || n.includes('cantonese') || n.includes('hong kong') || n.includes('粵語') || n.includes('廣東');
+  });
+  return [...hk].sort((a, b) => {
+    const score = (v) => {
+      const n = (v.name || '').toLowerCase();
+      let s = 0;
+      if (/hiugaai|hiumaan|sin-?ji|tracy|曉佳|曉曼|善怡/.test(n)) s += 100;
+      if (/natural|neural|google|online/.test(n)) s += 50;
+      if (/female|女/.test(n)) s += 30;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+};
+
+const speakText = (text, lang, enabled, selectedVoiceURI, voicesList) => {
+  if (!enabled || typeof window === 'undefined' || !window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const voices = voicesList && voicesList.length > 0 ? voicesList : window.speechSynthesis.getVoices();
+    if (lang === 'zh-HK') {
+      const yueVoices = getCantoneseVoices(voices);
+      const chosen = yueVoices.find((v) => v.voiceURI === selectedVoiceURI) || yueVoices[0];
+      if (chosen) { utter.voice = chosen; utter.lang = chosen.lang || 'zh-HK'; }
+      else { utter.lang = 'zh-HK'; }
+    } else {
+      const enVoice = voices.find((v) => (v.lang || '').toLowerCase().startsWith('en'));
+      if (enVoice) utter.voice = enVoice;
+      utter.lang = 'en-US';
+    }
+    utter.rate = 0.96;
+    utter.pitch = 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch {}
+};
+
+const buildOptions = (answer, minVal = 1, maxVal = 20) => {
+  const set = new Set([answer]);
+  let guard = 0;
+  while (set.size < 4 && guard < 60) {
+    guard++;
+    const delta = randInt(-3, 4);
+    const cand = answer + (delta === 0 ? 2 : delta);
+    if (cand >= minVal && cand <= maxVal) set.add(cand);
+  }
+  while (set.size < 4) set.add(answer + set.size);
+  return shuffle(Array.from(set));
+};
+
+const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null) => {
+  const activeOps = Object.entries(enabledOps).filter(([, on]) => on).map(([op]) => op);
+  const ops = activeOps.length > 0 ? activeOps : ['add'];
+  let widgetType = forcedWidget;
+  if (!widgetType) {
+    if (ageTier === 'tier_3_4') {
+      widgetType = shuffle(['size_compare', 'spatial_hide', 'more_less', 'color_sort', 'subitizing', 'bridge_ten', 'balance_scale'])[0];
+    } else if (ageTier === 'tier_5_6') {
+      widgetType = shuffle(['bridge_ten', 'balance_scale', 'place_value', 'spatial_workshop', 'rhythm_train'])[0];
+    } else {
+      const pool = ['place_value', 'balance_scale', 'spatial_workshop', 'rhythm_train'];
+      if (ops.includes('mul') || ops.includes('div')) pool.push('array_grid', 'array_grid');
+      widgetType = shuffle(pool)[0];
+    }
+  }
+
+  if (widgetType === 'size_compare') {
+    const items = [{ emoji: '🧸', zh: '熊仔', en: 'bear' }, { emoji: '⚽', zh: '足球', en: 'football' }, { emoji: '🎈', zh: '氣球', en: 'balloon' }];
+    const item = items[randInt(0, items.length - 1)];
+    const askBig = Math.random() > 0.5;
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: askBig ? '請同小朋友一齊撳「大大個」嗰個！' : '請同小朋友一齊撳「細細個」嗰個！',
+      promptEn: askBig ? 'Tap the BIG one!' : 'Tap the SMALL one!',
+      parentTipZh: '家長伴玩：用雙手張大講「大～」，合埋手指講「細～」，加強身體記憶！',
+      parentTipEn: 'Parent Tip: Stretch arms wide for "Big" and pinch fingers for "Small"!',
+      payload: { emoji: item.emoji, askBig, bigOnLeft: Math.random() > 0.5, answer: askBig ? 'big' : 'small' },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'spatial_hide') {
+    const targets = [
+      { id: 'on', zh: '木頭上面', en: 'on the log' },
+      { id: 'under', zh: '荷葉下面', en: 'under the leaf' },
+      { id: 'in', zh: '盒入面', en: 'inside the box' },
+    ];
+    const target = targets[randInt(0, 2)];
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: `小貓咪匿埋喺邊度？搵出「${target.zh}」嘅貓咪！`,
+      promptEn: `Where is kitty hiding? Find the kitty ${target.en}!`,
+      parentTipZh: '家長伴玩：攞個杯同公仔，同小朋友玩「擺入去、擺上面、收下面」躲貓貓！',
+      parentTipEn: 'Parent Tip: Play hide-and-seek with a cup and toy using "in, on, under"!',
+      payload: { answer: target.id, scenes: shuffle(targets) },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'more_less') {
+    const fruits = ['🍎', '🍓', '🍌'];
+    const fruit = fruits[randInt(0, 2)];
+    const askMore = Math.random() > 0.5;
+    const moreLeft = Math.random() > 0.5;
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: askMore ? '邊隻碟有「好多好多」生果？撳佢啦！' : '邊隻碟得「少少」生果？撳佢啦！',
+      promptEn: askMore ? 'Which plate has MANY fruits?' : 'Which plate has FEW fruits?',
+      parentTipZh: '家長伴玩：一手抓一把積木（「好多！」），另一手攞一粒（「少少！」）俾小朋友對比！',
+      parentTipEn: 'Parent Tip: Compare a handful of blocks ("Many!") vs one block ("Few!")!',
+      payload: { fruit, leftCount: moreLeft ? 7 : 1, rightCount: moreLeft ? 1 : 7, answer: (askMore && moreLeft) || (!askMore && !moreLeft) ? 'left' : 'right' },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'color_sort') {
+    const items = [
+      { emoji: '🍎', color: 'red' }, { emoji: '🍓', color: 'red' },
+      { emoji: '🍌', color: 'yellow' }, { emoji: '🍋', color: 'yellow' },
+      { emoji: '🫐', color: 'blue' }, { emoji: '🐳', color: 'blue' },
+    ];
+    const picked = items[randInt(0, items.length - 1)];
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: '幫呢個圖案搵返「同顏色」嘅屋企籃仔啦！',
+      promptEn: 'Match this item to the basket of the SAME color!',
+      parentTipZh: '家長伴玩：同小朋友喺屋企搵一件同畫面一樣顏色嘅衫或玩具！',
+      parentTipEn: 'Parent Tip: Find a toy or shirt at home with the exact same color!',
+      payload: {
+        emoji: picked.emoji, answer: picked.color,
+        baskets: [
+          { id: 'yellow', labelZh: '黃色籃仔', labelEn: 'Yellow', bg: '#FFF6D6', border: '#F4C063' },
+          { id: 'blue', labelZh: '藍色籃仔', labelEn: 'Blue', bg: '#E3F2FD', border: '#64B5F6' },
+          { id: 'red', labelZh: '紅色籃仔', labelEn: 'Red', bg: '#FFEBEE', border: '#E57373' },
+        ],
+      },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'subitizing') {
+    const maxDots = ageTier === 'tier_3_4' ? 5 : 9;
+    const count = randInt(2, maxDots);
+    const fruit = ['🍓', '🍎', '🍊', '🍇'][randInt(0, 3)];
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: '快啲睇清楚有幾多粒果實！一陣樹葉會遮住㗎！',
+      promptEn: 'Count the fruits quickly before the leaves cover them!',
+      payload: { count, fruit, options: buildOptions(count, 1, 10) },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'bridge_ten') {
+    const isSplit = ageTier !== 'tier_3_4' && Math.random() > 0.55;
+    if (isSplit) {
+      const total = randInt(6, 10);
+      const partA = randInt(2, total - 2);
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'sub', widgetType,
+        promptZh: `用手指切開呢條長積木，分成 ${partA} 同 ${total - partA} 兩份！`,
+        promptEn: `Tap the scissors to split this block into ${partA} and ${total - partA}!`,
+        payload: { mode: 'split', total, partA, partB: total - partA, answer: partA },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    const total = ageTier === 'tier_3_4' ? 6 : 10;
+    const startVal = randInt(2, total - 1);
+    const answer = total - startVal;
+    const pool = new Set([answer, 1, 2, 3, 4, 5, 6]);
+    const options = Array.from(pool).filter((n) => n < total).slice(0, 5).sort((a, b) => a - b);
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: `斷橋有缺口！已經有 ${startVal} 格，仲差幾多格先夠 ${total}？`,
+      promptEn: `Fill the bridge gap! ${startVal} placed, how many more to make ${total}?`,
+      payload: { mode: 'build', total, startVal, answer, options },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'balance_scale') {
+    if (ageTier === 'tier_7_8' && Math.random() > 0.45) {
+      const fruitVal = randInt(2, 4);
+      const knownLeft = randInt(2, 4);
+      const knownRight = randInt(1, 3);
+      const answer = fruitVal + knownLeft - knownRight;
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '神祕果實解碼！睇下提示牌，幫天秤左右兩邊變得一樣重！',
+        promptEn: 'Decode the mystery fruit and balance both sides of the scale!',
+        payload: {
+          mode: 'mystery', fruitEmoji: '🍍', fruitVal,
+          leftItems: [{ type: 'fruit', emoji: '🍍', value: fruitVal }, { type: 'num', value: knownLeft }],
+          rightItems: [{ type: 'num', value: knownRight }],
+          answer, options: [1, 2, 3, 4, 5, 6],
+        },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    if (ageTier === 'tier_3_4') {
+      const target = randInt(2, 6);
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '左邊重咗！放積木去右邊，令天秤變得平平穩穩！',
+        promptEn: 'Left side is heavier! Add a block to the right to balance it!',
+        payload: { mode: 'basic', leftItems: [{ type: 'num', value: target }], rightItems: [], answer: target, options: [1, 2, 3, 4, 5, 6] },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    const a = randInt(2, 4), b = randInt(3, 5), c = randInt(1, 3);
+    const answer = a + b - c;
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'sub', widgetType,
+      promptZh: `右邊已經有 ${c}，仲要放幾多先同左邊一樣重？`,
+      promptEn: `Right side already has ${c}. Add how much to balance the left?`,
+      payload: { mode: 'equation', leftItems: [{ type: 'num', value: a }, { type: 'num', value: b }], rightItems: [{ type: 'num', value: c }], answer, options: [1, 2, 3, 4, 5, 6] },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'spatial_workshop') {
+    const mode = ageTier === 'tier_3_4' ? 'rotate' : ageTier === 'tier_5_6' ? 'symmetry' : 'cubes';
+    if (mode === 'rotate') {
+      const targetAngle = [90, 180, 270][randInt(0, 2)];
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '撳「轉一轉」把積木轉啱方向，放落去森林剪影！',
+        promptEn: 'Tap Rotate to match the forest silhouette!',
+        payload: { mode: 'rotate', targetAngle, answer: targetAngle },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    if (mode === 'symmetry') {
+      const gems = ['🌸', '🍃', '🔶'];
+      const leftGrid = Array.from({ length: 4 }, () => Array(3).fill(null));
+      leftGrid[0][0] = '🌸'; leftGrid[0][2] = '🍃'; leftGrid[1][2] = '🔶'; leftGrid[2][1] = '🌸';
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '幫蝴蝶右邊翅膀貼上「鏡像對稱」嘅寶石，貼完撳摺埋對比！',
+        promptEn: 'Place mirror-symmetric gems on the right butterfly wing!',
+        payload: { mode: 'symmetry', leftGrid, gems, answer: 'symmetry_ok' },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    const presets = [
+      { cubes: [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1]], total: 5, bottom: 4, top: 1 },
+      { cubes: [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1]], total: 6, bottom: 4, top: 2 },
+      { cubes: [[0,0,0],[1,0,0],[0,1,0],[0,0,1]], total: 4, bottom: 3, top: 1 },
+    ];
+    const p = presets[randInt(0, presets.length - 1)];
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: '小心睇清楚底層收埋咗嘅積木！總共有幾多粒正方體？',
+      promptEn: 'Count all cubes including hidden ones at the bottom!',
+      payload: { mode: 'cubes', cubes: p.cubes, bottomCount: p.bottom, topCount: p.top, answer: p.total, options: buildOptions(p.total, 3, 9) },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'rhythm_train') {
+    if (ageTier === 'tier_7_8') {
+      const start = randInt(1, 2);
+      const step = randInt(1, 2);
+      const cols = [start, start + step, start + step * 2];
+      const answer = start + step * 3;
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '每級積木樓梯都按規律長高緊！下一級有幾高？',
+        promptEn: 'The block stairs grow in a pattern! How tall is the next step?',
+        payload: { mode: 'stairs', cols, answer, options: buildOptions(answer, 2, 10) },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    const instMap = {
+      dong: { id: 'dong', emoji: '🥁', labelZh: '咚', bg: '#FFE6C7', border: '#E5A95C' },
+      pa: { id: 'pa', emoji: '👏', labelZh: '啪', bg: '#DDF2E4', border: '#6EA37B' },
+      ding: { id: 'ding', emoji: '🔔', labelZh: '叮', bg: '#FADCE6', border: '#D47A96' },
+    };
+    if (ageTier === 'tier_3_4') {
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+        promptZh: '聽下火車樂器節奏（咚／叮）！最後一卡車廂應該放邊個？',
+        promptEn: 'Listen to the rhythm! Which instrument goes in the last carriage?',
+        payload: { mode: 'train', sequence: ['dong', 'ding', 'dong', 'ding', 'dong', null], answer: 'ding', choices: [instMap.dong, instMap.ding], instMap },
+        attempts: 0, isCorrect: false,
+      };
+    }
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: 'add', widgetType,
+      promptZh: '中間漏咗一卡車廂！補啱樂器令音樂火車順暢開出！',
+      promptEn: 'A middle carriage is missing! Pick the right instrument to complete the pattern!',
+      payload: { mode: 'train', sequence: ['dong', 'pa', 'ding', 'dong', null, 'ding'], answer: 'pa', choices: [instMap.ding, instMap.pa, instMap.dong], instMap },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  if (widgetType === 'place_value') {
+    const canSub = ops.includes('sub');
+    const isSub = canSub && (!ops.includes('add') || Math.random() > 0.5);
+    const maxNum = ageTier === 'tier_5_6' ? 20 : 45;
+    let a = randInt(11, maxNum);
+    let b = randInt(3, isSub ? a - 2 : 15);
+    const answer = isSub ? a - b : a + b;
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: isSub ? 'sub' : 'add', widgetType,
+      promptZh: `數一數十格條同小方塊：${a} ${isSub ? '−' : '+'} ${b} 等於幾多？`,
+      promptEn: `Count the tens rods and ones cubes: ${a} ${isSub ? '−' : '+'} ${b} = ?`,
+      payload: { a, b, opSymbol: isSub ? '−' : '+', answer, options: buildOptions(answer, 2, 65) },
+      attempts: 0, isCorrect: false,
+    };
+  }
+
+  const canDiv = ops.includes('div');
+  const isDiv = canDiv && (!ops.includes('mul') || Math.random() > 0.5);
+  const rows = randInt(2, 5);
+  const cols = randInt(2, 6);
+  const total = rows * cols;
+  const answer = isDiv ? cols : total;
+  return {
+    id: `q_${Date.now()}_${index}_${Math.random()}`, index, op: isDiv ? 'div' : 'mul', widgetType: 'array_grid',
+    promptZh: isDiv ? `把 ${total} 粒方塊平均分成 ${rows} 排，每排有幾多粒？` : `睇下呢個 ${rows} 排 × ${cols} 列嘅方格陣，總共有幾多格？`,
+    promptEn: isDiv ? `Divide ${total} blocks equally into ${rows} rows. How many in each row?` : `How many squares in a ${rows} × ${cols} array grid?`,
+    payload: { mode: isDiv ? 'div' : 'mul', rows, cols, total, answer, options: buildOptions(answer, 2, 36) },
+    attempts: 0, isCorrect: false,
+  };
+};
+
+const generateDailyQuestions = (ageTier, enabledOps) =>
+  Array.from({ length: 10 }, (_, idx) => generateSingleQuestion(idx + 1, ageTier, enabledOps));
+
+const createInitialSave = () => {
+  const defaultOps = { add: true, sub: true, mul: true, div: true };
+  return {
+    version: 2,
+    profile: { nickname: '小小數感家', ageTier: 'tier_5_6', language: 'zh-HK', soundEnabled: true, selectedVoiceURI: '', enabledOps: defaultOps, dailyTimeLimitMin: 15 },
+    economy: { gachaCoins: 1, starFragments: 0, totalPulls: 0, streakDays: 1, lastCompletedDate: null, creatorWins: 0 },
+    dailyChallenge: { date: getTodayStr(), currentIndex: 0, questions: generateDailyQuestions('tier_5_6', defaultOps), isCompleted: false, rewardClaimed: false },
+    wardrobe: { equipped: { hat: null, top: null, bottom: null, socks: null, shoes: null }, ownedIds: [] },
+    learningStats: { recentHistory: [] },
+  };
+};
+
+const loadSave = () => {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return createInitialSave();
+    const parsed = JSON.parse(raw);
+    const today = getTodayStr();
+    if (parsed.dailyChallenge?.date !== today) {
+      parsed.dailyChallenge = { date: today, currentIndex: 0, questions: generateDailyQuestions(parsed.profile.ageTier, parsed.profile.enabledOps), isCompleted: false, rewardClaimed: false };
+    }
+    return parsed;
+  } catch { return createInitialSave(); }
+};
+
+const getAssetUrl = (key) => {
+  if (key === 'char_base') return '/assets/wardrobe/base/char_base.png';
+  const setId = key.split('_')[0];
+  return `/assets/wardrobe/${setId}/${key}.png`;
+};
+
+const CharacterAvatar = ({ equipped = {}, customImages = {}, size = 240, headOnly = false, bounce = false, onClick }) => {
+  const [failedAssets, setFailedAssets] = useState({});
+  const markAssetFailed = useCallback((key) => { setFailedAssets((prev) => (prev[key] ? prev : { ...prev, [key]: true })); }, []);
+  const baseSrc = customImages.char_base || (!failedAssets.char_base ? getAssetUrl('char_base') : null);
+
+  const renderSlotSvg = (slot) => {
+    const itemId = equipped[slot];
+    if (!itemId) return null;
+    const itemSrc = customImages[itemId] || (!failedAssets[itemId] ? getAssetUrl(itemId) : null);
+    if (itemSrc) {
+      return <img src={itemSrc} alt={itemId} onError={() => { if (!customImages[itemId]) markAssetFailed(itemId); }} className="absolute inset-0 w-full h-full object-contain pointer-events-none" />;
+    }
+    const setId = itemId.split('_')[0];
+    return (
+      <svg viewBox="0 0 240 240" className="absolute inset-0 w-full h-full pointer-events-none">
+        {slot === 'socks' && (
+          <g stroke="#5C4B3B" strokeWidth="2.6" strokeLinejoin="round">
+            {setId === 'dino' && (<><path d="M98 182 L112 182 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill="#E6F0B4" /><path d="M128 182 L142 182 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill="#E6F0B4" /><circle cx="105" cy="193" r="2" fill="#6E9962" stroke="none" /><circle cx="135" cy="193" r="2" fill="#6E9962" stroke="none" /></>)}
+            {setId === 'sport' && (<><path d="M98 182 L112 182 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill="#FFFFFF" /><path d="M128 182 L142 182 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill="#FFFFFF" /><line x1="99" y1="188" x2="111" y2="188" stroke="#E06A6A" strokeWidth="2.5" /><line x1="129" y1="188" x2="141" y2="188" stroke="#E06A6A" strokeWidth="2.5" /></>)}
+            {setId === 'cat' && (<><path d="M98 182 L112 182 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill="#FFFFFF" /><path d="M128 182 L142 182 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill="#FFFFFF" /><line x1="99" y1="189" x2="111" y2="189" stroke="#A6A6A6" strokeWidth="2.2" /><line x1="129" y1="189" x2="141" y2="189" stroke="#A6A6A6" strokeWidth="2.2" /></>)}
+            {setId === 'martial' && (<><path d="M98 182 L112 182 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill="#FAFAFA" /><path d="M128 182 L142 182 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill="#FAFAFA" /></>)}
+            {setId === 'princess' && (<><path d="M97 183 L113 183 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill="#FFFFFF" /><path d="M127 183 L143 183 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill="#FFFFFF" /><path d="M96 183 Q100 179 105 183 Q110 179 114 183" fill="none" stroke="#E8B8C8" strokeWidth="2.5" /><path d="M126 183 Q130 179 135 183 Q140 179 144 183" fill="none" stroke="#E8B8C8" strokeWidth="2.5" /></>)}
+          </g>
+        )}
+        {slot === 'bottom' && (
+          <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round">
+            {setId === 'dino' && (<><path d="M142 158 Q166 164 168 176 Q155 181 142 172 Z" fill="#82AE79" /><path d="M94 148 L146 148 L149 175 L125 175 L120 164 L115 175 L91 175 Z" fill="#5D8759" /></>)}
+            {setId === 'sport' && (<><path d="M94 148 L146 148 L149 175 L125 175 L120 164 L115 175 L91 175 Z" fill="#3B5378" /><line x1="96" y1="150" x2="94" y2="173" stroke="#FFFFFF" strokeWidth="2.5" /><line x1="144" y1="150" x2="146" y2="173" stroke="#FFFFFF" strokeWidth="2.5" /></>)}
+            {setId === 'cat' && (<><path d="M144 164 Q165 172 167 160" fill="none" stroke="#C78C4E" strokeWidth="6" strokeLinecap="round" /><path d="M94 148 L146 148 Q152 166 147 175 L125 175 L120 164 L115 175 L93 175 Q88 166 94 148 Z" fill="#D49B5E" /></>)}
+            {setId === 'martial' && (<path d="M95 148 L145 148 L149 194 Q138 198 127 194 L120 168 L113 194 Q102 198 91 194 Z" fill="#F8F3E6" />)}
+            {setId === 'princess' && (<><path d="M94 148 L146 148 L162 178 Q140 185 120 180 Q100 185 78 178 Z" fill="#FBCAD8" /><path d="M84 172 Q102 180 120 174 Q138 180 156 172 L160 179 Q140 186 120 180 Q100 186 80 179 Z" fill="#FFF3F6" /></>)}
+          </g>
+        )}
+        {slot === 'shoes' && (
+          <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round">
+            {setId === 'dino' && (<><rect x="84" y="200" width="30" height="17" rx="8" fill="#6F9A69" /><rect x="126" y="200" width="30" height="17" rx="8" fill="#6F9A69" /><circle cx="91" cy="212" r="2.2" fill="#FFFFFF" stroke="none" /><circle cx="98" cy="212" r="2.2" fill="#FFFFFF" stroke="none" /><circle cx="142" cy="212" r="2.2" fill="#FFFFFF" stroke="none" /><circle cx="149" cy="212" r="2.2" fill="#FFFFFF" stroke="none" /></>)}
+            {setId === 'sport' && (<><rect x="84" y="200" width="30" height="17" rx="8" fill="#DE6B6B" /><rect x="126" y="200" width="30" height="17" rx="8" fill="#DE6B6B" /><path d="M85 213 L113 213" stroke="#FFFFFF" strokeWidth="3" /><path d="M127 213 L155 213" stroke="#FFFFFF" strokeWidth="3" /></>)}
+            {setId === 'cat' && (<><rect x="84" y="201" width="30" height="16" rx="8" fill="#C9A07A" /><rect x="126" y="201" width="30" height="16" rx="8" fill="#C9A07A" /></>)}
+            {setId === 'martial' && (<><rect x="84" y="202" width="30" height="15" rx="7" fill="#3B3A39" /><rect x="126" y="202" width="30" height="15" rx="7" fill="#3B3A39" /><line x1="87" y1="215" x2="111" y2="215" stroke="#FFFFFF" strokeWidth="2.5" /><line x1="129" y1="215" x2="153" y2="215" stroke="#FFFFFF" strokeWidth="2.5" /></>)}
+            {setId === 'princess' && (<><rect x="84" y="201" width="30" height="16" rx="8" fill="#F5B8C8" /><rect x="126" y="201" width="30" height="16" rx="8" fill="#F5B8C8" /><circle cx="96" cy="207" r="3" fill="#E88AA4" /><circle cx="144" cy="207" r="3" fill="#E88AA4" /></>)}
+          </g>
+        )}
+        {slot === 'top' && (
+          <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round">
+            {setId === 'dino' && (<><path d="M96 105 L72 138 L83 146 L96 125 L94 150 L146 150 L144 125 L157 146 L168 138 L144 105 Q120 112 96 105 Z" fill="#90B489" /><circle cx="131" cy="126" r="4" fill="#54784E" stroke="none" /></>)}
+            {setId === 'sport' && (<><path d="M96 105 L79 125 L91 133 L96 122 L94 150 L146 150 L144 122 L149 133 L161 125 L144 105 Q120 113 96 105 Z" fill="#F59C3D" /><text x="120" y="138" textAnchor="middle" fill="#FFFFFF" stroke="none" fontSize="19" fontWeight="900">10</text></>)}
+            {setId === 'cat' && (<><path d="M96 105 L72 138 L83 146 L96 125 L94 150 L146 150 L144 125 L157 146 L168 138 L144 105 Q120 112 96 105 Z" fill="#FAD2DC" /><ellipse cx="120" cy="132" rx="18" ry="15" fill="#FFF7F8" stroke="none" /><circle cx="120" cy="112" r="5" fill="#F2C94C" /></>)}
+            {setId === 'martial' && (<><path d="M96 105 L74 136 L86 144 L96 124 L92 156 L148 156 L144 124 L154 144 L166 136 L144 105 L120 124 Z" fill="#F9F4E8" /><rect x="93" y="140" width="54" height="7" rx="2" fill="#333333" /><path d="M116 147 L111 164 L118 164 L120 148 L125 162 L131 160 L124 147 Z" fill="#333333" /></>)}
+            {setId === 'princess' && (<><circle cx="88" cy="117" r="13" fill="#FBCAD8" /><circle cx="152" cy="117" r="13" fill="#FBCAD8" /><path d="M96 105 L94 150 L146 150 L144 105 Z" fill="#FBCAD8" /><path d="M107 106 Q113 116 120 110 Q127 116 133 106 Z" fill="#FFFFFF" /></>)}
+          </g>
+        )}
+        {slot === 'hat' && (
+          <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round">
+            {setId === 'dino' && (<><path d="M112 24 L120 14 L127 25 L136 19 L140 31 L149 28 L148 39" fill="#6F9A69" /><path d="M76 66 C76 24 164 24 164 66 C164 85 152 96 144 98 L140 90 C150 84 153 74 153 62 C153 42 87 42 87 62 C87 74 90 84 100 90 L96 98 C88 96 76 85 76 66 Z" fill="#90B489" /><path d="M98 46 L104 53 L110 45 L117 53 L123 45 L130 53 L136 45 L142 52" fill="#FFFFFF" /></>)}
+            {setId === 'sport' && (<><path d="M82 54 C84 26 156 26 158 54 Z" fill="#4E7A56" /><path d="M80 54 Q120 42 160 54 Q120 50 80 54 Z" fill="#3D6344" /></>)}
+            {setId === 'cat' && (<><polygon points="88,44 92,24 108,34" fill="#F8E2BC" /><polygon points="152,44 148,24 132,34" fill="#F8E2BC" /><path d="M80 52 C84 28 156 28 160 52 Q120 44 80 52 Z" fill="#F8E2BC" /></>)}
+            {setId === 'martial' && (<><path d="M83 49 Q120 38 157 49 L156 61 Q120 50 84 61 Z" fill="#D95B5B" /><text x="120" y="54" textAnchor="middle" fill="#FFFFFF" stroke="none" fontSize="13" fontWeight="900">勇</text></>)}
+            {setId === 'princess' && (<path d="M96 42 L102 25 L112 34 L120 18 L128 34 L138 25 L144 42 Q120 37 96 42 Z" fill="#E8A990" />)}
+          </g>
+        )}
+      </svg>
+    );
+  };
+
+  return (
+    <div onClick={onClick} style={{ width: size, height: size }} className={`relative select-none mx-auto ${onClick ? 'cursor-pointer' : ''} ${bounce ? 'animate-bounce' : ''} ${headOnly ? 'overflow-hidden rounded-full bg-[#EBF5ED] border-2 border-[#C8DEC9]' : ''}`}>
+      <div className="relative w-full h-full" style={headOnly ? { transform: 'scale(1.85) translateY(20%)', transformOrigin: 'center center' } : undefined}>
+        {baseSrc ? (
+          <img src={baseSrc} alt="Character Base" onError={() => { if (!customImages.char_base) markAssetFailed('char_base'); }} className="absolute inset-0 w-full h-full object-contain" />
+        ) : (
+          <svg viewBox="0 0 240 240" className="absolute inset-0 w-full h-full">
+            {!headOnly && <ellipse cx="120" cy="218" rx="46" ry="8" fill="#DCE8D7" />}
+            <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M94 115 L72 152 Q68 159 75 162 Q81 164 85 157 L102 128 Z" fill="#FCD9BC" />
+              <path d="M146 115 L168 152 Q172 159 165 162 Q159 164 155 157 L138 128 Z" fill="#FCD9BC" />
+            </g>
+            <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M98 172 L98 201 L91 206 Q84 211 90 215 L106 215 Q113 215 112 206 L112 172 Z" fill="#FCD9BC" />
+              <path d="M92 214 Q92 210 95 210" fill="none" strokeWidth="1.8" />
+              <path d="M97 214 Q97 210 100 210" fill="none" strokeWidth="1.8" />
+              <path d="M102 214 Q102 211 105 211" fill="none" strokeWidth="1.8" />
+              <path d="M128 172 L128 206 Q127 215 134 215 L150 215 Q156 211 149 206 L142 201 L142 172 Z" fill="#FCD9BC" />
+              <path d="M148 214 Q148 210 145 210" fill="none" strokeWidth="1.8" />
+              <path d="M143 214 Q143 210 140 210" fill="none" strokeWidth="1.8" />
+              <path d="M138 214 Q138 211 135 211" fill="none" strokeWidth="1.8" />
+            </g>
+            <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round">
+              <path d="M95 148 L145 148 L147 174 L125 174 L120 164 L115 174 L93 174 Z" fill="#FAF5E6" />
+              <path d="M97 105 L81 124 L92 132 L96 122 L95 149 L145 149 L144 122 L148 132 L159 124 L143 105 Q120 112 97 105 Z" fill="#FAF5E6" />
+            </g>
+            <rect x="113" y="94" width="14" height="14" rx="5" fill="#F5C5A3" stroke="#5C4B3B" strokeWidth="2.6" />
+            <circle cx="83" cy="70" r="8" fill="#FCD9BC" stroke="#5C4B3B" strokeWidth="2.8" />
+            <circle cx="157" cy="70" r="8" fill="#FCD9BC" stroke="#5C4B3B" strokeWidth="2.8" />
+            <ellipse cx="120" cy="68" rx="37" ry="33" fill="#FCD9BC" stroke="#5C4B3B" strokeWidth="2.8" />
+            <path d="M83 64 C83 28 157 28 157 64 C150 56 144 50 137 46 C133 54 124 56 118 50 C112 58 100 58 94 52 C89 58 86 61 83 64 Z" fill="#967A66" stroke="#5C4B3B" strokeWidth="2.8" strokeLinejoin="round" />
+            <circle cx="105" cy="70" r="3.6" fill="#4A3B2C" />
+            <circle cx="135" cy="70" r="3.6" fill="#4A3B2C" />
+            <ellipse cx="96" cy="77" rx="5.5" ry="3.2" fill="#F4A49E" opacity="0.7" />
+            <ellipse cx="144" cy="77" rx="5.5" ry="3.2" fill="#F4A49E" opacity="0.7" />
+            <path d="M111 79 Q120 86 129 79" fill="none" stroke="#5C4B3B" strokeWidth="2.6" strokeLinecap="round" />
+          </svg>
+        )}
+        <div className="absolute inset-0 z-20">{renderSlotSvg('socks')}</div>
+        <div className="absolute inset-0 z-30">{renderSlotSvg('bottom')}</div>
+        <div className="absolute inset-0 z-40">{renderSlotSvg('shoes')}</div>
+        <div className="absolute inset-0 z-50">{renderSlotSvg('top')}</div>
+        <div className="absolute inset-0 z-60">{renderSlotSvg('hat')}</div>
+      </div>
+    </div>
+  );
+};
+
+const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled }) => {
+  const t = (zh, en) => (lang === 'zh-HK' ? zh : en);
+  const { widgetType, payload } = question;
+  const [leafHidden, setLeafHidden] = useState(false);
+  const [bridgePicked, setBridgePicked] = useState(null);
+  const [foxWalking, setFoxWalking] = useState(false);
+  const [splitCut, setSplitCut] = useState(null);
+  const [scalePicked, setScalePicked] = useState(null);
+  const [rotAngle, setRotAngle] = useState(0);
+  const [symRight, setSymRight] = useState(() => Array.from({ length: 4 }, () => Array(3).fill(null)));
+  const [selectedGem, setSelectedGem] = useState('🌸');
+  const [showXray, setShowXray] = useState(false);
+  const [trainPicked, setTrainPicked] = useState(null);
+  const [playingCar, setPlayingCar] = useState(-1);
+
+  useEffect(() => {
+    setLeafHidden(false); setBridgePicked(null); setFoxWalking(false); setSplitCut(null); setScalePicked(null);
+    setRotAngle(0); setSymRight(Array.from({ length: 4 }, () => Array(3).fill(null))); setSelectedGem('🌸');
+    setShowXray(false); setTrainPicked(null); setPlayingCar(-1);
+    if (widgetType === 'subitizing') {
+      const timer = setTimeout(() => setLeafHidden(true), 2200);
+      return () => clearTimeout(timer);
+    }
+  }, [question.id, widgetType]);
+
+  if (widgetType === 'size_compare') {
+    const { emoji, bigOnLeft } = payload;
+    const renderBtn = (isBig) => (
+      <button onClick={() => onAnswer(isBig ? 'big' : 'small')} className={`rounded-3xl bg-white border-4 border-[#E6DFD1] hover:border-[#4E7A56] active:scale-95 transition shadow-md flex items-center justify-center ${isBig ? 'w-36 h-36 sm:w-44 sm:h-44 text-7xl sm:text-8xl' : 'w-24 h-24 sm:w-28 sm:h-28 text-4xl sm:text-5xl'}`}>{emoji}</button>
+    );
+    return (
+      <div className="flex flex-col items-center gap-6 py-4">
+        <div className="flex items-end justify-center gap-8 sm:gap-12">{bigOnLeft ? <>{renderBtn(true)}{renderBtn(false)}</> : <>{renderBtn(false)}{renderBtn(true)}</>}</div>
+        {question.parentTipZh && <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}</div>}
+      </div>
+    );
+  }
+
+  if (widgetType === 'spatial_hide') {
+    return (
+      <div className="flex flex-col items-center gap-6 py-4">
+        <div className="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-md">
+          {payload.scenes.map((sc) => (
+            <button key={sc.id} onClick={() => onAnswer(sc.id)} className="flex flex-col items-center justify-between p-4 rounded-3xl bg-white border-4 border-[#E6DFD1] hover:border-[#4E7A56] active:scale-95 transition shadow-sm min-h-[140px]">
+              <div className="relative flex flex-col items-center justify-center h-20 w-full">
+                {sc.id === 'on' && <><span className="text-4xl -mb-2 z-10">🐱</span><span className="text-4xl">🪵</span></>}
+                {sc.id === 'under' && <><span className="text-4xl -mb-3 z-10">🍃</span><span className="text-4xl">🐱</span></>}
+                {sc.id === 'in' && <div className="relative flex items-center justify-center"><span className="text-5xl">📦</span><span className="text-3xl absolute -top-2">🐱</span></div>}
+              </div>
+              <span className="font-extrabold text-sm text-[#4A3B2C] mt-2">{t(sc.labelZh, sc.labelEn)}</span>
+            </button>
+          ))}
+        </div>
+        {question.parentTipZh && <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}</div>}
+      </div>
+    );
+  }
+
+  if (widgetType === 'more_less') {
+    const renderPlate = (side, count) => (
+      <button onClick={() => onAnswer(side)} className="w-36 h-44 sm:w-44 sm:h-52 rounded-[50%] bg-white border-4 border-[#DED5C3] hover:border-[#4E7A56] active:scale-95 transition shadow-md flex flex-wrap items-center justify-center content-center gap-1.5 p-5">
+        {Array.from({ length: count }).map((_, i) => <span key={i} className="text-3xl sm:text-4xl leading-none">{payload.fruit}</span>)}
+      </button>
+    );
+    return (
+      <div className="flex flex-col items-center gap-6 py-3">
+        <div className="flex items-center justify-center gap-6 sm:gap-10">{renderPlate('left', payload.leftCount)}{renderPlate('right', payload.rightCount)}</div>
+        {question.parentTipZh && <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}</div>}
+      </div>
+    );
+  }
+
+  if (widgetType === 'color_sort') {
+    return (
+      <div className="flex flex-col items-center gap-6 py-3">
+        <div className="text-7xl sm:text-8xl animate-bounce">{payload.emoji}</div>
+        <div className="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-md">
+          {payload.baskets.map((b) => (
+            <button key={b.id} onClick={() => onAnswer(b.id)} style={{ backgroundColor: b.bg, borderColor: b.border }} className="p-4 rounded-3xl border-4 hover:scale-105 active:scale-95 transition shadow-sm flex flex-col items-center gap-2">
+              <span className="text-4xl">🧺</span>
+              <span className="font-extrabold text-sm text-[#4A3B2C]">{t(b.labelZh, b.labelEn)}</span>
+            </button>
+          ))}
+        </div>
+        {question.parentTipZh && <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}</div>}
+      </div>
+    );
+  }
+
+  if (widgetType === 'subitizing') {
+    return (
+      <div className="flex flex-col items-center gap-5 py-2">
+        <div className="w-full max-w-md min-h-[140px] rounded-3xl bg-[#F3F8F1] border-2 border-dashed border-[#B7D3B9] flex items-center justify-center p-5">
+          {leafHidden && feedback !== 'correct' ? (
+            <div className="text-2xl font-extrabold text-[#4E7A56] text-center">🍃 {t('樹葉遮住咗啦！揀答案或者再睇一次！', 'Covered by leaves! Pick or peek again!')}</div>
+          ) : (
+            <div className="flex flex-wrap justify-center gap-3 max-w-xs">{Array.from({ length: payload.count }).map((_, i) => <span key={i} className="text-4xl sm:text-5xl">{payload.fruit}</span>)}</div>
+          )}
+        </div>
+        <button onClick={() => { if (soundEnabled) soundFX.playClick(); setLeafHidden(false); setTimeout(() => setLeafHidden(true), 2000); }} className="px-4 py-2 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-sm text-[#4A3B2C] hover:bg-[#FAF7F0] flex items-center gap-1.5">
+          <Eye className="w-4 h-4 text-[#4E7A56]" />{t('再睇一次', 'Look Again')}
+        </button>
+        <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
+          {payload.options.map((opt) => <button key={opt} onClick={() => onAnswer(opt)} className="py-4 rounded-2xl bg-white border-b-4 border-2 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C]">{opt}</button>)}
+        </div>
+      </div>
+    );
+  }
+
+  if (widgetType === 'bridge_ten') {
+    if (payload.mode === 'split') {
+      const { total, partA, partB } = payload;
+      return (
+        <div className="flex flex-col items-center gap-6 py-4">
+          <div className="px-4 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-[#8A6216]">
+            {splitCut !== null && (splitCut === partA || splitCut === partB) ? `${total} = ${splitCut} + ${total - splitCut}` : t(`撳小剪刀 ✂️ 切開成 ${partA} 同 ${partB}`, `Tap ✂️ to split into ${partA} & ${partB}`)}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-1 p-4 rounded-3xl bg-white border-2 border-[#E6DFD1]">
+            {Array.from({ length: total }).map((_, idx) => {
+              const isLeft = splitCut !== null && idx < splitCut;
+              const isRight = splitCut !== null && idx >= splitCut;
+              return (
+                <React.Fragment key={idx}>
+                  <div className={`w-9 h-12 sm:w-11 sm:h-14 rounded-xl border-2 flex items-center justify-center font-black text-base transition ${isLeft ? 'bg-[#8CC272] border-[#6EA355] text-white' : isRight ? 'bg-[#F4C063] border-[#D9A043] text-[#4A3B2C]' : 'bg-[#5E7C99] border-[#46617B] text-white'}`}>{idx + 1}</div>
+                  {idx < total - 1 && <button onClick={() => { const cutVal = idx + 1; setSplitCut(cutVal); onAnswer(cutVal === partA || cutVal === partB ? partA : -1); }} className="p-1.5 rounded-full hover:bg-[#FFF0D6] text-lg">✂️</button>}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+    const { total, startVal, options } = payload;
+    const isExact = bridgePicked !== null && startVal + bridgePicked === total;
+    const startColor = BLOCK_COLORS[startVal] || BLOCK_COLORS[8];
+    const pickedColor = bridgePicked ? BLOCK_COLORS[bridgePicked] || BLOCK_COLORS[2] : null;
+    return (
+      <div className="flex flex-col items-center gap-5 py-2 w-full">
+        <div className="w-full max-w-xl rounded-3xl bg-gradient-to-b from-[#EDF7FB] to-[#DFF0F8] border-2 border-[#C7E0EC] p-5 flex flex-col items-center gap-4">
+          <div className="px-4 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-lg text-[#4A3B2C]">{startVal} + {bridgePicked ?? '?'} = {total}</div>
+          <div className="relative w-full flex items-center gap-2">
+            <div className="relative w-12 h-12 rounded-xl bg-[#7CB368] border-2 border-[#558445] flex items-center justify-center text-2xl shrink-0">
+              🌳
+              <div className="absolute -top-9 transition-all duration-700 text-2xl bg-white rounded-full p-1 border-2 border-[#D9A043]" style={{ left: foxWalking ? 'calc(100% + 260px)' : '4px' }}>🦊</div>
+            </div>
+            <div className="flex-1 h-12 rounded-xl border-2 border-dashed border-[#8DB7C9] bg-white/50 p-1 flex items-center gap-1 overflow-hidden">
+              <div style={{ width: `${(startVal / total) * 100}%`, backgroundColor: startColor.bg, borderColor: startColor.border, color: startColor.text }} className="h-full rounded-lg border-2 flex items-center justify-center font-black text-base">{startVal}</div>
+              {bridgePicked && <div style={{ width: `${Math.min(100 - (startVal / total) * 100, (bridgePicked / total) * 100)}%`, backgroundColor: pickedColor.bg, borderColor: pickedColor.border, color: pickedColor.text }} className="h-full rounded-lg border-2 flex items-center justify-center font-black text-base">{bridgePicked}</div>}
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-[#7CB368] border-2 border-[#558445] flex items-center justify-center text-2xl shrink-0">{foxWalking ? '🎉' : '🚩'}</div>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-[#7DC0E6]/60" />
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2.5 p-3 rounded-2xl bg-[#F4EFE4] border-2 border-[#E6DFD1] w-full max-w-xl">
+          {options.map((n) => {
+            const c = BLOCK_COLORS[n] || BLOCK_COLORS[3];
+            const active = bridgePicked === n;
+            return <button key={n} onClick={() => { if (soundEnabled) soundFX.playClick(); setBridgePicked(n); }} style={{ width: `${Math.max(46, n * 28)}px`, backgroundColor: c.bg, borderColor: active ? '#4A3B2C' : c.border, color: c.text }} className={`h-11 rounded-xl border-2 font-black text-lg transition ${active ? 'ring-4 ring-[#4E7A56]/40 scale-105' : ''}`}>{n}</button>;
+          })}
+        </div>
+        <button disabled={bridgePicked === null} onClick={() => { if (isExact) { setFoxWalking(true); setTimeout(() => onAnswer(bridgePicked), 550); } else { onAnswer(bridgePicked); } }} className="px-7 py-3 rounded-2xl bg-[#4E7A56] disabled:opacity-40 text-white font-extrabold text-base shadow-md">
+          🦊 {foxWalking ? t('行緊過橋……', 'Walking across...') : t('試下行過橋！', 'Try Crossing!')}
+        </button>
+      </div>
+    );
+  }
+
+  if (widgetType === 'balance_scale') {
+    const leftSum = payload.leftItems.reduce((s, x) => s + x.value, 0);
+    const rightBase = payload.rightItems.reduce((s, x) => s + x.value, 0);
+    const rightSum = rightBase + (scalePicked || 0);
+    const diff = rightSum - leftSum;
+    const isBalanced = diff === 0 && scalePicked !== null;
+    const tiltDeg = Math.max(-14, Math.min(14, diff * 3.5));
+    return (
+      <div className="flex flex-col items-center gap-5 py-2 w-full">
+        {payload.mode === 'mystery' && <div className="px-4 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-base text-[#4A3B2C]">{payload.fruitEmoji} = {payload.fruitVal}</div>}
+        <div className="px-5 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-lg text-[#4A3B2C] flex items-center gap-2">
+          <span>{payload.leftItems.map((it) => (it.type === 'fruit' ? it.emoji : it.value)).join(' + ')}</span>
+          <span className={isBalanced ? 'text-[#4E7A56] text-xl' : ''}>{isBalanced ? '=' : '⚖️'}</span>
+          <span>{payload.rightItems.length > 0 ? `${payload.rightItems.map((it) => it.value).join(' + ')} + ${scalePicked ?? '?'}` : `${scalePicked ?? '?'}`}</span>
+        </div>
+        <div className="relative w-full max-w-md h-40 flex flex-col items-center justify-end pb-3">
+          <div className="w-full flex flex-col items-center transition-transform duration-500" style={{ transform: `rotate(${tiltDeg}deg)` }}>
+            <div className="w-full flex justify-between px-4 sm:px-8 mb-1">
+              <div className="w-36 sm:w-40 h-20 rounded-2xl bg-white border-2 border-[#D6CBB8] flex items-center justify-center gap-2">
+                {payload.leftItems.map((it, idx) => {
+                  const c = BLOCK_COLORS[it.value] || BLOCK_COLORS[3];
+                  return <div key={idx} style={it.type === 'fruit' ? { backgroundColor: '#FFF5D6', borderColor: '#E5C46D' } : { backgroundColor: c.bg, borderColor: c.border, color: c.text }} className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg">{it.type === 'fruit' ? it.emoji : it.value}</div>;
+                })}
+              </div>
+              <div className="w-36 sm:w-40 h-20 rounded-2xl bg-white border-2 border-[#D6CBB8] flex items-center justify-center gap-2">
+                {payload.rightItems.map((it, idx) => {
+                  const c = BLOCK_COLORS[it.value] || BLOCK_COLORS[2];
+                  return <div key={idx} style={{ backgroundColor: c.bg, borderColor: c.border, color: c.text }} className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg">{it.value}</div>;
+                })}
+                {scalePicked !== null && <div style={{ backgroundColor: (BLOCK_COLORS[scalePicked] || BLOCK_COLORS[4]).bg, borderColor: (BLOCK_COLORS[scalePicked] || BLOCK_COLORS[4]).border, color: (BLOCK_COLORS[scalePicked] || BLOCK_COLORS[4]).text }} className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg animate-bounce">{scalePicked}</div>}
+              </div>
+            </div>
+            <div className={`w-[88%] h-3 rounded-full transition-colors ${isBalanced ? 'bg-[#4E7A56]' : 'bg-[#B37E4B]'}`} />
+          </div>
+          <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[26px] border-b-[#7A5432] -mt-0.5" />
+        </div>
+        <div className="flex flex-wrap justify-center gap-2.5 p-3 rounded-2xl bg-[#F4EFE4] border-2 border-[#E6DFD1]">
+          {payload.options.map((n) => {
+            const c = BLOCK_COLORS[n] || BLOCK_COLORS[1];
+            return <button key={n} onClick={() => { setScalePicked(n); onAnswer(n); }} style={{ backgroundColor: c.bg, borderColor: c.border, color: c.text }} className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 border-b-4 font-black text-xl">{n}</button>;
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (widgetType === 'spatial_workshop') {
+    if (payload.mode === 'rotate') {
+      return (
+        <div className="flex flex-col items-center gap-6 py-4">
+          <div className="flex items-center justify-center gap-6 sm:gap-10">
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-28 h-28 rounded-3xl bg-[#EDF6EE] border-4 border-[#6E9974] flex items-center justify-center">
+                <svg viewBox="0 0 60 60" className="w-16 h-16 transition-transform duration-300" style={{ transform: `rotate(${rotAngle}deg)` }}>
+                  <polygon points="12,10 12,50 50,50" fill="#F08A8A" stroke="#4A3B2C" strokeWidth="3" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <button onClick={() => { if (soundEnabled) soundFX.playClick(); setRotAngle((prev) => (prev + 90) % 360); }} className="px-4 py-2 rounded-full bg-white border-2 border-[#D6CBB8] font-extrabold text-sm flex items-center gap-1.5">
+                <RotateCw className="w-4 h-4 text-[#4E7A56]" />{t('轉一轉 (90°)', 'Rotate 90°')}
+              </button>
+            </div>
+            <ChevronRight className="w-8 h-8 text-[#8E7F6F]" />
+            <button onClick={() => onAnswer(rotAngle)} className="w-28 h-28 rounded-3xl bg-[#F5F1E8] border-4 border-dashed border-[#B7A995] hover:border-[#4E7A56] flex items-center justify-center">
+              <svg viewBox="0 0 60 60" className="w-16 h-16" style={{ transform: `rotate(${payload.targetAngle}deg)` }}><polygon points="12,10 12,50 50,50" fill="#D5C8B3" /></svg>
+            </button>
+          </div>
+          <button onClick={() => onAnswer(rotAngle)} className="px-7 py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md">{t('放入森林剪影！', 'Fit Silhouette!')}</button>
+        </div>
+      );
+    }
+    if (payload.mode === 'symmetry') {
+      const checkSymmetry = () => {
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) if (payload.leftGrid[r][c] !== symRight[r][2 - c]) { onAnswer('wrong_sym'); return; }
+        onAnswer('symmetry_ok');
+      };
+      return (
+        <div className="flex flex-col items-center gap-4 py-2">
+          <div className="flex items-center gap-2">
+            {payload.gems.map((g) => <button key={g} onClick={() => setSelectedGem(g)} className={`w-11 h-11 rounded-full border-2 text-xl flex items-center justify-center ${selectedGem === g ? 'bg-[#DFF2E2] border-[#4E7A56] scale-110' : 'bg-white border-[#E6DFD1]'}`}>{g}</button>)}
+            <button onClick={() => setSelectedGem(null)} className={`px-3 h-11 rounded-full border-2 text-xs font-extrabold ${selectedGem === null ? 'bg-[#FFE8E0] border-[#E88D72]' : 'bg-white border-[#E6DFD1]'}`}>🧽 {t('擦走', 'Erase')}</button>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-2xl bg-[#F4EFE4] border-2 border-[#DDD2BE]">
+              {payload.leftGrid.map((row, r) => row.map((cell, c) => <div key={`l_${r}_${c}`} className="w-10 h-10 rounded-xl bg-white border-2 border-[#E6DFD1] flex items-center justify-center text-xl">{cell}</div>))}
+            </div>
+            <div className="flex flex-col items-center gap-1"><span className="text-2xl">🦋</span><div className="w-1 h-40 border-r-4 border-dashed border-[#E88D72]" /></div>
+            <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-2xl bg-[#F4EFE4] border-2 border-[#DDD2BE]">
+              {symRight.map((row, r) => row.map((cell, c) => <button key={`r_${r}_${c}`} onClick={() => setSymRight((prev) => { const copy = prev.map((rw) => [...rw]); copy[r][c] = copy[r][c] === selectedGem ? null : selectedGem; return copy; })} className="w-10 h-10 rounded-xl bg-white border-2 border-[#E6DFD1] hover:border-[#4E7A56] flex items-center justify-center text-xl">{cell}</button>))}
+            </div>
+          </div>
+          <button onClick={checkSymmetry} className="px-7 py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md">🦋 {t('摺埋對比！', 'Fold & Check!')}</button>
+        </div>
+      );
+    }
+    const sortedCubes = [...payload.cubes].sort((a, b) => a[2] - b[2] || a[0] + a[1] - (b[0] + b[1]));
+    return (
+      <div className="flex flex-col items-center gap-4 py-2">
+        <svg viewBox="0 0 220 175" className="w-56 h-44">
+          {sortedCubes.map(([x, y, z], idx) => {
+            const isoX = 110 + (x - y) * 24, isoY = 105 + (x + y) * 14 - z * 24;
+            return (
+              <g key={idx} transform={`translate(${isoX}, ${isoY})`} opacity={showXray && z > 0 ? 0.35 : 1}>
+                <polygon points="0,-14 24,0 0,14 -24,0" fill={z === 0 ? '#F4C063' : '#F8D488'} stroke="#5C4B3B" strokeWidth="2" />
+                <polygon points="-24,0 0,14 0,38 -24,24" fill={z === 0 ? '#D99E3F' : '#E5B45C'} stroke="#5C4B3B" strokeWidth="2" />
+                <polygon points="24,0 0,14 0,38 24,24" fill={z === 0 ? '#BD8228' : '#CA953B'} stroke="#5C4B3B" strokeWidth="2" />
+              </g>
+            );
+          })}
+        </svg>
+        <button onClick={() => setShowXray((p) => !p)} className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm flex items-center gap-1.5 ${showXray ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]' : 'bg-white border-[#E6DFD1]'}`}>
+          <Layers className="w-4 h-4" />{showXray ? t(`底層有 ${payload.bottomCount} 粒 ＋ 上層有 ${payload.topCount} 粒`, `Bottom: ${payload.bottomCount} + Top: ${payload.topCount}`) : t('👁️ 分層透視睇清楚', '👁️ X-Ray Layers')}
+        </button>
+        <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
+          {payload.options.map((opt) => <button key={opt} onClick={() => onAnswer(opt)} className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black">{opt}</button>)}
+        </div>
+      </div>
+    );
+  }
+
+  if (widgetType === 'rhythm_train') {
+    if (payload.mode === 'stairs') {
+      return (
+        <div className="flex flex-col items-center gap-6 py-4">
+          <div className="flex items-end justify-center gap-4 h-40">
+            {payload.cols.map((h, idx) => {
+              const c = BLOCK_COLORS[idx + 1] || BLOCK_COLORS[3];
+              return (
+                <div key={idx} className="flex flex-col items-center gap-1">
+                  <div className="flex flex-col gap-1">{Array.from({ length: h }).map((_, bi) => <div key={bi} style={{ backgroundColor: c.bg, borderColor: c.border }} className="w-11 h-5 rounded-md border-2" />)}</div>
+                  <span className="font-black text-sm">{h}</span>
+                </div>
+              );
+            })}
+            <div className="flex flex-col items-center gap-1">
+              <div className="w-12 h-28 rounded-xl border-2 border-dashed border-[#D9A043] bg-[#FFF8E6] flex items-center justify-center font-black text-2xl text-[#8A6216]">?</div>
+              <span className="font-black text-sm text-[#8A6216]">?</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
+            {payload.options.map((opt) => <button key={opt} onClick={() => onAnswer(opt)} className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black">{opt}</button>)}
+          </div>
+        </div>
+      );
+    }
+    const playTrainSong = () => {
+      payload.sequence.forEach((item, idx) => {
+        setTimeout(() => {
+          setPlayingCar(idx);
+          const actual = item || trainPicked;
+          if (actual && soundEnabled) soundFX.playInstrument(actual);
+        }, idx * 420);
+      });
+      setTimeout(() => setPlayingCar(-1), payload.sequence.length * 420 + 200);
+    };
+    return (
+      <div className="flex flex-col items-center gap-5 py-3 w-full">
+        <div className="w-full max-w-xl overflow-x-auto pb-2">
+          <div className="flex items-end justify-center gap-2 min-w-[460px] p-4 rounded-3xl bg-[#F5F9FA] border-2 border-[#D7E4E8]">
+            <div className="text-4xl mr-1">🚂</div>
+            {payload.sequence.map((item, idx) => {
+              const shown = item || trainPicked;
+              const meta = shown ? payload.instMap[shown] : null;
+              return (
+                <div key={idx} style={meta ? { backgroundColor: meta.bg, borderColor: meta.border } : { backgroundColor: '#FFFDF5', borderColor: '#D9A043' }} className={`w-16 h-20 rounded-2xl border-2 flex flex-col items-center justify-center transition ${!item ? 'border-dashed' : ''} ${playingCar === idx ? 'scale-110 -translate-y-2' : ''}`}>
+                  <span className="text-2xl">{meta ? meta.emoji : '❓'}</span>
+                  <span className="text-xs font-black mt-1">{meta ? meta.labelZh : '?'}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="flex items-center justify-center gap-4">
+          {payload.choices.map((ch) => (
+            <button key={ch.id} onClick={() => { if (soundEnabled) soundFX.playInstrument(ch.id); setTrainPicked(ch.id); onAnswer(ch.id); }} style={{ backgroundColor: ch.bg, borderColor: ch.border }} className="w-24 py-3 rounded-2xl border-2 border-b-4 flex flex-col items-center gap-1">
+              <span className="text-3xl">{ch.emoji}</span>
+              <span className="text-sm font-black">{ch.labelZh}</span>
+            </button>
+          ))}
+        </div>
+        <button onClick={playTrainSong} className="px-5 py-2 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-sm flex items-center gap-2">
+          <Music className="w-4 h-4 text-[#4E7A56]" />{t('開動音樂火車！', 'Play Rhythm Train!')}
+        </button>
+      </div>
+    );
+  }
+
+  if (widgetType === 'place_value') {
+    const renderBlocks = (num, colorHex) => {
+      const tens = Math.floor(num / 10), ones = num % 10;
+      return (
+        <div className="flex items-end gap-2 p-3 rounded-2xl bg-white border-2 border-[#E6DFD1]">
+          {Array.from({ length: tens }).map((_, i) => <div key={`t_${i}`} style={{ backgroundColor: colorHex }} className="w-4 h-20 rounded-md border border-black/15" />)}
+          {ones > 0 && <div className="grid grid-cols-2 gap-1">{Array.from({ length: ones }).map((_, i) => <div key={`o_${i}`} style={{ backgroundColor: colorHex }} className="w-3.5 h-3.5 rounded-xs border border-black/15" />)}</div>}
+        </div>
+      );
+    };
+    return (
+      <div className="flex flex-col items-center gap-5 py-2">
+        <div className="text-3xl font-black bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">{payload.a} {payload.opSymbol} {payload.b} = ?</div>
+        <div className="flex flex-wrap items-center justify-center gap-4">{renderBlocks(payload.a, '#4AA88D')}<span className="text-3xl font-black text-[#8E7F6F]">{payload.opSymbol}</span>{renderBlocks(payload.b, '#F4C063')}</div>
+        {showHint && <div className="text-xs font-extrabold text-[#4E7A56] bg-[#EBF5ED] px-4 py-1.5 rounded-full">💡 {t('每條長積木代表 10，每粒小方塊代表 1！', 'Each long rod = 10, each small cube = 1!')}</div>}
+        <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
+          {payload.options.map((opt) => <button key={opt} onClick={() => onAnswer(opt)} className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black">{opt}</button>)}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-5 py-2">
+      <div className="text-3xl font-black bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">{payload.mode === 'mul' ? `${payload.rows} × ${payload.cols} = ?` : `${payload.total} ÷ ${payload.rows} = ?`}</div>
+      <div className="p-4 rounded-3xl bg-white border-2 border-[#E6DFD1] space-y-2">
+        {Array.from({ length: payload.rows }).map((_, r) => (
+          <div key={r} className={`flex gap-1.5 p-1 rounded-xl ${payload.mode === 'div' || showHint ? 'bg-[#EBF5ED] border border-dashed border-[#7AA882]' : ''}`}>
+            {Array.from({ length: payload.cols }).map((__, c) => <div key={c} className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#8CC272] border-2 border-[#6EA355]" />)}
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
+        {payload.options.map((opt) => <button key={opt} onClick={() => onAnswer(opt)} className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black">{opt}</button>)}
+      </div>
+    </div>
+  );
+};
+
+const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) => {
+  const t = (zh, en) => (lang === 'zh-HK' ? zh : en);
+  const [puzzleType, setPuzzleType] = useState('bridge');
+  const [phase, setPhase] = useState('design');
+  const [bridgeTotal, setBridgeTotal] = useState(10);
+  const [bridgeStart, setBridgeStart] = useState(4);
+  const [scaleLeft, setScaleLeft] = useState([3, 4]);
+  const [wrongMsg, setWrongMsg] = useState(false);
+
+  const expectedAnswer = puzzleType === 'bridge' ? bridgeTotal - bridgeStart : scaleLeft.reduce((s, n) => s + n, 0);
+
+  const handleSolveAttempt = (val) => {
+    if (val === expectedAnswer) {
+      if (soundEnabled) soundFX.playCorrect();
+      setPhase('won');
+      onWin();
+    } else {
+      if (soundEnabled) soundFX.playWrong();
+      setWrongMsg(true);
+      setTimeout(() => setWrongMsg(false), 900);
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 sm:p-7 shadow-sm space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#E6DFD1] pb-4">
+        <button onClick={onBack} className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm flex items-center gap-1.5"><ArrowLeft className="w-4 h-4" />{t('返回主頁', 'Back')}</button>
+        <div className="font-extrabold text-lg">🎨 {t('小小出題家樹屋', 'Creator Treehouse')}</div>
+        <div className="px-3 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-xs font-extrabold text-[#8A6216]">🏆 {t(`已考考大人 ${creatorWins} 次`, `${creatorWins} Won`)}</div>
+      </div>
+
+      {phase === 'design' && (
+        <div className="flex flex-col items-center gap-5">
+          <p className="text-sm font-bold text-[#6E5D4D] text-center">{t('你今日做小老師！自由擺出謎題，然後撳「出好題目」考下爸爸媽媽！', 'Design a puzzle and challenge your parents!')}</p>
+          <div className="flex gap-2">
+            <button onClick={() => setPuzzleType('bridge')} className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm ${puzzleType === 'bridge' ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]' : 'bg-white border-[#E6DFD1]'}`}>🌉 {t('出斷橋謎題', 'Bridge Puzzle')}</button>
+            <button onClick={() => setPuzzleType('scale')} className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm ${puzzleType === 'scale' ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]' : 'bg-white border-[#E6DFD1]'}`}>⚖️ {t('出天秤謎題', 'Scale Puzzle')}</button>
+          </div>
+          {puzzleType === 'bridge' ? (
+            <div className="w-full max-w-lg space-y-4 flex flex-col items-center">
+              <div className="flex flex-wrap justify-center gap-4">
+                <div className="flex items-center gap-2 bg-[#FFF8E6] px-3 py-1.5 rounded-full border border-[#F0DCA8]">
+                  <span className="font-extrabold text-sm">{t(`總長：${bridgeTotal}`, `Total: ${bridgeTotal}`)}</span>
+                  <button onClick={() => { const next = Math.max(5, bridgeTotal - 1); setBridgeTotal(next); if (bridgeStart >= next) setBridgeStart(next - 1); }} className="w-7 h-7 rounded-full bg-white border font-black">−</button>
+                  <button onClick={() => setBridgeTotal(Math.min(12, bridgeTotal + 1))} className="w-7 h-7 rounded-full bg-white border font-black">+</button>
+                </div>
+                <div className="flex items-center gap-2 bg-[#FFF8E6] px-3 py-1.5 rounded-full border border-[#F0DCA8]">
+                  <span className="font-extrabold text-sm">{t(`預放：${bridgeStart}`, `Placed: ${bridgeStart}`)}</span>
+                  <button onClick={() => setBridgeStart(Math.max(1, bridgeStart - 1))} className="w-7 h-7 rounded-full bg-white border font-black">−</button>
+                  <button onClick={() => setBridgeStart(Math.min(bridgeTotal - 1, bridgeStart + 1))} className="w-7 h-7 rounded-full bg-white border font-black">+</button>
+                </div>
+              </div>
+              <div className="w-full p-4 rounded-2xl bg-[#EDF7FB] border-2 border-[#C7E0EC] flex items-center gap-2">
+                <span className="text-2xl">🌳</span>
+                <div className="flex-1 h-11 rounded-xl border-2 border-dashed border-[#8DB7C9] bg-white/60 p-1 flex">
+                  <div style={{ width: `${(bridgeStart / bridgeTotal) * 100}%` }} className="h-full rounded-lg bg-[#9E7CC1] text-white font-black flex items-center justify-center">{bridgeStart}</div>
+                </div>
+                <span className="text-2xl">🚩</span>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full max-w-md space-y-4 flex flex-col items-center">
+              <div className="p-4 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] w-full flex flex-col items-center gap-2">
+                <div className="text-xs font-bold text-[#7C6A58]">{t('點擊下方積木加去左盤（最多 2 塊）：', 'Tap blocks to add (max 2):')}</div>
+                <div className="flex gap-2 min-h-[48px] items-center">
+                  {scaleLeft.map((n, i) => <button key={i} onClick={() => setScaleLeft((p) => p.filter((_, idx) => idx !== i))} style={{ backgroundColor: BLOCK_COLORS[n].bg, borderColor: BLOCK_COLORS[n].border, color: BLOCK_COLORS[n].text }} className="w-12 h-12 rounded-xl border-2 font-black text-lg">{n}</button>)}
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {[1, 2, 3, 4, 5, 6].map((n) => <button key={n} onClick={() => { if (scaleLeft.length < 2) setScaleLeft((p) => [...p, n]); }} style={{ backgroundColor: BLOCK_COLORS[n].bg, borderColor: BLOCK_COLORS[n].border, color: BLOCK_COLORS[n].text }} className="w-11 h-11 rounded-xl border-2 font-black">{n}</button>)}
+              </div>
+            </div>
+          )}
+          <button disabled={puzzleType === 'scale' && scaleLeft.length === 0} onClick={() => setPhase('solve')} className="px-7 py-3 rounded-2xl bg-[#D98829] disabled:opacity-40 text-white font-extrabold shadow-md">🔒 {t('出好題目！考考爸爸媽媽', 'Lock Puzzle & Quiz Parents!')}</button>
+        </div>
+      )}
+
+      {phase === 'solve' && (
+        <div className="flex flex-col items-center gap-5 py-3">
+          <div className="px-5 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-[#8A6216]">👨‍👩‍👧 {t('爸爸媽媽請答題！', 'Parents, solve this puzzle!')}</div>
+          <div className="text-3xl font-black">{puzzleType === 'bridge' ? `${bridgeStart} + ? = ${bridgeTotal}` : `${scaleLeft.join(' + ')} = ?`}</div>
+          {wrongMsg && <div className="text-sm font-extrabold text-[#D95B5B]">{t('哎呀！爸爸媽媽再計多次啦～', 'Oops! Try again!')}</div>}
+          <div className="flex flex-wrap justify-center gap-2.5 max-w-md">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <button key={n} onClick={() => handleSolveAttempt(n)} className="w-12 h-12 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] font-black text-xl">{n}</button>)}
+          </div>
+        </div>
+      )}
+
+      {phase === 'won' && (
+        <div className="flex flex-col items-center gap-4 py-6 text-center">
+          <div className="text-6xl">🎉🏆</div>
+          <h3 className="text-2xl font-black text-[#4E7A56]">{t(`答啱啦！答案係 ${expectedAnswer}！`, `Correct! Answer is ${expectedAnswer}!`)}</h3>
+          <button onClick={() => setPhase('design')} className="px-7 py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md">{t('再出一題考大人！', 'Create Another Puzzle!')}</button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default function App() {
+  const [save, setSave] = useState(loadSave);
+  const [view, setView] = useState('home');
+  const [showAllIslands, setShowAllIslands] = useState(false);
+  const [practiceWidget, setPracticeWidget] = useState(null);
+  const [practiceQ, setPracticeQ] = useState(null);
+  const [practiceScore, setPracticeScore] = useState(0);
+  const [feedback, setFeedback] = useState(null);
+  const [shake, setShake] = useState(false);
+  const [avatarBounce, setAvatarBounce] = useState(false);
+  const [gachaSpinning, setGachaSpinning] = useState(false);
+  const [gachaResult, setGachaResult] = useState(null);
+  const [activeSlot, setActiveSlot] = useState('hat');
+  const [customImages, setCustomImages] = useState({});
+  const [showParentLock, setShowParentLock] = useState(false);
+  const [parentLockInput, setParentLockInput] = useState('');
+  const [parentLockError, setParentLockError] = useState(false);
+  const [showDailyComplete, setShowDailyComplete] = useState(false);
+  const [showRestModal, setShowRestModal] = useState(false);
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState([]);
+  const [timeLeftSec, setTimeLeftSec] = useState(() => (save.profile.dailyTimeLimitMin || 15) * 60);
+
+  const lang = save.profile.language || 'zh-HK';
+  const t = useCallback((zh, en) => (lang === 'zh-HK' ? zh : en), [lang]);
+
+  useEffect(() => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} }, [save]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    const syncVoices = () => { const list = window.speechSynthesis.getVoices() || []; if (list.length > 0) setAvailableVoices(list); };
+    syncVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', syncVoices);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', syncVoices);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeftSec((prev) => {
+        if (prev <= 1) { setShowRestModal(true); return (save.profile.dailyTimeLimitMin || 15) * 60; }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [save.profile.dailyTimeLimitMin]);
+
+  const cantoneseVoices = getCantoneseVoices(availableVoices);
+  const activeCantoneseVoice = availableVoices.find((v) => v.voiceURI === save.profile.selectedVoiceURI) || cantoneseVoices[0] || null;
+
+  const speak = useCallback((text, forceEnabled = null, overrideURI = null) => {
+    const shouldSpeak = forceEnabled !== null ? forceEnabled : save.profile.soundEnabled;
+    const uri = overrideURI !== null ? overrideURI : save.profile.selectedVoiceURI;
+    speakText(text, lang, shouldSpeak, uri, availableVoices);
+  }, [lang, save.profile.soundEnabled, save.profile.selectedVoiceURI, availableVoices]);
+
+  const formatTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+
+  const handleChangeAgeTier = (newTier) => {
+    if (save.profile.soundEnabled) soundFX.playClick();
+    setSave((prev) => ({
+      ...prev,
+      profile: { ...prev.profile, ageTier: newTier },
+      dailyChallenge: prev.dailyChallenge.isCompleted ? prev.dailyChallenge : { ...prev.dailyChallenge, currentIndex: 0, questions: generateDailyQuestions(newTier, prev.profile.enabledOps) },
+    }));
+  };
+
+  const startPractice = (widgetType) => {
+    if (save.profile.soundEnabled) soundFX.playClick();
+    if (widgetType === 'creator_treehouse') { setView('creator'); return; }
+    setPracticeWidget(widgetType); setPracticeScore(0);
+    const q = generateSingleQuestion(1, save.profile.ageTier, save.profile.enabledOps, widgetType);
+    setPracticeQ(q); setFeedback(null); setView('practice');
+    speak(lang === 'zh-HK' ? q.promptZh : q.promptEn);
+  };
+
+  const activeQuestion = view === 'daily' ? save.dailyChallenge.questions[save.dailyChallenge.currentIndex] : view === 'practice' ? practiceQ : null;
+
+  useEffect(() => {
+    if (view === 'daily' && activeQuestion) speak(lang === 'zh-HK' ? activeQuestion.promptZh : activeQuestion.promptEn);
+  }, [view, save.dailyChallenge.currentIndex, speak]);
+
+  const handleAnswer = (selected) => {
+    if (!activeQuestion || feedback === 'correct') return;
+    if (selected === activeQuestion.payload.answer) {
+      if (save.profile.soundEnabled) { soundFX.playCorrect(); speak(t('好叻呀！答啱晒！', 'Awesome! You got it!'), true); }
+      setFeedback('correct'); setAvatarBounce(true); setTimeout(() => setAvatarBounce(false), 900);
+      setTimeout(() => {
+        setFeedback(null);
+        if (view === 'daily') {
+          setSave((prev) => {
+            const dc = { ...prev.dailyChallenge };
+            const qs = [...dc.questions];
+            qs[dc.currentIndex] = { ...qs[dc.currentIndex], isCorrect: true };
+            if (dc.currentIndex >= qs.length - 1) {
+              setShowDailyComplete(true);
+              return {
+                ...prev,
+                economy: { ...prev.economy, gachaCoins: dc.rewardClaimed ? prev.economy.gachaCoins : prev.economy.gachaCoins + 1, streakDays: prev.economy.lastCompletedDate === getTodayStr() ? prev.economy.streakDays : prev.economy.streakDays + 1, lastCompletedDate: getTodayStr() },
+                dailyChallenge: { ...dc, questions: qs, isCompleted: true, rewardClaimed: true },
+              };
+            }
+            return { ...prev, dailyChallenge: { ...dc, questions: qs, currentIndex: dc.currentIndex + 1 } };
+          });
+        } else if (view === 'practice') {
+          setPracticeScore((s) => s + 1);
+          const nextQ = generateSingleQuestion(practiceScore + 2, save.profile.ageTier, save.profile.enabledOps, practiceWidget);
+          setPracticeQ(nextQ); speak(lang === 'zh-HK' ? nextQ.promptZh : nextQ.promptEn);
+        }
+      }, 950);
+    } else {
+      if (save.profile.soundEnabled) { soundFX.playWrong(); speak(t('爭少少咋，再試多一次啦！', 'Almost! Try one more time!'), true); }
+      setFeedback('wrong'); setShake(true); setTimeout(() => setShake(false), 450);
+      if (view === 'daily') {
+        setSave((prev) => {
+          const qs = [...prev.dailyChallenge.questions];
+          const idx = prev.dailyChallenge.currentIndex;
+          qs[idx] = { ...qs[idx], attempts: (qs[idx].attempts || 0) + 1 };
+          return { ...prev, dailyChallenge: { ...prev.dailyChallenge, questions: qs } };
+        });
+      } else if (view === 'practice') {
+        setPracticeQ((prev) => (prev ? { ...prev, attempts: (prev.attempts || 0) + 1 } : prev));
+      }
+    }
+  };
+
+  const handleDrawGacha = () => {
+    if (save.economy.gachaCoins < 1 || gachaSpinning) return;
+    if (save.profile.soundEnabled) soundFX.playGachaSpin();
+    setGachaSpinning(true); setGachaResult(null);
+    setTimeout(() => {
+      const owned = save.wardrobe.ownedIds;
+      const unowned = WARDROBE_CATALOG.filter((it) => !owned.includes(it.id));
+      let chosen = null;
+      if (save.economy.totalPulls < 5 && unowned.length > 0) {
+        const missingSlots = SLOTS.map((s) => s.id).filter((slotId) => !owned.some((id) => WARDROBE_CATALOG.find((c) => c.id === id)?.slot === slotId));
+        const preferredPool = unowned.filter((it) => missingSlots.includes(it.slot));
+        const pool = preferredPool.length > 0 ? preferredPool : unowned;
+        chosen = pool[randInt(0, pool.length - 1)];
+      } else if (unowned.length > 0 && Math.random() < 0.75) {
+        chosen = unowned[randInt(0, unowned.length - 1)];
+      } else {
+        chosen = WARDROBE_CATALOG[randInt(0, WARDROBE_CATALOG.length - 1)];
+      }
+      const isDuplicate = owned.includes(chosen.id);
+      setSave((prev) => ({
+        ...prev,
+        economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins - 1, totalPulls: prev.economy.totalPulls + 1, starFragments: isDuplicate ? prev.economy.starFragments + 1 : prev.economy.starFragments },
+        wardrobe: { ...prev.wardrobe, ownedIds: isDuplicate ? prev.wardrobe.ownedIds : [...prev.wardrobe.ownedIds, chosen.id] },
+      }));
+      setGachaSpinning(false); setGachaResult({ item: chosen, isDuplicate });
+      if (save.profile.soundEnabled) {
+        soundFX.playGachaPop();
+        speak(isDuplicate ? t('抽到重複衫仔，變咗一粒閃耀星星碎片！', 'Duplicate! +1 Star Fragment!') : t(`恭喜你抽到${chosen.nameZh}！`, `You got ${chosen.nameEn}!`), true);
+      }
+    }, 950);
+  };
+
+  const handleEquip = (item) => {
+    if (save.profile.soundEnabled) soundFX.playClick();
+    setSave((prev) => ({ ...prev, wardrobe: { ...prev.wardrobe, equipped: { ...prev.wardrobe.equipped, [item.slot]: prev.wardrobe.equipped[item.slot] === item.id ? null : item.id } } }));
+  };
+
+  const handleRedeemFragment = (item) => {
+    if (save.economy.starFragments < 3) return;
+    if (save.profile.soundEnabled) soundFX.playGachaPop();
+    setSave((prev) => ({
+      ...prev,
+      economy: { ...prev.economy, starFragments: prev.economy.starFragments - 3 },
+      wardrobe: { ...prev.wardrobe, ownedIds: [...prev.wardrobe.ownedIds, item.id], equipped: { ...prev.wardrobe.equipped, [item.slot]: item.id } },
+    }));
+  };
+
+  const handlePngUpload = (key, file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => setCustomImages((prev) => ({ ...prev, [key]: e.target.result }));
+    reader.readAsDataURL(file);
+  };
+
+  const filteredIslands = showAllIslands ? GAME_ISLANDS : GAME_ISLANDS.filter((g) => g.tiers.includes(save.profile.ageTier));
+  const dailyDoneCount = save.dailyChallenge.isCompleted ? 10 : save.dailyChallenge.currentIndex;
+
+  return (
+    <div className="min-h-screen bg-[#FAF7F0] text-[#4A3B2C] font-sans pb-10">
+      <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#E6DFD1] px-3 sm:px-5 py-2.5">
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <button onClick={() => setView('home')} className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EBF5ED] border-2 border-[#C8DEC9] font-black text-[#3B6443] text-sm sm:text-base">🌱 {t('森林數數樂', 'Forest Math Fun')}</button>
+            <div className="hidden sm:flex items-center gap-1 bg-white p-1 rounded-full border-2 border-[#E6DFD1]">
+              {AGE_TIERS.map((tier) => (
+                <button key={tier.id} onClick={() => handleChangeAgeTier(tier.id)} className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${save.profile.ageTier === tier.id ? 'bg-[#4E7A56] text-white' : 'text-[#7C6A58]'}`}>{t(tier.shortZh, tier.labelEn)}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] text-xs font-extrabold text-[#8A6216]"><Clock className="w-3.5 h-3.5" />{formatTime(timeLeftSec)}</div>
+            <button onClick={() => setSave((prev) => ({ ...prev, profile: { ...prev.profile, language: prev.profile.language === 'zh-HK' ? 'en' : 'zh-HK' } }))} className="px-2.5 py-1.5 rounded-full bg-white border-2 border-[#E6DFD1] text-xs font-extrabold">{lang === 'zh-HK' ? '粵 / EN' : 'EN / 粵'}</button>
+            <button onClick={() => setSave((prev) => ({ ...prev, profile: { ...prev.profile, soundEnabled: !prev.profile.soundEnabled } }))} className="p-2 rounded-full bg-white border-2 border-[#E6DFD1]">
+              {save.profile.soundEnabled ? <Volume2 className="w-4 h-4 text-[#4E7A56]" /> : <VolumeX className="w-4 h-4 text-[#B7A995]" />}
+            </button>
+            <button onClick={() => setShowVoiceModal(true)} className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border-2 border-[#E6DFD1] font-bold text-xs">
+              <Mic className="w-3.5 h-3.5 text-[#4E7A56]" /><span className="hidden md:inline">{t('揀聲線', 'Voice')}</span>
+            </button>
+            <button onClick={() => { setParentLockInput(''); setParentLockError(false); setShowParentLock(true); }} className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border-2 border-[#E6DFD1] text-xs font-extrabold">
+              <Settings className="w-3.5 h-3.5 text-[#4E7A56]" /><span>{t('家長專區', 'Parents')}</span>
+            </button>
+          </div>
+        </div>
+        <div className="sm:hidden flex items-center justify-center gap-1 mt-2 bg-white p-1 rounded-full border border-[#E6DFD1]">
+          {AGE_TIERS.map((tier) => (
+            <button key={tier.id} onClick={() => handleChangeAgeTier(tier.id)} className={`flex-1 py-1 rounded-full text-xs font-extrabold ${save.profile.ageTier === tier.id ? 'bg-[#4E7A56] text-white' : 'text-[#7C6A58]'}`}>{tier.shortZh}</button>
+          ))}
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-3 sm:px-5 pt-5">
+        {view === 'home' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-4 space-y-4">
+              <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 flex flex-col items-center">
+                <div className="w-full flex items-center justify-between mb-2">
+                  <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-[#8A6216] flex items-center gap-1"><Flame className="w-3.5 h-3.5 text-[#E88D72]" />{t(`連續 ${save.economy.streakDays} 日`, `${save.economy.streakDays}d Streak`)}</span>
+                  <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EBF5ED] text-[#4E7A56]">{t(`已收集 ${save.wardrobe.ownedIds.length}/25`, `${save.wardrobe.ownedIds.length}/25`)}</span>
+                </div>
+                <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#F1F8EE] to-[#E5F1E0] border-2 border-[#D7E8D2] py-4 flex flex-col items-center">
+                  <span className="absolute top-2.5 right-3 text-[11px] font-bold bg-white/80 px-2.5 py-0.5 rounded-full text-[#6E5D4D]">{t('點我跳一跳！', 'Tap to jump!')}</span>
+                  <CharacterAvatar equipped={save.wardrobe.equipped} customImages={customImages} size={210} bounce={avatarBounce} onClick={() => { if (save.profile.soundEnabled) soundFX.playClick(); setAvatarBounce(true); setTimeout(() => setAvatarBounce(false), 750); }} />
+                </div>
+                <div className="grid grid-cols-2 gap-3 w-full mt-4">
+                  <button onClick={() => setView('wardrobe')} className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] font-extrabold text-sm flex items-center justify-center gap-1.5"><Shirt className="w-4 h-4 text-[#4E7A56]" />{t('衣櫃換裝', 'Wardrobe')}</button>
+                  <button onClick={() => { setGachaResult(null); setView('gacha'); }} className="py-3 rounded-2xl bg-[#F4B841] hover:bg-[#E5A72F] font-black text-sm flex items-center justify-center gap-1.5 shadow-sm"><Gift className="w-4 h-4" />{t('扭蛋機', 'Gacha')}<span className="px-1.5 py-0.5 rounded-full bg-white text-xs font-black">{save.economy.gachaCoins}</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-5">
+              <div className="bg-gradient-to-r from-[#4E7A56] to-[#63946C] rounded-3xl p-5 sm:p-6 text-white shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-xs font-extrabold"><Sparkles className="w-3.5 h-3.5 text-[#F4B841]" />{t('每日 10 題冒險挑戰', 'Daily 10-Question Challenge')}</div>
+                    <h2 className="text-xl sm:text-2xl font-black">{save.dailyChallenge.isCompleted ? t('今日挑戰已完成！聽日再嚟儲扭蛋幣！', 'Daily Challenge Complete!') : t(`仲差 ${10 - dailyDoneCount} 題就可以拎扭蛋幣喇！`, `${10 - dailyDoneCount} more to win a Gacha Coin!`)}</h2>
+                  </div>
+                  <button onClick={() => { if (save.dailyChallenge.isCompleted) setView('gacha'); else { setFeedback(null); setView('daily'); } }} className="px-6 py-3 rounded-2xl bg-[#F4B841] text-[#4A3B2C] font-black text-base shadow-md flex items-center gap-2"><Play className="w-4 h-4 fill-current" />{save.dailyChallenge.isCompleted ? t('去抽扭蛋！', 'Go to Gacha!') : dailyDoneCount > 0 ? t('繼續挑戰', 'Continue') : t('開始每日挑戰', 'Start Daily')}</button>
+                </div>
+                <div className="mt-4 flex items-center gap-1.5">
+                  {Array.from({ length: 10 }).map((_, idx) => <div key={idx} className={`h-2.5 flex-1 rounded-full ${idx < dailyDoneCount ? 'bg-[#F4B841]' : 'bg-white/25'}`} />)}
+                  <span className="ml-1 text-lg">🎁</span>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-black text-lg">🏝️ {t('自由探索小島', 'Explore Math Islands')}</h3>
+                  <button onClick={() => setShowAllIslands((p) => !p)} className="text-xs font-extrabold text-[#4E7A56] bg-[#EBF5ED] px-3 py-1.5 rounded-full">{showAllIslands ? t('只顯示適合此年齡', 'Filter by Age') : t(`顯示全部 ${GAME_ISLANDS.length} 款遊戲`, `Show All ${GAME_ISLANDS.length}`)}</button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                  {filteredIslands.map((island) => (
+                    <button key={island.id} onClick={() => startPractice(island.id)} className="text-left bg-white rounded-3xl border-2 border-[#E6DFD1] hover:border-[#4E7A56] p-4 shadow-xs flex flex-col justify-between gap-3">
+                      <div className="flex items-center justify-between">
+                        <span className="w-11 h-11 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-center text-2xl">{island.icon}</span>
+                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF5ED] text-[#4E7A56]">{island.badgeZh}</span>
+                      </div>
+                      <div>
+                        <div className="font-black text-base">{t(island.titleZh, island.titleEn)}</div>
+                        <div className="text-xs font-bold text-[#8E7F6F] mt-0.5">{t(island.descZh, island.descEn)}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {(view === 'daily' || view === 'practice') && activeQuestion && (
+          <div className="space-y-4">
+            <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <CharacterAvatar equipped={save.wardrobe.equipped} customImages={customImages} size={54} headOnly bounce={avatarBounce} />
+                <p className="font-extrabold text-sm sm:text-base">{t(activeQuestion.promptZh, activeQuestion.promptEn)}</p>
+              </div>
+              <button onClick={() => speak(t(activeQuestion.promptZh, activeQuestion.promptEn), true)} className="p-3 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] text-[#8A6216] shrink-0"><Volume2 className="w-5 h-5" /></button>
+            </div>
+            <div className={`bg-white rounded-3xl border-2 p-5 sm:p-7 shadow-sm ${feedback === 'correct' ? 'border-[#4E7A56] bg-[#F6FBF7]' : feedback === 'wrong' ? 'border-[#E88D72]' : 'border-[#E6DFD1]'} ${shake ? 'animate-pulse' : ''}`}>
+              <div className="flex items-center justify-between border-b border-dashed border-[#E6DFD1] pb-3 mb-5">
+                <button onClick={() => setView('home')} className="px-3.5 py-1.5 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-xs sm:text-sm flex items-center gap-1"><ArrowLeft className="w-4 h-4" />{t('返回主頁', 'Home')}</button>
+                {view === 'daily' ? <span className="font-black text-sm text-[#4E7A56]">{t(`每日挑戰第 ${save.dailyChallenge.currentIndex + 1} / 10 題`, `Daily ${save.dailyChallenge.currentIndex + 1} / 10`)}</span> : <span className="px-3 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] font-extrabold text-xs text-[#8A6216]">⭐ {t(`自由練習答啱：${practiceScore} 題`, `Score: ${practiceScore}`)}</span>}
+              </div>
+              <MathWidget question={activeQuestion} onAnswer={handleAnswer} feedback={feedback} showHint={(activeQuestion.attempts || 0) >= 2} lang={lang} soundEnabled={save.profile.soundEnabled} />
+              {feedback === 'correct' && <div className="mt-5 text-center font-black text-lg text-[#4E7A56]">✨ {t('好叻呀！答啱晒！', 'Awesome! Correct!')}</div>}
+              {feedback === 'wrong' && <div className="mt-5 text-center font-extrabold text-sm text-[#D96B52]">💪 {t('爭少少咋，再試多一次啦！', 'Almost there! Try again!')}</div>}
+            </div>
+          </div>
+        )}
+
+        {view === 'creator' && <CreatorTreehouse lang={lang} soundEnabled={save.profile.soundEnabled} creatorWins={save.economy.creatorWins || 0} onWin={() => setSave((prev) => ({ ...prev, economy: { ...prev.economy, creatorWins: (prev.economy.creatorWins || 0) + 1 } }))} onBack={() => setView('home')} />}
+
+        {view === 'gacha' && (
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 sm:p-7 max-w-2xl mx-auto">
+            <div className="flex items-center justify-between mb-6">
+              <button onClick={() => setView('home')} className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm flex items-center gap-1"><ArrowLeft className="w-4 h-4" />{t('返回主頁', 'Home')}</button>
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-sm text-[#8A6216]">🪙 {t(`扭蛋幣：${save.economy.gachaCoins}`, `Coins: ${save.economy.gachaCoins}`)}</span>
+                <span className="px-3 py-1.5 rounded-full bg-[#F4F0FA] border-2 border-[#DCCCF2] font-black text-sm text-[#6B4C8A]">⭐ {t(`星星碎片：${save.economy.starFragments}/3`, `Stars: ${save.economy.starFragments}/3`)}</span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center text-center gap-5">
+              <div className={`w-56 h-64 rounded-[44px] bg-gradient-to-b from-[#73A87D] to-[#4E7A56] border-4 border-[#3B6443] p-4 flex flex-col items-center justify-between shadow-lg ${gachaSpinning ? 'animate-bounce' : ''}`}>
+                <div className="w-44 h-36 rounded-[32px] bg-[#FAF7F0] border-4 border-[#C8DEC9] flex flex-wrap items-center justify-center gap-2 p-3">
+                  {['🔴', '🟡', '🔵', '🟢', '🟣', '🟠'].map((ball, i) => <span key={i} className={`text-3xl ${gachaSpinning ? 'animate-spin' : ''}`}>{ball}</span>)}
+                </div>
+                <div className="w-16 h-16 rounded-full bg-[#F4B841] border-4 border-[#B87D1B] flex items-center justify-center"><div className={`w-10 h-3 rounded-full bg-[#FFF3D1] ${gachaSpinning ? 'animate-spin' : ''}`} /></div>
+              </div>
+              {gachaResult && (
+                <div className="w-full max-w-sm rounded-3xl bg-[#FFFDF7] border-2 border-[#F4B841] p-5 shadow-md space-y-3">
+                  <div className="text-xs font-extrabold text-[#B87D1B]">{gachaResult.isDuplicate ? t('✨ 重複服飾自動轉成 1 粒星星碎片！', '✨ Duplicate → +1 Star Fragment!') : t('🎉 獲得全新服飾！', '🎉 NEW ITEM UNLOCKED!')}</div>
+                  <div className="text-xl font-black">{t(gachaResult.item.nameZh, gachaResult.item.nameEn)}</div>
+                  <button onClick={() => { handleEquip(gachaResult.item); setView('wardrobe'); }} className="w-full py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold text-sm">👕 {t('立即試穿！', 'Try On Now!')}</button>
+                </div>
+              )}
+              <button disabled={save.economy.gachaCoins < 1 || gachaSpinning} onClick={handleDrawGacha} className="px-10 py-4 rounded-3xl bg-[#F4B841] disabled:opacity-40 text-[#4A3B2C] font-black text-lg shadow-md">
+                {gachaSpinning ? t('扭緊蛋……', 'Spinning...') : save.economy.gachaCoins > 0 ? t('🪙 投幣扭蛋！', '🪙 Spin Gacha!') : t('完成每日 10 題拎扭蛋幣！', 'Finish Daily 10 to Get Coins!')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {view === 'wardrobe' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-5 bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 flex flex-col items-center gap-4">
+              <div className="w-full flex items-center justify-between">
+                <button onClick={() => setView('home')} className="px-3.5 py-1.5 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-xs flex items-center gap-1"><ArrowLeft className="w-4 h-4" />{t('返回主頁', 'Home')}</button>
+                <button onClick={() => setSave((prev) => ({ ...prev, wardrobe: { ...prev.wardrobe, equipped: { hat: null, top: null, bottom: null, socks: null, shoes: null } } }))} className="text-xs font-extrabold text-[#8E7F6F]">{t('全部除低', 'Clear All')}</button>
+              </div>
+              <div className="w-full rounded-3xl bg-[#F1F8EE] border-2 border-[#D7E8D2] py-5"><CharacterAvatar equipped={save.wardrobe.equipped} customImages={customImages} size={250} /></div>
+            </div>
+            <div className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-black text-lg">👕 {t('森林衣櫃', 'Forest Wardrobe')}</h2>
+                <span className="px-3 py-1 rounded-full bg-[#F4F0FA] border border-[#DCCCF2] text-xs font-extrabold text-[#6B4C8A]">⭐ {t(`星星碎片：${save.economy.starFragments}/3（滿 3 粒可兌換）`, `Stars: ${save.economy.starFragments}/3`)}</span>
+              </div>
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {SLOTS.map((sl) => <button key={sl.id} onClick={() => setActiveSlot(sl.id)} className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm shrink-0 ${activeSlot === sl.id ? 'bg-[#4E7A56] border-[#4E7A56] text-white' : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#6E5D4D]'}`}>{sl.icon} {t(sl.labelZh, sl.labelEn)}</button>)}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {WARDROBE_CATALOG.filter((it) => it.slot === activeSlot).map((item) => {
+                  const isOwned = save.wardrobe.ownedIds.includes(item.id);
+                  const isEquipped = save.wardrobe.equipped[item.slot] === item.id;
+                  const setMeta = OUTFIT_SETS.find((s) => s.id === item.setId);
+                  return (
+                    <div key={item.id} className={`p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${isEquipped ? 'bg-[#EBF5ED] border-[#4E7A56]' : isOwned ? 'bg-[#FAF7F0] border-[#E6DFD1]' : 'bg-[#F8F6F2] border-dashed border-[#DDD4C5] opacity-80'}`}>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-11 h-11 rounded-xl bg-white border border-[#E6DFD1] flex items-center justify-center text-2xl shrink-0">{setMeta?.emoji}</span>
+                        <div className="min-w-0">
+                          <div className="font-extrabold text-sm truncate">{t(item.nameZh, item.nameEn)}</div>
+                          <div className="text-[11px] font-bold text-[#8E7F6F]">{t(setMeta?.nameZh, setMeta?.nameEn)}</div>
+                        </div>
+                      </div>
+                      {isOwned ? (
+                        <button onClick={() => handleEquip(item)} className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs shrink-0 ${isEquipped ? 'bg-[#4E7A56] text-white' : 'bg-white border-2 border-[#E6DFD1]'}`}>{isEquipped ? t('著緊', 'On') : t('著上身', 'Wear')}</button>
+                      ) : save.economy.starFragments >= 3 ? (
+                        <button onClick={() => handleRedeemFragment(item)} className="px-3 py-1.5 rounded-xl bg-[#8867A8] text-white font-extrabold text-xs shrink-0">⭐ {t('3碎片兌換', 'Redeem')}</button>
+                      ) : (
+                        <span className="text-xs font-bold text-[#A59887] flex items-center gap-1 shrink-0"><Lock className="w-3.5 h-3.5" /> {t('未解鎖', 'Locked')}</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'parent' && (
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 sm:p-7 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E6DFD1] pb-4">
+              <h2 className="font-black text-xl">👨‍👩‍👧 {t('家長專區與素材測試台', 'Parent Zone & Asset Tester')}</h2>
+              <button onClick={() => setView('home')} className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm">{t('返回主頁', 'Back')}</button>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-extrabold text-sm text-[#6E5D4D]">{t('四則運算開關', 'Math Operations')}</h3>
+              <div className="flex flex-wrap gap-2">
+                {[{ id: 'add', label: '➕ 加法 (+)' }, { id: 'sub', label: '➖ 減法 (−)' }, { id: 'mul', label: '✖️ 乘法 (×)' }, { id: 'div', label: '➗ 除法 (÷)' }].map((op) => (
+                  <button key={op.id} onClick={() => setSave((prev) => ({ ...prev, profile: { ...prev.profile, enabledOps: { ...prev.profile.enabledOps, [op.id]: !prev.profile.enabledOps[op.id] } } }))} className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm ${save.profile.enabledOps[op.id] ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]' : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#A59887]'}`}>{op.label}</button>
+                ))}
+              </div>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-extrabold text-sm text-[#6E5D4D]">{t('快速測試工具', 'Quick Demo Tools')}</h3>
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => setSave((prev) => ({ ...prev, economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 } }))} className="px-4 py-2 rounded-xl bg-[#F4B841] font-extrabold text-sm">+5 扭蛋幣</button>
+                <button onClick={() => setSave((prev) => ({ ...prev, wardrobe: { ...prev.wardrobe, ownedIds: WARDROBE_CATALOG.map((c) => c.id) } }))} className="px-4 py-2 rounded-xl bg-[#4E7A56] text-white font-extrabold text-sm">一鍵解鎖全 25 件服飾</button>
+                <button onClick={() => setSave(createInitialSave())} className="px-4 py-2 rounded-xl bg-[#FCE8E6] text-[#B83B2E] font-extrabold text-sm">重置全部進度</button>
+              </div>
+            </div>
+            <div className="space-y-3 pt-2 border-t border-dashed border-[#E6DFD1]">
+              <h3 className="font-extrabold text-base flex items-center gap-2"><Upload className="w-4 h-4 text-[#4E7A56]" />{t('Nano Banana 2 透明 PNG 疊圖試穿測試', 'Custom PNG Layer Tester')}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                <label className="p-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#C8DEC9] flex items-center justify-between cursor-pointer text-xs font-extrabold">
+                  <span>🧍 基準素體 (char_base)</span>
+                  <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => handlePngUpload('char_base', e.target.files?.[0])} />
+                  <span className="px-2 py-1 rounded-lg bg-white text-[#4E7A56]">{customImages.char_base ? '已上傳 ✓' : '上傳'}</span>
+                </label>
+                {WARDROBE_CATALOG.map((item) => (
+                  <label key={item.id} className="p-3 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-between cursor-pointer text-xs font-bold">
+                    <span className="truncate pr-2">{item.nameZh}</span>
+                    <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={(e) => handlePngUpload(item.id, e.target.files?.[0])} />
+                    <span className="px-2 py-1 rounded-lg bg-white border border-[#E6DFD1] text-[#4E7A56] shrink-0">{customImages[item.id] ? '已上傳 ✓' : '上傳'}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {showParentLock && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-xs w-full text-center space-y-4 shadow-xl">
+            <div className="flex justify-between items-center"><span className="font-extrabold text-base">🔒 {t('家長驗證', 'Parent Gate')}</span><button onClick={() => setShowParentLock(false)}><X className="w-5 h-5" /></button></div>
+            <p className="text-sm font-bold text-[#7C6A58]">{t('請輸入正確答案進入家長專區：', 'Solve to enter Parent Zone:')}</p>
+            <div className="text-2xl font-black text-[#4E7A56]">13 × 6 = ?</div>
+            <input type="number" value={parentLockInput} onChange={(e) => { setParentLockInput(e.target.value); setParentLockError(false); }} placeholder="78" className="w-full text-center text-xl font-black py-2.5 rounded-2xl border-2 border-[#E6DFD1]" />
+            {parentLockError && <div className="text-xs font-bold text-[#D95B5B]">{t('答案唔啱，再試下！（提示：78）', 'Incorrect! (Hint: 78)')}</div>}
+            <button onClick={() => { if (parentLockInput.trim() === '78') { setShowParentLock(false); setView('parent'); } else { setParentLockError(true); } }} className="w-full py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold">{t('確認進入', 'Unlock')}</button>
+          </div>
+        </div>
+      )}
+
+      {showDailyComplete && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#F4B841] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
+            <div className="text-6xl">🎉🎁</div>
+            <h3 className="text-2xl font-black text-[#4E7A56]">{t('完成今日 10 題挑戰！', 'Daily 10 Complete!')}</h3>
+            <p className="text-sm font-bold text-[#7C6A58]">{t('你獲得咗 1 個森林扭蛋幣！快啲去抽新衫仔啦！', 'You won 1 Gacha Coin!')}</p>
+            <button onClick={() => { setShowDailyComplete(false); setGachaResult(null); setView('gacha'); }} className="w-full py-3 rounded-2xl bg-[#F4B841] font-black text-base shadow-md">🪙 {t('即刻去扭蛋機！', 'Go to Gacha Machine!')}</button>
+          </div>
+        </div>
+      )}
+
+      {showRestModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#C8DEC9] p-7 max-w-sm w-full text-center shadow-xl">
+            <div className="text-5xl mb-3">🌿👀</div>
+            <h3 className="text-xl font-extrabold text-[#4E7A56] mb-2">{t('護眼小休息時間到啦！', 'Time for an Eye Break!')}</h3>
+            <p className="text-sm font-bold text-[#7C6A58] mb-5">{t('望吓遠處綠色植物休息 20 秒，保護精靈大眼睛！', 'Look far away for 20 seconds!')}</p>
+            <button onClick={() => { setShowRestModal(false); setTimeLeftSec((save.profile.dailyTimeLimitMin || 15) * 60); }} className="w-full py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold">{t('休息完畢，繼續玩！', 'Continue')}</button>
+          </div>
+        </div>
+      )}
+
+      {showVoiceModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-md w-full shadow-xl">
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="font-extrabold text-lg flex items-center gap-2"><Mic className="w-5 h-5 text-[#4E7A56]" />{t('揀選廣東話聲線（女聲優先）', 'Choose Cantonese Voice')}</h3>
+              <button onClick={() => setShowVoiceModal(false)}><X className="w-5 h-5" /></button>
+            </div>
+            {cantoneseVoices.length > 0 ? (
+              <div className="space-y-2 max-h-60 overflow-y-auto pr-1 mb-4">
+                {cantoneseVoices.map((v, idx) => {
+                  const isSelected = activeCantoneseVoice?.voiceURI === v.voiceURI;
+                  const isNaturalFemale = /hiugaai|hiumaan|sin-?ji|google|natural|neural|tracy|曉佳|曉曼|善怡/i.test(v.name);
+                  return (
+                    <button key={v.voiceURI} onClick={() => { setSave((prev) => ({ ...prev, profile: { ...prev.profile, selectedVoiceURI: v.voiceURI } })); speak('哈囉！歡迎嚟到森林數數樂！今日我哋一齊玩數學抽扭蛋啦！', true, v.voiceURI); }} className={`w-full text-left px-4 py-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${isSelected ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]' : 'bg-[#FAF7F0] border-[#E6DFD1]'}`}>
+                      <div className="min-w-0">
+                        <div className="font-extrabold text-sm truncate">{v.name}</div>
+                        <div className="text-[11px] font-bold text-[#8E7F6F]">{v.lang}{isNaturalFemale ? ' • ✨ 推薦自然女聲' : idx === 0 ? ' • 預設' : ''}</div>
+                      </div>
+                      <Volume2 className="w-4 h-4 shrink-0 text-[#4E7A56]" />
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="bg-[#FFF8E6] border-2 border-[#F0DCA8] rounded-2xl p-4 mb-4 text-xs font-bold text-[#8A6216] space-y-2">
+                <p>⚠️ 此瀏覽器未偵測到廣東話語音包。電腦可用 <strong>Microsoft Edge</strong>（內建自然女聲 HiuGaai / HiuMaan），iPad/Mac 可用 <strong>Safari</strong>。</p>
+              </div>
+            )}
+            <div className="flex gap-2">
+              <button onClick={() => speak('哈囉！歡迎嚟到森林數數樂！好叻呀！答啱晒！', true)} className="flex-1 py-2.5 rounded-xl bg-[#4E7A56] text-white font-extrabold text-sm flex items-center justify-center gap-1.5"><Volume2 className="w-4 h-4" />{t('試聽目前聲線', 'Test Voice')}</button>
+              <button onClick={() => setShowVoiceModal(false)} className="px-5 py-2.5 rounded-xl bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm">{t('完成', 'Done')}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
