@@ -65,6 +65,11 @@ const OUTFIT_SETS = [
   { id: 'cat', nameZh: '軟萌貓仔套裝', nameEn: 'Cute Kitty Set', emoji: '🐱' },
   { id: 'martial', nameZh: '小勇者武道服', nameEn: 'Martial Arts Set', emoji: '🥋' },
   { id: 'princess', nameZh: '森靈小公主套裝', nameEn: 'Forest Princess Set', emoji: '👑' },
+  { id: 'angel', nameZh: '純白小天使套裝', nameEn: 'Little Angel Set', emoji: '😇' },
+  { id: 'devil', nameZh: '俏皮小惡魔套裝', nameEn: 'Playful Devil Set', emoji: '😈' },
+  { id: 'dog', nameZh: '暖暖小狗套裝', nameEn: 'Cozy Puppy Set', emoji: '🐶' },
+  { id: 'xmas', nameZh: '歡樂聖誕套裝', nameEn: 'Merry Xmas Set', emoji: '🎅' },
+  { id: 'cny', nameZh: '喜慶新年套裝', nameEn: 'Lunar New Year Set', emoji: '🧧' },
 ];
 
 const WARDROBE_CATALOG = [
@@ -97,6 +102,36 @@ const WARDROBE_CATALOG = [
   { id: 'princess_bottom', setId: 'princess', slot: 'bottom', nameZh: '粉白雙層蓬蓬紗裙', nameEn: 'Tulle Skirt' },
   { id: 'princess_socks', setId: 'princess', slot: 'socks', nameZh: '荷葉蕾絲花邊白襪', nameEn: 'Lace Ruffle Socks' },
   { id: 'princess_shoes', setId: 'princess', slot: 'shoes', nameZh: '淡粉蝴蝶結瑪麗珍鞋', nameEn: 'Bow Mary-Janes' },
+
+  { id: 'angel_hat', setId: 'angel', slot: 'hat', nameZh: '天使光環羽翼頭箍', nameEn: 'Angel Halo Band' },
+  { id: 'angel_top', setId: 'angel', slot: 'top', nameZh: '純白羽翼蝴蝶結上衣', nameEn: 'Angel Wing Top' },
+  { id: 'angel_bottom', setId: 'angel', slot: 'bottom', nameZh: '雲朵荷葉蓬蓬裙', nameEn: 'Cloud Ruffle Skirt' },
+  { id: 'angel_socks', setId: 'angel', slot: 'socks', nameZh: '純白小絲帶短襪', nameEn: 'White Ribbon Socks' },
+  { id: 'angel_shoes', setId: 'angel', slot: 'shoes', nameZh: '羽翼純白小皮鞋', nameEn: 'Winged Shoes' },
+
+  { id: 'devil_hat', setId: 'devil', slot: 'hat', nameZh: '紫黑俏皮小惡魔角', nameEn: 'Devil Horns' },
+  { id: 'devil_top', setId: 'devil', slot: 'top', nameZh: '蝙蝠翼紫黑長袖衫', nameEn: 'Bat Wing Top' },
+  { id: 'devil_bottom', setId: 'devil', slot: 'bottom', nameZh: '小惡魔愛心尾短褲', nameEn: 'Devil Tail Shorts' },
+  { id: 'devil_socks', setId: 'devil', slot: 'socks', nameZh: '深紫間條短襪', nameEn: 'Purple Stripe Socks' },
+  { id: 'devil_shoes', setId: 'devil', slot: 'shoes', nameZh: '酷炫紫黑綁帶短靴', nameEn: 'Dark Lace Boots' },
+
+  { id: 'dog_hat', setId: 'dog', slot: 'hat', nameZh: '垂耳斑點小狗帽', nameEn: 'Floppy Puppy Hat' },
+  { id: 'dog_top', setId: 'dog', slot: 'top', nameZh: '暖棕雪花針織毛衣', nameEn: 'Puppy Knit Sweater' },
+  { id: 'dog_bottom', setId: 'dog', slot: 'bottom', nameZh: '焦糖搖搖尾休閒褲', nameEn: 'Wagging Tail Pants' },
+  { id: 'dog_socks', setId: 'dog', slot: 'socks', nameZh: '奶茶條紋暖暖襪', nameEn: 'Milk Tea Socks' },
+  { id: 'dog_shoes', setId: 'dog', slot: 'shoes', nameZh: '毛絨狗掌室內拖鞋', nameEn: 'Puppy Paw Slippers' },
+
+  { id: 'xmas_hat', setId: 'xmas', slot: 'hat', nameZh: '毛球紅白聖誕帽', nameEn: 'Santa Pom Hat' },
+  { id: 'xmas_top', setId: 'xmas', slot: 'top', nameZh: '金鈴毛領聖誕外套', nameEn: 'Santa Bell Coat' },
+  { id: 'xmas_bottom', setId: 'xmas', slot: 'bottom', nameZh: '深棕保暖聖誕長褲', nameEn: 'Winter Warm Pants' },
+  { id: 'xmas_socks', setId: 'xmas', slot: 'socks', nameZh: '紅白糖果聖誕襪', nameEn: 'Candy Cane Socks' },
+  { id: 'xmas_shoes', setId: 'xmas', slot: 'shoes', nameZh: '毛邊深棕雪地靴', nameEn: 'Snow Fur Boots' },
+
+  { id: 'cny_hat', setId: 'cny', slot: 'hat', nameZh: '金穗紅繡雙丸子頭飾', nameEn: 'Festive Bun Clips' },
+  { id: 'cny_top', setId: 'cny', slot: 'top', nameZh: '醒獅金繡賀年唐裝', nameEn: 'Lion Dance Jacket' },
+  { id: 'cny_bottom', setId: 'cny', slot: 'bottom', nameZh: '祥雲金邊紅長褲', nameEn: 'Lucky Cloud Pants' },
+  { id: 'cny_socks', setId: 'cny', slot: 'socks', nameZh: '喜慶吉祥紅短襪', nameEn: 'Lucky Red Socks' },
+  { id: 'cny_shoes', setId: 'cny', slot: 'shoes', nameZh: '金邊紅面繡花布鞋', nameEn: 'Embroidered Shoes' },
 ];
 
 const GAME_ISLANDS = [
@@ -400,7 +435,7 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       widgetType,
       promptZh: '快啲睇清楚有幾多粒果實！一陣樹葉會遮住㗎！',
       promptEn: 'Count the fruits quickly before the leaves cover them!',
-      payload: { count, fruit, options: buildOptions(count, 1, 10) },
+      payload: { count, fruit, answer: count, options: buildOptions(count, 1, 10) },
       attempts: 0,
       isCorrect: false,
     };
@@ -448,8 +483,10 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
     if (ageTier === 'tier_7_8' && Math.random() > 0.45) {
       const fruitVal = randInt(2, 4);
       const knownLeft = randInt(2, 4);
-      const knownRight = randInt(1, 3);
+      const knownRight = randInt(1, Math.min(3, fruitVal + knownLeft - 1));
       const answer = fruitVal + knownLeft - knownRight;
+      const startOpt = Math.max(1, answer - 5);
+      const options = Array.from({ length: 6 }, (_, i) => startOpt + i);
       return {
         id: `q_${Date.now()}_${index}_${Math.random()}`,
         index,
@@ -467,7 +504,7 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
           ],
           rightItems: [{ type: 'num', value: knownRight }],
           answer,
-          options: [1, 2, 3, 4, 5, 6],
+          options,
         },
         attempts: 0,
         isCorrect: false,
@@ -495,8 +532,10 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
     }
     const a = randInt(2, 4);
     const b = randInt(3, 5);
-    const c = randInt(1, 3);
+    const c = randInt(1, Math.min(3, a + b - 1));
     const answer = a + b - c;
+    const startOpt = Math.max(1, answer - 5);
+    const options = Array.from({ length: 6 }, (_, i) => startOpt + i);
     return {
       id: `q_${Date.now()}_${index}_${Math.random()}`,
       index,
@@ -512,7 +551,7 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         ],
         rightItems: [{ type: 'num', value: c }],
         answer,
-        options: [1, 2, 3, 4, 5, 6],
+        options,
       },
       attempts: 0,
       isCorrect: false,
@@ -741,6 +780,7 @@ const createInitialSave = () => {
     version: 2,
     profile: {
       nickname: '小小數感家',
+      gender: 'boy',
       ageTier: 'tier_5_6',
       language: 'zh-HK',
       soundEnabled: true,
@@ -797,6 +837,7 @@ const loadSave = () => {
 // ==========================================
 const getAssetUrl = (key) => {
   if (key === 'char_base') return '/assets/wardrobe/base/char_base.png';
+  if (key === 'char_base_girl') return '/assets/wardrobe/base/char_base_girl.png';
   const setId = key.split('_')[0];
   return `/assets/wardrobe/${setId}/${key}.png`;
 };
@@ -804,6 +845,7 @@ const getAssetUrl = (key) => {
 const CharacterAvatar = ({
   equipped = {},
   customImages = {},
+  gender = 'boy',
   size = 240,
   headOnly = false,
   bounce = false,
@@ -815,7 +857,8 @@ const CharacterAvatar = ({
     setFailedAssets((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
   }, []);
 
-  const baseSrc = customImages.char_base || (!failedAssets.char_base ? getAssetUrl('char_base') : null);
+  const baseKey = gender === 'girl' ? 'char_base_girl' : 'char_base';
+  const baseSrc = customImages[baseKey] || (!failedAssets[baseKey] ? getAssetUrl(baseKey) : null);
 
   const renderSlotSvg = (slot) => {
     const itemId = equipped[slot];
@@ -883,6 +926,18 @@ const CharacterAvatar = ({
                 <path d="M126 183 Q130 179 135 183 Q140 179 144 183" fill="none" stroke="#E8B8C8" strokeWidth="2.5" />
               </>
             )}
+            {['angel', 'devil', 'dog', 'xmas', 'cny'].includes(setId) && (
+              <>
+                <path d="M98 182 L112 182 L112 204 Q112 213 102 214 L92 214 Q86 212 89 205 L98 197 Z" fill={setId === 'devil' ? '#58446E' : setId === 'dog' ? '#EEDCC6' : setId === 'cny' ? '#D64545' : '#FFFFFF'} />
+                <path d="M128 182 L142 182 L142 197 L151 205 Q154 212 148 214 L138 214 Q128 213 128 204 Z" fill={setId === 'devil' ? '#58446E' : setId === 'dog' ? '#EEDCC6' : setId === 'cny' ? '#D64545' : '#FFFFFF'} />
+                {setId === 'xmas' && (
+                  <>
+                    <line x1="99" y1="190" x2="111" y2="190" stroke="#D94E4E" strokeWidth="3" />
+                    <line x1="129" y1="190" x2="141" y2="190" stroke="#D94E4E" strokeWidth="3" />
+                  </>
+                )}
+              </>
+            )}
           </g>
         )}
 
@@ -915,6 +970,28 @@ const CharacterAvatar = ({
                 <path d="M94 148 L146 148 L162 178 Q140 185 120 180 Q100 185 78 178 Z" fill="#FBCAD8" />
                 <path d="M84 172 Q102 180 120 174 Q138 180 156 172 L160 179 Q140 186 120 180 Q100 186 80 179 Z" fill="#FFF3F6" />
               </>
+            )}
+            {setId === 'angel' && (
+              <path d="M94 148 L146 148 L162 178 Q140 186 120 180 Q100 186 78 178 Z" fill="#FFFDF5" />
+            )}
+            {setId === 'devil' && (
+              <>
+                <path d="M144 162 Q168 170 172 154" fill="none" stroke="#453A4E" strokeWidth="4" strokeLinecap="round" />
+                <polygon points="172,150 178,158 168,159" fill="#453A4E" />
+                <path d="M94 148 L146 148 L149 175 L125 175 L120 164 L115 175 L91 175 Z" fill="#453A4E" />
+              </>
+            )}
+            {setId === 'dog' && (
+              <>
+                <path d="M144 164 Q165 168 170 156" fill="none" stroke="#8C6239" strokeWidth="7" strokeLinecap="round" />
+                <path d="M95 148 L145 148 L148 192 L126 192 L120 168 L114 192 L92 192 Z" fill="#B89B7A" />
+              </>
+            )}
+            {setId === 'xmas' && (
+              <path d="M95 148 L145 148 L148 190 L126 190 L120 168 L114 190 L92 190 Z" fill="#63483A" />
+            )}
+            {setId === 'cny' && (
+              <path d="M95 148 L145 148 L148 194 L126 194 L120 168 L114 194 L92 194 Z" fill="#C93838" />
             )}
           </g>
         )}
@@ -963,6 +1040,12 @@ const CharacterAvatar = ({
                 <circle cx="144" cy="207" r="3" fill="#E88AA4" />
               </>
             )}
+            {['angel', 'devil', 'dog', 'xmas', 'cny'].includes(setId) && (
+              <>
+                <rect x="84" y="201" width="30" height="16" rx="8" fill={setId === 'angel' ? '#FFFDF7' : setId === 'devil' ? '#3B3045' : setId === 'dog' ? '#C79B6B' : setId === 'xmas' ? '#704935' : '#C93838'} />
+                <rect x="126" y="201" width="30" height="16" rx="8" fill={setId === 'angel' ? '#FFFDF7' : setId === 'devil' ? '#3B3045' : setId === 'dog' ? '#C79B6B' : setId === 'xmas' ? '#704935' : '#C93838'} />
+              </>
+            )}
           </g>
         )}
 
@@ -1003,6 +1086,35 @@ const CharacterAvatar = ({
                 <path d="M107 106 Q113 116 120 110 Q127 116 133 106 Z" fill="#FFFFFF" />
               </>
             )}
+            {setId === 'angel' && (
+              <>
+                <path d="M94 118 Q62 96 58 122 Q68 134 94 134 Z" fill="#E8F6FA" />
+                <path d="M146 118 Q178 96 182 122 Q172 134 146 134 Z" fill="#E8F6FA" />
+                <path d="M96 105 L94 150 L146 150 L144 105 Z" fill="#FFFDF5" />
+              </>
+            )}
+            {setId === 'devil' && (
+              <>
+                <path d="M94 118 L58 104 L68 132 L94 132 Z" fill="#4E3B5E" />
+                <path d="M146 118 L182 104 L172 132 L146 132 Z" fill="#4E3B5E" />
+                <path d="M96 105 L74 136 L84 144 L96 124 L94 148 L146 148 L144 124 L156 144 L166 136 L144 105 Z" fill="#3D3147" />
+              </>
+            )}
+            {setId === 'dog' && (
+              <path d="M96 105 L72 138 L83 146 L96 125 L94 150 L146 150 L144 125 L157 146 L168 138 L144 105 Q120 112 96 105 Z" fill="#7D5333" />
+            )}
+            {setId === 'xmas' && (
+              <>
+                <path d="M96 105 L72 138 L83 146 L96 125 L92 154 L148 154 L144 125 L157 146 L168 138 L144 105 Z" fill="#C93B3B" />
+                <circle cx="120" cy="116" r="6" fill="#F2C94C" />
+              </>
+            )}
+            {setId === 'cny' && (
+              <>
+                <path d="M96 105 L72 138 L83 146 L96 125 L93 152 L147 152 L144 125 L157 146 L168 138 L144 105 Z" fill="#D13838" />
+                <circle cx="126" cy="126" r="8" fill="#F4C063" />
+              </>
+            )}
           </g>
         )}
 
@@ -1038,6 +1150,35 @@ const CharacterAvatar = ({
             {setId === 'princess' && (
               <path d="M96 42 L102 25 L112 34 L120 18 L128 34 L138 25 L144 42 Q120 37 96 42 Z" fill="#E8A990" />
             )}
+            {setId === 'angel' && (
+              <ellipse cx="120" cy="24" rx="22" ry="6" fill="none" stroke="#F4D37A" strokeWidth="4.5" />
+            )}
+            {setId === 'devil' && (
+              <>
+                <path d="M92 42 Q86 24 98 20 Q100 32 104 38 Z" fill="#4E3B5E" />
+                <path d="M148 42 Q154 24 142 20 Q140 32 136 38 Z" fill="#4E3B5E" />
+              </>
+            )}
+            {setId === 'dog' && (
+              <>
+                <ellipse cx="78" cy="52" rx="12" ry="18" fill="#7D5333" />
+                <ellipse cx="162" cy="52" rx="12" ry="18" fill="#7D5333" />
+                <path d="M82 54 C84 24 156 24 158 54 Q120 46 82 54 Z" fill="#D4B48C" />
+              </>
+            )}
+            {setId === 'xmas' && (
+              <>
+                <path d="M82 52 C88 18 150 18 164 46 L158 54 Z" fill="#C93B3B" />
+                <rect x="78" y="48" width="84" height="12" rx="6" fill="#FFFFFF" />
+                <circle cx="166" cy="48" r="7" fill="#FFFFFF" />
+              </>
+            )}
+            {setId === 'cny' && (
+              <>
+                <circle cx="88" cy="36" r="11" fill="#D13838" />
+                <circle cx="152" cy="36" r="11" fill="#D13838" />
+              </>
+            )}
           </g>
         )}
       </svg>
@@ -1065,13 +1206,22 @@ const CharacterAvatar = ({
             src={baseSrc}
             alt="Character Base"
             onError={() => {
-              if (!customImages.char_base) markAssetFailed('char_base');
+              if (!customImages[baseKey]) markAssetFailed(baseKey);
             }}
             className="absolute inset-0 w-full h-full object-contain"
           />
         ) : (
           <svg viewBox="0 0 240 240" className="absolute inset-0 w-full h-full">
             {!headOnly && <ellipse cx="120" cy="218" rx="46" ry="8" fill="#DCE8D7" />}
+            {gender === 'girl' && (
+              <path
+                d="M78 66 C76 92 84 104 98 102 L142 102 C156 104 164 92 162 66 Z"
+                fill="#A88464"
+                stroke="#5C4B3B"
+                strokeWidth="2.8"
+                strokeLinejoin="round"
+              />
+            )}
             <g stroke="#5C4B3B" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M94 115 L72 152 Q68 159 75 162 Q81 164 85 157 L102 128 Z" fill="#FCD9BC" />
               <path d="M146 115 L168 152 Q172 159 165 162 Q159 164 155 157 L138 128 Z" fill="#FCD9BC" />
@@ -1101,8 +1251,12 @@ const CharacterAvatar = ({
             <circle cx="157" cy="70" r="8" fill="#FCD9BC" stroke="#5C4B3B" strokeWidth="2.8" />
             <ellipse cx="120" cy="68" rx="37" ry="33" fill="#FCD9BC" stroke="#5C4B3B" strokeWidth="2.8" />
             <path
-              d="M83 64 C83 28 157 28 157 64 C150 56 144 50 137 46 C133 54 124 56 118 50 C112 58 100 58 94 52 C89 58 86 61 83 64 Z"
-              fill="#967A66"
+              d={
+                gender === 'girl'
+                  ? 'M80 72 C78 26 162 26 160 72 C156 84 150 92 146 92 C148 76 146 58 139 48 C134 56 125 58 119 50 C112 58 101 58 95 49 C88 58 88 76 94 92 C88 92 82 84 80 72 Z'
+                  : 'M83 64 C83 28 157 28 157 64 C150 56 144 50 137 46 C133 54 124 56 118 50 C112 58 100 58 94 52 C89 58 86 61 83 64 Z'
+              }
+              fill={gender === 'girl' ? '#B8916C' : '#967A66'}
               stroke="#5C4B3B"
               strokeWidth="2.8"
               strokeLinejoin="round"
@@ -1354,49 +1508,52 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
     if (payload.mode === 'split') {
       const { total, partA, partB } = payload;
       return (
-        <div className="flex flex-col items-center gap-6 py-4">
-          <div className="px-4 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-[#8A6216]">
+        <div className="flex flex-col items-center gap-5 py-4 w-full">
+          <div className="px-4 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-sm sm:text-base text-[#8A6216] text-center">
             {splitCut !== null && (splitCut === partA || splitCut === partB)
               ? `${total} = ${splitCut} + ${total - splitCut}`
-              : t(`撳小剪刀 ✂️ 切開成 ${partA} 同 ${partB}`, `Tap ✂️ to split into ${partA} & ${partB}`)}
+              : t(`撳積木中間嘅小剪刀 ✂️ 切開成 ${partA} 同 ${partB}`, `Tap ✂️ between blocks to split into ${partA} & ${partB}`)}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-1 p-4 rounded-3xl bg-white border-2 border-[#E6DFD1]">
-            {Array.from({ length: total }).map((_, idx) => {
-              const isLeft = splitCut !== null && idx < splitCut;
-              const isRight = splitCut !== null && idx >= splitCut;
-              return (
-                <React.Fragment key={idx}>
-                  <div
-                    className={`w-9 h-12 sm:w-11 sm:h-14 rounded-xl border-2 flex items-center justify-center font-black text-base transition ${
-                      isLeft
-                        ? 'bg-[#8CC272] border-[#6EA355] text-white'
-                        : isRight
-                        ? 'bg-[#F4C063] border-[#D9A043] text-[#4A3B2C]'
-                        : 'bg-[#5E7C99] border-[#46617B] text-white'
-                    }`}
-                  >
-                    {idx + 1}
-                  </div>
-                  {idx < total - 1 && (
-                    <button
-                      onClick={() => {
-                        const cutVal = idx + 1;
-                        setSplitCut(cutVal);
-                        if (cutVal === partA || cutVal === partB) {
-                          onAnswer(partA);
-                        } else {
-                          onAnswer(-1);
-                        }
-                      }}
-                      className="p-1.5 rounded-full hover:bg-[#FFF0D6] active:scale-90 transition text-lg"
-                      title={t('喺呢度切開', 'Cut here')}
+          <div className="w-full overflow-x-auto pb-2">
+            <div className="flex flex-nowrap items-center justify-center gap-0.5 sm:gap-1 p-3 sm:p-4 rounded-3xl bg-white border-2 border-[#E6DFD1] min-w-max mx-auto">
+              {Array.from({ length: total }).map((_, idx) => {
+                const isLeft = splitCut !== null && idx < splitCut;
+                const isRight = splitCut !== null && idx >= splitCut;
+                return (
+                  <React.Fragment key={idx}>
+                    <div
+                      className={`w-7 h-11 sm:w-10 sm:h-14 rounded-xl border-2 flex items-center justify-center font-black text-sm sm:text-base transition shrink-0 ${
+                        isLeft
+                          ? 'bg-[#8CC272] border-[#6EA355] text-white'
+                          : isRight
+                          ? 'bg-[#F4C063] border-[#D9A043] text-[#4A3B2C]'
+                          : 'bg-[#5E7C99] border-[#46617B] text-white'
+                      }`}
                     >
-                      ✂️
-                    </button>
-                  )}
-                </React.Fragment>
-              );
-            })}
+                      {idx + 1}
+                    </div>
+                    {idx < total - 1 && (
+                      <button
+                        onClick={() => {
+                          const cutVal = idx + 1;
+                          setSplitCut(cutVal);
+                          if (cutVal === partA || cutVal === partB) {
+                            onAnswer(partA);
+                          } else {
+                            onAnswer(-1);
+                          }
+                        }}
+                        className="flex flex-col items-center justify-center px-1 py-1.5 rounded-xl hover:bg-[#FFF0D6] active:scale-90 transition shrink-0"
+                        title={t(`切喺第 ${idx + 1} 同第 ${idx + 2} 格中間`, `Cut between ${idx + 1} and ${idx + 2}`)}
+                      >
+                        <span className="text-base sm:text-lg leading-none">✂️</span>
+                        <span className="w-0.5 h-3 border-r-2 border-dashed border-[#D9A043] mt-0.5" />
+                      </button>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
           </div>
         </div>
       );
@@ -2291,6 +2448,7 @@ export default function App() {
   const [practiceWidget, setPracticeWidget] = useState(null);
   const [practiceQ, setPracticeQ] = useState(null);
   const [practiceScore, setPracticeScore] = useState(0);
+  const [showPracticeMilestone, setShowPracticeMilestone] = useState(false);
 
   const [feedback, setFeedback] = useState(null);
   const [shake, setShake] = useState(false);
@@ -2480,9 +2638,14 @@ export default function App() {
             };
           });
         } else if (view === 'practice') {
-          setPracticeScore((s) => s + 1);
+          const nextScore = practiceScore + 1;
+          setPracticeScore(nextScore);
+          if (nextScore % 10 === 0) {
+            setShowPracticeMilestone(true);
+            return;
+          }
           const nextQ = generateSingleQuestion(
-            practiceScore + 2,
+            nextScore + 1,
             save.profile.ageTier,
             save.profile.enabledOps,
             practiceWidget
@@ -2729,8 +2892,33 @@ export default function App() {
                     {t(`連續 ${save.economy.streakDays} 日`, `${save.economy.streakDays}d Streak`)}
                   </span>
                   <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#EBF5ED] text-[#4E7A56]">
-                    {t(`已收集 ${save.wardrobe.ownedIds.length}/25`, `${save.wardrobe.ownedIds.length}/25 Items`)}
+                    {t(`已收集 ${save.wardrobe.ownedIds.length}/${WARDROBE_CATALOG.length}`, `${save.wardrobe.ownedIds.length}/${WARDROBE_CATALOG.length} Items`)}
                   </span>
+                </div>
+
+                <div className="w-full flex items-center justify-center gap-1.5 mb-3 bg-[#FAF7F0] p-1 rounded-full border border-[#E6DFD1]">
+                  {[
+                    { id: 'boy', labelZh: '👦 男仔', labelEn: '👦 Boy' },
+                    { id: 'girl', labelZh: '👧 女仔', labelEn: '👧 Girl' },
+                  ].map((g) => (
+                    <button
+                      key={g.id}
+                      onClick={() => {
+                        if (save.profile.soundEnabled) soundFX.playClick();
+                        setSave((prev) => ({
+                          ...prev,
+                          profile: { ...prev.profile, gender: g.id },
+                        }));
+                      }}
+                      className={`flex-1 py-1 rounded-full text-xs font-extrabold transition ${
+                        (save.profile.gender || 'boy') === g.id
+                          ? 'bg-[#4E7A56] text-white shadow-xs'
+                          : 'text-[#7C6A58] hover:bg-white'
+                      }`}
+                    >
+                      {t(g.labelZh, g.labelEn)}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#F1F8EE] to-[#E5F1E0] border-2 border-[#D7E8D2] py-4 flex flex-col items-center">
@@ -2740,6 +2928,7 @@ export default function App() {
                   <CharacterAvatar
                     equipped={save.wardrobe.equipped}
                     customImages={customImages}
+                    gender={save.profile.gender || 'boy'}
                     size={210}
                     bounce={avatarBounce}
                     onClick={() => {
@@ -2881,6 +3070,7 @@ export default function App() {
                 <CharacterAvatar
                   equipped={save.wardrobe.equipped}
                   customImages={customImages}
+                  gender={save.profile.gender || 'boy'}
                   size={54}
                   headOnly
                   bounce={avatarBounce}
@@ -3078,6 +3268,7 @@ export default function App() {
                 <CharacterAvatar
                   equipped={save.wardrobe.equipped}
                   customImages={customImages}
+                  gender={save.profile.gender || 'boy'}
                   size={250}
                 />
               </div>
@@ -3193,7 +3384,7 @@ export default function App() {
                 🪙 {t(`目前扭蛋幣：${save.economy.gachaCoins}`, `Coins: ${save.economy.gachaCoins}`)}
               </span>
               <span className="px-3 py-1.5 rounded-full bg-[#EBF5ED] border border-[#C8DEC9] text-[#4E7A56]">
-                👕 {t(`已解鎖服飾：${save.wardrobe.ownedIds.length} / 25`, `Unlocked: ${save.wardrobe.ownedIds.length}/25`)}
+                👕 {t(`已解鎖服飾：${save.wardrobe.ownedIds.length} / ${WARDROBE_CATALOG.length}`, `Unlocked: ${save.wardrobe.ownedIds.length}/${WARDROBE_CATALOG.length}`)}
               </span>
               <span className="px-3 py-1.5 rounded-full bg-[#FAF7F0] border border-[#E6DFD1] text-[#6E5D4D]">
                 🖼️ {t(`暫存試穿圖：${Object.keys(customImages).length} 張`, `Temp PNGs: ${Object.keys(customImages).length}`)}
@@ -3251,12 +3442,12 @@ export default function App() {
                       economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 },
                     }));
                     triggerParentToast(
-                      t(`✅ 已增加 5 個扭蛋幣！（目前共有 ${nextCoins} 個）`, `✅ +5 Gacha Coins! (Total: ${nextCoins})`)
+                      t(`✅ 已解鎖全部 ${WARDROBE_CATALOG.length} 件服飾！而家可以返去「衣櫃換裝」試穿！`, `✅ All ${WARDROBE_CATALOG.length} outfits unlocked! Go to Wardrobe to try them on!`)
                     );
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#F4B841] hover:bg-[#E5A72F] active:scale-95 transition font-extrabold text-sm cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
                 >
-                  +5 扭蛋幣
+                  一鍵解鎖全 {WARDROBE_CATALOG.length} 件服飾
                 </button>
                 <button
                   onClick={() => {
@@ -3321,12 +3512,17 @@ export default function App() {
               </p>
 
               <div className="flex justify-center py-2 rounded-2xl bg-[#F1F8EE] border border-[#D7E8D2]">
-                <CharacterAvatar equipped={save.wardrobe.equipped} customImages={customImages} size={150} />
+                <CharacterAvatar
+                  equipped={save.wardrobe.equipped}
+                  customImages={customImages}
+                  gender={save.profile.gender || 'boy'}
+                  size={150}
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
                 <label className="p-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#C8DEC9] flex items-center justify-between cursor-pointer text-xs font-extrabold">
-                  <span>🧍 基準素體 (char_base)</span>
+                  <span>👦 男仔素體 (char_base)</span>
                   <input
                     type="file"
                     accept="image/png,image/webp,image/jpeg"
@@ -3334,11 +3530,28 @@ export default function App() {
                     onChange={(e) => {
                       handlePngUpload('char_base', e.target.files?.[0]);
                       e.target.value = '';
-                      triggerParentToast(t('✅ 已載入基準素體預覽！', '✅ Base sprite preview loaded!'));
+                      triggerParentToast(t('✅ 已載入男仔素體預覽！', '✅ Boy base preview loaded!'));
                     }}
                   />
                   <span className="px-2 py-1 rounded-lg bg-white text-[#4E7A56]">
                     {customImages.char_base ? '已上傳 ✓' : '上傳'}
+                  </span>
+                </label>
+
+                <label className="p-3 rounded-2xl bg-[#FDF0F3] border-2 border-[#F2C6D2] flex items-center justify-between cursor-pointer text-xs font-extrabold">
+                  <span>👧 女仔素體 (char_base_girl)</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/webp,image/jpeg"
+                    className="hidden"
+                    onChange={(e) => {
+                      handlePngUpload('char_base_girl', e.target.files?.[0]);
+                      e.target.value = '';
+                      triggerParentToast(t('✅ 已載入女仔素體預覽！', '✅ Girl base preview loaded!'));
+                    }}
+                  />
+                  <span className="px-2 py-1 rounded-lg bg-white text-[#B84B6E]">
+                    {customImages.char_base_girl ? '已上傳 ✓' : '上傳'}
                   </span>
                 </label>
 
@@ -3434,6 +3647,49 @@ export default function App() {
             >
               🪙 {t('即刻去扭蛋機！', 'Go to Gacha Machine!')}
             </button>
+          </div>
+        </div>
+      )}
+
+      {showPracticeMilestone && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#4E7A56] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
+            <div className="text-6xl">🌟🎉</div>
+            <h3 className="text-2xl font-black text-[#4E7A56]">
+              {t(`好叻呀！已經完成 ${practiceScore} 題！`, `Awesome! ${practiceScore} Questions Done!`)}
+            </h3>
+            <p className="text-sm font-bold text-[#7C6A58]">
+              {t('你想繼續玩多 10 題，定係返去首頁揀其他遊戲？', 'Want to keep playing or go back to the home screen?')}
+            </p>
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <button
+                onClick={() => {
+                  if (save.profile.soundEnabled) soundFX.playClick();
+                  setShowPracticeMilestone(false);
+                  const nextQ = generateSingleQuestion(
+                    practiceScore + 1,
+                    save.profile.ageTier,
+                    save.profile.enabledOps,
+                    practiceWidget
+                  );
+                  setPracticeQ(nextQ);
+                  speak(lang === 'zh-HK' ? nextQ.promptZh : nextQ.promptEn);
+                }}
+                className="py-3 rounded-2xl bg-[#4E7A56] hover:bg-[#3F6646] text-white font-black text-sm shadow-md"
+              >
+                {t('繼續遊戲', 'Continue')}
+              </button>
+              <button
+                onClick={() => {
+                  if (save.profile.soundEnabled) soundFX.playClick();
+                  setShowPracticeMilestone(false);
+                  setView('home');
+                }}
+                className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] text-[#4A3B2C] font-black text-sm"
+              >
+                {t('回到首頁', 'Back Home')}
+              </button>
+            </div>
           </div>
         </div>
       )}
