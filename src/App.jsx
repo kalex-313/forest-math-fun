@@ -123,7 +123,7 @@ const WARDROBE_CATALOG = [
 
   { id: 'xmas_hat', setId: 'xmas', slot: 'hat', nameZh: '毛球紅白聖誕帽', nameEn: 'Santa Pom Hat' },
   { id: 'xmas_top', setId: 'xmas', slot: 'top', nameZh: '金鈴毛領聖誕外套', nameEn: 'Santa Bell Coat' },
-  { id: 'xmas_bottom', setId: 'xmas', slot: 'bottom', nameZh: '深棕保暖聖誕長褲', nameEn: 'Winter Warm Pants' },
+  { id: 'xmas_bottom', setId: 'xmas', slot: 'bottom', nameZh: '森林綠毛邊聖誕長褲', nameEn: 'Green Fur-Trim Xmas Pants' },
   { id: 'xmas_socks', setId: 'xmas', slot: 'socks', nameZh: '紅白糖果聖誕襪', nameEn: 'Candy Cane Socks' },
   { id: 'xmas_shoes', setId: 'xmas', slot: 'shoes', nameZh: '毛邊深棕雪地靴', nameEn: 'Snow Fur Boots' },
 
@@ -1105,8 +1105,9 @@ const CharacterAvatar = ({
             )}
             {setId === 'xmas' && (
               <>
-                <path d="M96 105 L72 138 L83 146 L96 125 L92 154 L148 154 L144 125 L157 146 L168 138 L144 105 Z" fill="#C93B3B" />
-                <circle cx="120" cy="116" r="6" fill="#F2C94C" />
+                <path d="M95 148 L145 148 L148 190 L126 190 L120 168 L114 190 L92 190 Z" fill="#4E7A56" />
+                <rect x="91" y="184" width="24" height="8" rx="4" fill="#FFFFFF" />
+                <rect x="125" y="184" width="24" height="8" rx="4" fill="#FFFFFF" />
               </>
             )}
             {setId === 'cny' && (
@@ -3440,6 +3441,24 @@ export default function App() {
                     setSave((prev) => ({
                       ...prev,
                       economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 },
+                    }));
+                    triggerParentToast(
+                      t(`✅ 已增加 5 個扭蛋幣！目前共有 ${nextCoins} 個！`, `✅ Added 5 Gacha Coins! Total: ${nextCoins}`)
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#F4B841] hover:bg-[#E5A72F] active:scale-95 transition text-[#4A3B2C] font-extrabold text-sm cursor-pointer"
+                >
+                  +5 扭蛋幣
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    setSave((prev) => ({
+                      ...prev,
+                      wardrobe: {
+                        ...prev.wardrobe,
+                        ownedIds: WARDROBE_CATALOG.map((c) => c.id),
+                      },
                     }));
                     triggerParentToast(
                       t(`✅ 已解鎖全部 ${WARDROBE_CATALOG.length} 件服飾！而家可以返去「衣櫃換裝」試穿！`, `✅ All ${WARDROBE_CATALOG.length} outfits unlocked! Go to Wardrobe to try them on!`)
