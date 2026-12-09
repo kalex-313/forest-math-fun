@@ -136,6 +136,7 @@ const WARDROBE_CATALOG = [
 ];
 
 const GAME_ISLANDS = [
+  { id: 'number_recognition', icon: '🔢', titleZh: '認數字', titleEn: 'Number Recognition', descZh: '認識 1–10 數字與數量配對', descEn: 'Learn numbers 1-10', badgeZh: '數字啟蒙', tiers: ['tier_3_4'] },
   { id: 'size_compare', icon: '🧸', titleZh: '大小比較', titleEn: 'Big & Small', descZh: '分辨大物件與小物件', descEn: 'Compare big vs small', badgeZh: '啟蒙感知', tiers: ['tier_3_4'] },
   { id: 'spatial_hide', icon: '🐱', titleZh: '空間躲貓貓', titleEn: 'Spatial Hide & Seek', descZh: '上面、下面與盒內位置', descEn: 'On, under & inside', badgeZh: '空間方位', tiers: ['tier_3_4'] },
   { id: 'more_less', icon: '🍎', titleZh: '多與少對比', titleEn: 'More or Less', descZh: '比較哪一碟水果數量較多', descEn: 'Compare quantities', badgeZh: '數量直覺', tiers: ['tier_3_4'] },
@@ -292,6 +293,7 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
   if (!widgetType) {
     if (ageTier === 'tier_3_4') {
       widgetType = shuffle([
+        'number_recognition',
         'size_compare',
         'spatial_hide',
         'more_less',
@@ -313,6 +315,79 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       if (ops.includes('mul') || ops.includes('div')) pool.push('array_grid', 'array_grid');
       widgetType = shuffle(pool)[0];
     }
+  }
+
+  if (widgetType === 'number_recognition') {
+    const targetNum = randInt(1, 10);
+    const options = buildOptions(targetNum, 1, 10);
+    const zhNumWords = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    const mode = Math.random() > 0.5 ? 'listen' : 'count';
+
+    if (mode === 'listen') {
+      return {
+        id: `q_${Date.now()}_${index}_${Math.random()}`,
+        index,
+        op: 'add',
+        widgetType,
+        promptZh: '請聆聽語音，選出正確的數字。',
+        speechZh: `請撳出數字 ${targetNum}！`,
+        promptEn: 'Listen carefully and tap the right number!',
+        speechEn: `Please tap the number ${targetNum}!`,
+        hintZh: `提示：可點擊大喇叭再聽一次，也可以數數看下方共有 ${targetNum} 粒圓點（中文寫作「${zhNumWords[targetNum]}」）。`,
+        hintEn: `Hint: Tap the big speaker to listen again, or count the ${targetNum} dots below.`,
+        parentTipZh: '家長伴玩：可與小朋友一同唸出這個數字，並用手指比出相同數量，加深數字讀音與外形的連結。',
+        parentTipEn: 'Parent Tip: Say the number aloud together and show the same count on your fingers!',
+        payload: {
+          mode: 'listen',
+          targetNum,
+          zhWord: zhNumWords[targetNum],
+          listenSpeechZh: `數字 ${targetNum}！請撳出數字 ${targetNum}！`,
+          listenSpeechEn: `Number ${targetNum}! Please tap the number ${targetNum}!`,
+          options,
+          answer: targetNum,
+        },
+        attempts: 0,
+        isCorrect: false,
+      };
+    }
+
+    const forestItems = [
+      { emoji: '🍎', zh: '蘋果', speechZh: '蘋果', en: 'apples' },
+      { emoji: '🍓', zh: '士多啤梨', speechZh: '士多啤梨', en: 'strawberries' },
+      { emoji: '🍌', zh: '香蕉', speechZh: '香蕉', en: 'bananas' },
+      { emoji: '🍊', zh: '橙', speechZh: '橙', en: 'oranges' },
+      { emoji: '🍄', zh: '蘑菇', speechZh: '蘑菇', en: 'mushrooms' },
+      { emoji: '🌸', zh: '小花', speechZh: '花仔', en: 'flowers' },
+      { emoji: '🦋', zh: '蝴蝶', speechZh: '蝴蝶', en: 'butterflies' },
+      { emoji: '🌰', zh: '橡果', speechZh: '橡果', en: 'acorns' },
+    ];
+    const item = forestItems[randInt(0, forestItems.length - 1)];
+
+    return {
+      id: `q_${Date.now()}_${index}_${Math.random()}`,
+      index,
+      op: 'add',
+      widgetType,
+      promptZh: `請數一數圖中有多少個${item.zh}，並選出正確的數字。`,
+      speechZh: `一齊數吓有幾多個${item.speechZh}啦！數完撳出正確嘅數字！`,
+      promptEn: `Count the ${item.en} and tap the matching number!`,
+      speechEn: `Let's count how many ${item.en} there are, then tap the matching number!`,
+      hintZh: `提示：用手指逐個點數圖中的${item.zh}，從 1 開始慢慢數到最後一個（答案寫作「${zhNumWords[targetNum]}」）。`,
+      hintEn: `Hint: Tap and count each one slowly from 1 to the last one.`,
+      parentTipZh: '家長伴玩：鼓勵小朋友用手指逐個點著圖案大聲數「1、2、3……」，數完後再對應下方的數字卡片。',
+      parentTipEn: 'Parent Tip: Point and count each picture aloud ("1, 2, 3...") before tapping the number card!',
+      payload: {
+        mode: 'count',
+        targetNum,
+        emoji: item.emoji,
+        itemZh: item.zh,
+        itemEn: item.en,
+        options,
+        answer: targetNum,
+      },
+      attempts: 0,
+      isCorrect: false,
+    };
   }
 
   if (widgetType === 'size_compare') {
@@ -1351,7 +1426,7 @@ const CharacterAvatar = ({
 // ==========================================
 // 6. INTERACTIVE MATH WIDGETS
 // ==========================================
-const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled }) => {
+const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled, onSpeak }) => {
   const t = (zh, en) => (lang === 'zh-HK' ? zh : en);
   const { widgetType, payload } = question;
 
@@ -1368,6 +1443,8 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
   const [showXray, setShowXray] = useState(false);
   const [trainPicked, setTrainPicked] = useState(null);
   const [playingCar, setPlayingCar] = useState(-1);
+  const [speakerPulse, setSpeakerPulse] = useState(false);
+  const [countedDots, setCountedDots] = useState([]);
 
   useEffect(() => {
     setLeafHidden(false);
@@ -1381,6 +1458,8 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
     setShowXray(false);
     setTrainPicked(null);
     setPlayingCar(-1);
+    setSpeakerPulse(false);
+    setCountedDots([]);
 
     if (widgetType === 'subitizing') {
       const timer = setTimeout(() => setLeafHidden(true), 2400);
@@ -1393,6 +1472,131 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
       💡 {t(question.hintZh, question.hintEn)}
     </div>
   );
+
+  if (widgetType === 'number_recognition') {
+    const numberOptionGrid = (
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-lg">
+        {payload.options.map((opt) => (
+          <button
+            key={opt}
+            onClick={() => onAnswer(opt)}
+            className="py-5 sm:py-6 rounded-3xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] hover:bg-[#F6FBF7] text-3xl sm:text-4xl font-black text-[#4A3B2C] shadow-sm active:translate-y-0.5 active:scale-95 transition"
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+    );
+
+    if (payload.mode === 'listen') {
+      return (
+        <div className="flex flex-col items-center gap-6 py-3">
+          <div className="flex flex-col items-center gap-3">
+            <button
+              onClick={() => {
+                if (soundEnabled) soundFX.playClick();
+                setSpeakerPulse(true);
+                setTimeout(() => setSpeakerPulse(false), 750);
+                onSpeak?.(t(payload.listenSpeechZh, payload.listenSpeechEn), true);
+              }}
+              aria-label={t('點擊重聽數字', 'Tap to hear the number again')}
+              className={`w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-[#FFE699] to-[#F4B841] border-4 border-[#D99B26] shadow-lg hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center gap-1.5 text-[#4A3B2C] ${
+                speakerPulse ? 'scale-105 ring-8 ring-[#F4B841]/35' : ''
+              }`}
+            >
+              <Volume2 className={`w-16 h-16 sm:w-20 sm:h-20 ${speakerPulse ? 'animate-bounce' : ''}`} />
+              <span className="font-black text-base sm:text-lg">
+                {t('再聽一次', 'Listen')}
+              </span>
+            </button>
+            <div className="text-sm sm:text-base font-extrabold text-[#7C6A58]">
+              🔊 {t('點擊大喇叭即可重聽數字語音', 'Tap the big speaker to listen again')}
+            </div>
+          </div>
+
+          {showHint && (
+            <div className="w-full max-w-md rounded-2xl bg-[#F3F8F1] border-2 border-dashed border-[#B7D3B9] p-4 flex flex-col items-center gap-2">
+              <div className="text-xs sm:text-sm font-extrabold text-[#4E7A56]">
+                {t('數數小幫手：數一數有多少粒小圓點', 'Counting Helper: Count the dots')}
+              </div>
+              <div
+                className={
+                  payload.targetNum <= 5
+                    ? 'flex justify-center gap-2.5'
+                    : 'grid grid-cols-5 gap-2.5 justify-items-center'
+                }
+              >
+                {Array.from({ length: payload.targetNum }).map((_, idx) => (
+                  <span
+                    key={idx}
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#4E7A56] border-2 border-[#3B6443] shadow-xs"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {hintBanner}
+          {numberOptionGrid}
+
+          {question.parentTipZh && (
+            <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
+              👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex flex-col items-center gap-6 py-3">
+        <div className="w-full max-w-lg rounded-3xl bg-[#F3F8F1] border-2 border-dashed border-[#B7D3B9] p-5 sm:p-6 flex flex-col items-center gap-3">
+          <div
+            className={
+              payload.targetNum <= 5
+                ? 'flex flex-wrap justify-center gap-3 sm:gap-4'
+                : 'grid grid-cols-5 gap-2.5 sm:gap-3.5 justify-items-center w-full max-w-md'
+            }
+          >
+            {Array.from({ length: payload.targetNum }).map((_, idx) => {
+              const isMarked = countedDots.includes(idx);
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    if (soundEnabled) soundFX.playClick();
+                    setCountedDots((prev) =>
+                      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
+                    );
+                  }}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 flex items-center justify-center text-4xl sm:text-5xl transition active:scale-90 ${
+                    isMarked
+                      ? 'bg-[#E3F2E5] border-[#4E7A56] scale-105 shadow-xs'
+                      : 'bg-white/90 border-[#D7E8D2] hover:border-[#8CC272]'
+                  }`}
+                >
+                  {payload.emoji}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-xs sm:text-sm font-bold text-[#5C7A60]">
+            👆 {t('可逐個輕點圖案協助點數', 'Tap each picture as you count')}
+          </div>
+        </div>
+
+        {hintBanner}
+        {numberOptionGrid}
+
+        {question.parentTipZh && (
+          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
+            👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (widgetType === 'size_compare') {
     const { emoji, bigOnLeft } = payload;
@@ -2573,7 +2777,7 @@ export default function App() {
     (q) => {
       if (!q) return '';
       if (lang === 'zh-HK') return q.speechZh || q.promptZh;
-      return q.promptEn;
+      return q.speechEn || q.promptEn;
     },
     [lang]
   );
@@ -3261,6 +3465,7 @@ export default function App() {
                 showHint={isHintVisible}
                 lang={lang}
                 soundEnabled={save.profile.soundEnabled}
+                onSpeak={speak}
               />
 
               {feedback === 'correct' && (
@@ -3388,3 +3593,588 @@ export default function App() {
                       wardrobe: {
                         ...prev.wardrobe,
                         equipped: { hat: null, top: null, bottom: null, socks: null, shoes: null },
+                      },
+                    }))
+                  }
+                  className="text-xs font-extrabold text-[#8E7F6F] hover:text-[#4A3B2C]"
+                >
+                  {t('全部除低', 'Clear All')}
+                </button>
+              </div>
+
+              <div className="w-full rounded-3xl bg-[#F1F8EE] border-2 border-[#D7E8D2] py-5">
+                <CharacterAvatar
+                  equipped={save.wardrobe.equipped}
+                  customImages={customImages}
+                  gender={save.profile.gender || 'boy'}
+                  size={250}
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-black text-lg">👕 {t('森林衣櫃', 'Forest Wardrobe')}</h2>
+                <span className="px-3 py-1 rounded-full bg-[#F4F0FA] border border-[#DCCCF2] text-xs font-extrabold text-[#6B4C8A]">
+                  ⭐ {t(`星星碎片：${save.economy.starFragments}/3（滿 3 粒可兌換）`, `Stars: ${save.economy.starFragments}/3`)}
+                </span>
+              </div>
+
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {SLOTS.map((sl) => (
+                  <button
+                    key={sl.id}
+                    onClick={() => setActiveSlot(sl.id)}
+                    className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm shrink-0 transition ${
+                      activeSlot === sl.id
+                        ? 'bg-[#4E7A56] border-[#4E7A56] text-white'
+                        : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#6E5D4D]'
+                    }`}
+                  >
+                    {sl.icon} {t(sl.labelZh, sl.labelEn)}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {WARDROBE_CATALOG.filter((it) => it.slot === activeSlot).map((item) => {
+                  const isOwned = save.wardrobe.ownedIds.includes(item.id);
+                  const isEquipped = save.wardrobe.equipped[item.slot] === item.id;
+                  const setMeta = OUTFIT_SETS.find((s) => s.id === item.setId);
+                  return (
+                    <div
+                      key={item.id}
+                      className={`p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${
+                        isEquipped
+                          ? 'bg-[#EBF5ED] border-[#4E7A56]'
+                          : isOwned
+                          ? 'bg-[#FAF7F0] border-[#E6DFD1]'
+                          : 'bg-[#F8F6F2] border-dashed border-[#DDD4C5] opacity-80'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-11 h-11 rounded-xl bg-white border border-[#E6DFD1] flex items-center justify-center text-2xl shrink-0">
+                          {setMeta?.emoji}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-extrabold text-sm truncate">
+                            {t(item.nameZh, item.nameEn)}
+                          </div>
+                          <div className="text-[11px] font-bold text-[#8E7F6F]">
+                            {t(setMeta?.nameZh, setMeta?.nameEn)}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isOwned ? (
+                        <button
+                          onClick={() => handleEquip(item)}
+                          className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs shrink-0 ${
+                            isEquipped
+                              ? 'bg-[#4E7A56] text-white'
+                              : 'bg-white border-2 border-[#E6DFD1] text-[#4A3B2C]'
+                          }`}
+                        >
+                          {isEquipped ? t('著緊', 'On') : t('著上身', 'Wear')}
+                        </button>
+                      ) : save.economy.starFragments >= 3 ? (
+                        <button
+                          onClick={() => handleRedeemFragment(item)}
+                          className="px-3 py-1.5 rounded-xl bg-[#8867A8] text-white font-extrabold text-xs shrink-0"
+                        >
+                          ⭐ {t('3碎片兌換', 'Redeem')}
+                        </button>
+                      ) : (
+                        <span className="text-xs font-bold text-[#A59887] flex items-center gap-1 shrink-0">
+                          <Lock className="w-3.5 h-3.5" /> {t('未解鎖', 'Locked')}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'parent' && (
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 sm:p-7 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E6DFD1] pb-4">
+              <h2 className="font-black text-xl flex items-center gap-2">
+                👨‍👩‍👧 {t('家長專區與素材測試台', 'Parent Zone & Asset Tester')}
+              </h2>
+              <button
+                onClick={() => setView('home')}
+                className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm"
+              >
+                {t('返回主頁', 'Back')}
+              </button>
+            </div>
+
+            {parentToast && (
+              <div className="px-4 py-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#4E7A56] text-[#3B6443] font-extrabold text-sm shadow-xs">
+                {parentToast}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2 text-xs font-extrabold">
+              <span className="px-3 py-1.5 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-[#8A6216]">
+                🪙 {t(`目前扭蛋幣：${save.economy.gachaCoins}`, `Coins: ${save.economy.gachaCoins}`)}
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-[#EBF5ED] border border-[#C8DEC9] text-[#4E7A56]">
+                👕 {t(`已解鎖服飾：${save.wardrobe.ownedIds.length} / ${WARDROBE_CATALOG.length}`, `Unlocked: ${save.wardrobe.ownedIds.length}/${WARDROBE_CATALOG.length}`)}
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-[#FAF7F0] border border-[#E6DFD1] text-[#6E5D4D]">
+                🖼️ {t(`暫存試穿圖：${Object.keys(customImages).length} 張`, `Temp PNGs: ${Object.keys(customImages).length}`)}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-extrabold text-sm text-[#6E5D4D]">
+                {t('四則運算開關', 'Math Operations')}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'add', label: '➕ 加法 (+)' },
+                  { id: 'sub', label: '➖ 減法 (−)' },
+                  { id: 'mul', label: '✖️ 乘法 (×)' },
+                  { id: 'div', label: '➗ 除法 (÷)' },
+                ].map((op) => (
+                  <button
+                    key={op.id}
+                    onClick={() =>
+                      setSave((prev) => ({
+                        ...prev,
+                        profile: {
+                          ...prev.profile,
+                          enabledOps: {
+                            ...prev.profile.enabledOps,
+                            [op.id]: !prev.profile.enabledOps[op.id],
+                          },
+                        },
+                      }))
+                    }
+                    className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm ${
+                      save.profile.enabledOps[op.id]
+                        ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
+                        : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#A59887]'
+                    }`}
+                  >
+                    {op.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-extrabold text-sm text-[#6E5D4D]">
+                {t('快速測試工具（方便試玩扭蛋與換裝）', 'Quick Demo Tools')}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    const nextCoins = save.economy.gachaCoins + 5;
+                    setSave((prev) => ({
+                      ...prev,
+                      economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 },
+                    }));
+                    triggerParentToast(
+                      t(`✅ 已增加 5 個扭蛋幣！目前共有 ${nextCoins} 個！`, `✅ Added 5 Gacha Coins! Total: ${nextCoins}`)
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#F4B841] hover:bg-[#E5A72F] active:scale-95 transition text-[#4A3B2C] font-extrabold text-sm cursor-pointer"
+                >
+                  +5 扭蛋幣
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    setSave((prev) => ({
+                      ...prev,
+                      wardrobe: {
+                        ...prev.wardrobe,
+                        ownedIds: WARDROBE_CATALOG.map((c) => c.id),
+                      },
+                    }));
+                    triggerParentToast(
+                      t(`✅ 已解鎖全部 ${WARDROBE_CATALOG.length} 件服飾！而家可以返去「衣櫃換裝」試穿！`, `✅ All ${WARDROBE_CATALOG.length} outfits unlocked! Go to Wardrobe to try them on!`)
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
+                >
+                  一鍵解鎖全 {WARDROBE_CATALOG.length} 件服飾
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playGachaPop();
+                    setSave((prev) => ({
+                      ...prev,
+                      wardrobe: {
+                        ...prev.wardrobe,
+                        ownedIds: WARDROBE_CATALOG.map((c) => c.id),
+                      },
+                    }));
+                    triggerParentToast(
+                      t('✅ 已解鎖全部 25 件服飾！而家可以返去「衣櫃換裝」試穿！', '✅ All 25 outfits unlocked! Go to Wardrobe to try them on!')
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
+                >
+                  一鍵解鎖全 25 件服飾
+                </button>
+                <button
+                  onClick={() => {
+                    if (save.profile.soundEnabled) soundFX.playClick();
+                    try {
+                      localStorage.removeItem(SAVE_KEY);
+                    } catch {}
+                    setSave(createInitialSave());
+                    setCustomImages({});
+                    triggerParentToast(
+                      t('🔄 已重置全部遊戲進度、扭蛋幣同暫存試穿圖！', '🔄 All progress, coins & uploaded test images reset!')
+                    );
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#FCE8E6] hover:bg-[#F9D6D2] active:scale-95 transition text-[#B83B2E] font-extrabold text-sm cursor-pointer"
+                >
+                  重置全部進度
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-dashed border-[#E6DFD1]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-extrabold text-base text-[#4A3B2C] flex items-center gap-2">
+                  <Upload className="w-4 h-4 text-[#4E7A56]" />
+                  {t('Nano Banana 2 透明 PNG 疊圖試穿測試', 'Custom Transparent PNG Layer Tester')}
+                </h3>
+                {Object.keys(customImages).length > 0 && (
+                  <button
+                    onClick={() => {
+                      setCustomImages({});
+                      triggerParentToast(t('🧹 已清除所有暫存試穿圖片！', '🧹 Cleared all temporary test PNGs!'));
+                    }}
+                    className="px-3 py-1 rounded-xl bg-[#FAF7F0] border border-[#E6DFD1] text-xs font-extrabold text-[#B83B2E]"
+                  >
+                    {t('清除暫存試穿圖', 'Clear Temp PNGs')}
+                  </button>
+                )}
+              </div>
+              <p className="text-xs font-bold text-[#7C6A58]">
+                {t(
+                  '你可以直接上傳去背後嘅 char_base.png 同各套裝散件 PNG，畫面會即時 1:1 套落角色度檢查對位效果！',
+                  'Upload transparent PNGs for char_base and outfit pieces to preview 1:1 layering live.'
+                )}
+              </p>
+
+              <div className="flex justify-center py-2 rounded-2xl bg-[#F1F8EE] border border-[#D7E8D2]">
+                <CharacterAvatar
+                  equipped={save.wardrobe.equipped}
+                  customImages={customImages}
+                  gender={save.profile.gender || 'boy'}
+                  size={150}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                <label className="p-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#C8DEC9] flex items-center justify-between cursor-pointer text-xs font-extrabold">
+                  <span>👦 男仔素體 (char_base)</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/webp,image/jpeg"
+                    className="hidden"
+                    onChange={(e) => {
+                      handlePngUpload('char_base', e.target.files?.[0]);
+                      e.target.value = '';
+                      triggerParentToast(t('✅ 已載入男仔素體預覽！', '✅ Boy base preview loaded!'));
+                    }}
+                  />
+                  <span className="px-2 py-1 rounded-lg bg-white text-[#4E7A56]">
+                    {customImages.char_base ? '已上傳 ✓' : '上傳'}
+                  </span>
+                </label>
+
+                <label className="p-3 rounded-2xl bg-[#FDF0F3] border-2 border-[#F2C6D2] flex items-center justify-between cursor-pointer text-xs font-extrabold">
+                  <span>👧 女仔素體 (char_base_girl)</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/webp,image/jpeg"
+                    className="hidden"
+                    onChange={(e) => {
+                      handlePngUpload('char_base_girl', e.target.files?.[0]);
+                      e.target.value = '';
+                      triggerParentToast(t('✅ 已載入女仔素體預覽！', '✅ Girl base preview loaded!'));
+                    }}
+                  />
+                  <span className="px-2 py-1 rounded-lg bg-white text-[#B84B6E]">
+                    {customImages.char_base_girl ? '已上傳 ✓' : '上傳'}
+                  </span>
+                </label>
+
+                {WARDROBE_CATALOG.map((item) => (
+                  <label
+                    key={item.id}
+                    className="p-3 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-between cursor-pointer text-xs font-bold"
+                  >
+                    <span className="truncate pr-2">{item.nameZh}</span>
+                    <input
+                      type="file"
+                      accept="image/png,image/webp,image/jpeg"
+                      className="hidden"
+                      onChange={(e) => {
+                        handlePngUpload(item.id, e.target.files?.[0]);
+                        e.target.value = '';
+                        triggerParentToast(t(`✅ 已載入「${item.nameZh}」預覽！`, `✅ Loaded ${item.nameEn}!`));
+                      }}
+                    />
+                    <span className="px-2 py-1 rounded-lg bg-white border border-[#E6DFD1] text-[#4E7A56] shrink-0">
+                      {customImages[item.id] ? '已上傳 ✓' : '上傳'}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {showParentLock && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-xs w-full text-center space-y-4 shadow-xl">
+            <div className="flex justify-between items-center">
+              <span className="font-extrabold text-base">🔒 {t('家長驗證', 'Parent Gate')}</span>
+              <button onClick={() => setShowParentLock(false)} className="p-1">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-sm font-bold text-[#7C6A58]">
+              {t('請輸入正確答案進入家長專區：', 'Solve to enter Parent Zone:')}
+            </p>
+            <div className="text-2xl font-black text-[#4E7A56]">13 × 6 = ?</div>
+            <input
+              type="number"
+              value={parentLockInput}
+              onChange={(e) => {
+                setParentLockInput(e.target.value);
+                setParentLockError(false);
+              }}
+              placeholder="78"
+              className="w-full text-center text-xl font-black py-2.5 rounded-2xl border-2 border-[#E6DFD1] focus:border-[#4E7A56] outline-none"
+            />
+            {parentLockError && (
+              <div className="text-xs font-bold text-[#D95B5B]">
+                {t('答案唔啱，再試下！（提示：78）', 'Incorrect! (Hint: 78)')}
+              </div>
+            )}
+            <button
+              onClick={() => {
+                if (parentLockInput.trim() === '78') {
+                  setShowParentLock(false);
+                  setView('parent');
+                } else {
+                  setParentLockError(true);
+                }
+              }}
+              className="w-full py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold"
+            >
+              {t('確認進入', 'Unlock')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showDailyComplete && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#F4B841] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
+            <div className="text-6xl">🎉🎁</div>
+            <h3 className="text-2xl font-black text-[#4E7A56]">
+              {t('完成今日 10 題挑戰！', 'Daily 10 Complete!')}
+            </h3>
+            <p className="text-sm font-bold text-[#7C6A58]">
+              {t('你獲得咗 1 個森林扭蛋幣！快啲去抽新衫仔啦！', 'You won 1 Gacha Coin! Go spin for a new outfit!')}
+            </p>
+            <button
+              onClick={() => {
+                setShowDailyComplete(false);
+                setGachaResult(null);
+                setView('gacha');
+              }}
+              className="w-full py-3 rounded-2xl bg-[#F4B841] text-[#4A3B2C] font-black text-base shadow-md"
+            >
+              🪙 {t('即刻去扭蛋機！', 'Go to Gacha Machine!')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showPracticeMilestone && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#4E7A56] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
+            <div className="text-6xl">🌟🎉</div>
+            <h3 className="text-2xl font-black text-[#4E7A56]">
+              {t(`好叻呀！已經完成 ${practiceScore} 題！`, `Awesome! ${practiceScore} Questions Done!`)}
+            </h3>
+            <p className="text-sm font-bold text-[#7C6A58]">
+              {t('你想繼續玩多 10 題，定係返去首頁揀其他遊戲？', 'Want to keep playing or go back to the home screen?')}
+            </p>
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <button
+                onClick={() => {
+                  if (save.profile.soundEnabled) soundFX.playClick();
+                  setShowPracticeMilestone(false);
+                  const nextQ = generateSingleQuestion(
+                    practiceScore + 1,
+                    save.profile.ageTier,
+                    save.profile.enabledOps,
+                    practiceWidget
+                  );
+                  setPracticeQ(nextQ);
+                  setHintOpened(false);
+                  speak(getSpeechPrompt(nextQ));
+                }}
+                className="py-3 rounded-2xl bg-[#4E7A56] hover:bg-[#3F6646] text-white font-black text-sm shadow-md"
+              >
+                {t('繼續遊戲', 'Continue')}
+              </button>
+              <button
+                onClick={() => {
+                  if (save.profile.soundEnabled) soundFX.playClick();
+                  setShowPracticeMilestone(false);
+                  setView('home');
+                }}
+                className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] text-[#4A3B2C] font-black text-sm"
+              >
+                {t('回到首頁', 'Back Home')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showRestModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#C8DEC9] p-7 max-w-sm w-full text-center shadow-xl">
+            <div className="text-5xl mb-3">🌿👀</div>
+            <h3 className="text-xl font-extrabold text-[#4E7A56] mb-2">
+              {t('護眼小休息時間到啦！', 'Time for an Eye Break!')}
+            </h3>
+            <p className="text-sm font-bold text-[#7C6A58] mb-5">
+              {t('望吓遠處綠色植物休息 20 秒，保護精靈大眼睛！', 'Look far away for 20 seconds to rest your eyes!')}
+            </p>
+            <button
+              onClick={() => {
+                setShowRestModal(false);
+                setTimeLeftSec((save.profile.dailyTimeLimitMin || 15) * 60);
+              }}
+              className="w-full py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold"
+            >
+              {t('休息完畢，繼續玩！', 'Refreshed! Continue')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showVoiceModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-md w-full shadow-xl">
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="font-extrabold text-lg text-[#4A3B2C] flex items-center gap-2">
+                <Mic className="w-5 h-5 text-[#4E7A56]" />
+                {t('揀選廣東話聲線（女聲優先）', 'Choose Cantonese Voice')}
+              </h3>
+              <button
+                onClick={() => setShowVoiceModal(false)}
+                className="p-1 rounded-full hover:bg-[#FAF7F0]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {cantoneseVoices.length > 0 ? (
+              <>
+                <p className="text-xs font-bold text-[#7C6A58] mb-3">
+                  {t(
+                    '已偵測到你部機支援嘅廣東話聲線，撳一下即可揀選並試聽：',
+                    'Detected Cantonese voices on this device. Tap to select & preview:'
+                  )}
+                </p>
+                <div className="space-y-2 max-h-60 overflow-y-auto pr-1 mb-4">
+                  {cantoneseVoices.map((v, idx) => {
+                    const isSelected = activeCantoneseVoice?.voiceURI === v.voiceURI;
+                    const isNaturalFemale =
+                      /hiugaai|hiumaan|sin-?ji|google|natural|neural|tracy|曉佳|曉曼|善怡/i.test(
+                        v.name
+                      );
+                    return (
+                      <button
+                        key={v.voiceURI}
+                        onClick={() => {
+                          setSave((prev) => ({
+                            ...prev,
+                            profile: { ...prev.profile, selectedVoiceURI: v.voiceURI },
+                          }));
+                          speak(
+                            '哈囉！歡迎嚟到森林數數樂！今日我哋一齊玩數學抽扭蛋啦！',
+                            true,
+                            v.voiceURI
+                          );
+                        }}
+                        className={`w-full text-left px-4 py-3 rounded-2xl border-2 flex items-center justify-between gap-2 transition ${
+                          isSelected
+                            ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
+                            : 'bg-[#FAF7F0] border-[#E6DFD1] hover:border-[#4E7A56]/50'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="font-extrabold text-sm truncate">{v.name}</div>
+                          <div className="text-[11px] font-bold text-[#8E7F6F]">
+                            {v.lang}
+                            {isNaturalFemale ? ' • ✨ 推薦自然女聲' : idx === 0 ? ' • 預設' : ''}
+                          </div>
+                        </div>
+                        <Volume2 className="w-4 h-4 shrink-0 text-[#4E7A56]" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="bg-[#FFF8E6] border-2 border-[#F0DCA8] rounded-2xl p-4 mb-4 text-xs font-bold text-[#8A6216] space-y-2 leading-relaxed">
+                <p className="text-sm font-extrabold">
+                  ⚠️ 呢個瀏覽器暫時未偵測到「廣東話（zh-HK）」語音包，所以系統先會自動跌落去講普通話！
+                </p>
+                <p>想即刻聽到超自然嘅廣東話女聲，有 2 個最簡單方法：</p>
+                <ul className="list-disc pl-4 space-y-1">
+                  <li>
+                    <strong>電腦用 Microsoft Edge 瀏覽器</strong>：免費內建真人級廣東話女聲（<strong>HiuGaai 曉佳</strong> / <strong>HiuMaan 曉曼</strong>），唔使安裝任何嘢！
+                  </li>
+                  <li>
+                    <strong>iPad / iPhone / Mac 用 Safari</strong>：內建香港廣東話女聲（<strong>Sinji 善怡</strong>）。
+                  </li>
+                </ul>
+              </div>
+            )}
+
+            <div className="flex gap-2">
+              <button
+                onClick={() =>
+                  speak('哈囉！歡迎嚟到森林數數樂！好叻呀！答啱晒！', true)
+                }
+                className="flex-1 py-2.5 rounded-xl bg-[#4E7A56] text-white font-extrabold text-sm hover:bg-[#3F6646] flex items-center justify-center gap-1.5"
+              >
+                <Volume2 className="w-4 h-4" />
+                {t('試聽目前聲線', 'Test Current Voice')}
+              </button>
+              <button
+                onClick={() => setShowVoiceModal(false)}
+                className="px-5 py-2.5 rounded-xl bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm"
+              >
+                {t('完成', 'Done')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
