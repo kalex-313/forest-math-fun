@@ -25,7 +25,8 @@ import {
   Award,
   RefreshCw,
   ChevronRight,
-  Layers
+  Layers,
+  Bell
 } from 'lucide-react';
 
 // ==========================================
@@ -135,18 +136,18 @@ const WARDROBE_CATALOG = [
 ];
 
 const GAME_ISLANDS = [
-  { id: 'size_compare', icon: '🧸', titleZh: '大小比較', titleEn: 'Big & Small', descZh: '分辨大大個與細細個', descEn: 'Compare big vs small', badgeZh: '啟蒙感知', tiers: ['tier_3_4'] },
-  { id: 'spatial_hide', icon: '🐱', titleZh: '空間躲貓貓', titleEn: 'Spatial Hide & Seek', descZh: '上面・下面・盒入面', descEn: 'On, under & inside', badgeZh: '空間方位', tiers: ['tier_3_4'] },
-  { id: 'more_less', icon: '🍎', titleZh: '多與少對比', titleEn: 'More or Less', descZh: '一眼比較邊碟生果多', descEn: 'Compare quantities', badgeZh: '數量直覺', tiers: ['tier_3_4'] },
-  { id: 'color_sort', icon: '🧺', titleZh: '顏色分類配對', titleEn: 'Color Sorting', descZh: '幫生果搵返同色籃仔', descEn: 'Match same colors', badgeZh: '邏輯分類', tiers: ['tier_3_4'] },
-  { id: 'subitizing', icon: '🍓', titleZh: '瞬間識數森林', titleEn: 'Subitizing Forest', descZh: '一眼認出數量・數線感', descEn: 'Instant dot counting', badgeZh: '數感啟蒙', tiers: ['tier_3_4', 'tier_5_6'] },
-  { id: 'bridge_ten', icon: '🌉', titleZh: '合十積木斷橋', titleEn: 'Make-10 Bridge', descZh: '切開與拼合・湊十法', descEn: 'Split & build to 10', badgeZh: '加減湊十', tiers: ['tier_3_4', 'tier_5_6'] },
-  { id: 'balance_scale', icon: '⚖️', titleZh: '物理邏輯天秤', titleEn: 'Logic Balance Scale', descZh: '等號平衡・果實代換', descEn: 'Equation balance', badgeZh: '等號邏輯', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
-  { id: 'spatial_workshop', icon: '🦋', titleZh: '空間拼砌工坊', titleEn: 'Spatial Workshop', descZh: '旋轉剪影・鏡像・立體積木', descEn: 'Rotate, symmetry & 3D', badgeZh: '幾何空間', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
-  { id: 'rhythm_train', icon: '🚂', titleZh: '節奏規律火車', titleEn: 'Rhythm Train', descZh: '音樂節拍規律・積木樓梯', descEn: 'Audio & number patterns', badgeZh: '規律推理', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
-  { id: 'place_value', icon: '🧱', titleZh: '百十個位值積木', titleEn: 'Place Value Blocks', descZh: '十格條・滿十進一拆解', descEn: 'Tens & ones blocks', badgeZh: '進退位加減', tiers: ['tier_5_6', 'tier_7_8'] },
-  { id: 'array_grid', icon: '🌻', titleZh: '面積方格陣乘除', titleEn: 'Array Mul & Div', descZh: '行列面積意義・免死背', descEn: 'Visual multiply & divide', badgeZh: '乘除原理', tiers: ['tier_7_8'] },
-  { id: 'creator_treehouse', icon: '🎨', titleZh: '小小出題家樹屋', titleEn: 'Creator Treehouse', descZh: '自己設計謎題考爸爸媽媽', descEn: 'Design puzzles for parents', badgeZh: '創造者模式', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'size_compare', icon: '🧸', titleZh: '大小比較', titleEn: 'Big & Small', descZh: '分辨大物件與小物件', descEn: 'Compare big vs small', badgeZh: '啟蒙感知', tiers: ['tier_3_4'] },
+  { id: 'spatial_hide', icon: '🐱', titleZh: '空間躲貓貓', titleEn: 'Spatial Hide & Seek', descZh: '上面、下面與盒內位置', descEn: 'On, under & inside', badgeZh: '空間方位', tiers: ['tier_3_4'] },
+  { id: 'more_less', icon: '🍎', titleZh: '多與少對比', titleEn: 'More or Less', descZh: '比較哪一碟水果數量較多', descEn: 'Compare quantities', badgeZh: '數量直覺', tiers: ['tier_3_4'] },
+  { id: 'color_sort', icon: '🧺', titleZh: '顏色分類配對', titleEn: 'Color Sorting', descZh: '為水果配對相同顏色籃子', descEn: 'Match same colors', badgeZh: '邏輯分類', tiers: ['tier_3_4'] },
+  { id: 'subitizing', icon: '🍓', titleZh: '瞬間識數森林', titleEn: 'Subitizing Forest', descZh: '快速辨認數量與數感', descEn: 'Instant dot counting', badgeZh: '數感啟蒙', tiers: ['tier_3_4', 'tier_5_6'] },
+  { id: 'bridge_ten', icon: '🌉', titleZh: '合十積木斷橋', titleEn: 'Make-10 Bridge', descZh: '分拆組合與湊十練習', descEn: 'Split & build to 10', badgeZh: '加減湊十', tiers: ['tier_3_4', 'tier_5_6'] },
+  { id: 'balance_scale', icon: '⚖️', titleZh: '物理邏輯天秤', titleEn: 'Logic Balance Scale', descZh: '等量平衡與圖形代換', descEn: 'Equation balance', badgeZh: '等號邏輯', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'spatial_workshop', icon: '🦋', titleZh: '空間拼砌工坊', titleEn: 'Spatial Workshop', descZh: '旋轉圖形、對稱與立體積木', descEn: 'Rotate, symmetry & 3D', badgeZh: '幾何空間', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'rhythm_train', icon: '🚂', titleZh: '節奏規律火車', titleEn: 'Rhythm Train', descZh: '節奏規律與積木階梯', descEn: 'Audio & number patterns', badgeZh: '規律推理', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
+  { id: 'place_value', icon: '🧱', titleZh: '百十個位值積木', titleEn: 'Place Value Blocks', descZh: '十格條與個位積木運算', descEn: 'Tens & ones blocks', badgeZh: '進退位加減', tiers: ['tier_5_6', 'tier_7_8'] },
+  { id: 'array_grid', icon: '🌻', titleZh: '面積方格陣乘除', titleEn: 'Array Mul & Div', descZh: '行列排列與乘除概念', descEn: 'Visual multiply & divide', badgeZh: '乘除原理', tiers: ['tier_7_8'] },
+  { id: 'creator_treehouse', icon: '🎨', titleZh: '小小出題家樹屋', titleEn: 'Creator Treehouse', descZh: '自設數學題目考驗家長', descEn: 'Design puzzles for parents', badgeZh: '創造者模式', tiers: ['tier_3_4', 'tier_5_6', 'tier_7_8'] },
 ];
 
 // ==========================================
@@ -260,14 +261,14 @@ const speakText = (text, lang, enabled, selectedVoiceURI, voicesList) => {
       if (enVoice) utter.voice = enVoice;
       utter.lang = 'en-US';
     }
-    utter.rate = 0.96;
-    utter.pitch = 1.0;
+    utter.rate = 0.94;
+    utter.pitch = 1.02;
     window.speechSynthesis.speak(utter);
   } catch {}
 };
 
 // ==========================================
-// 3. QUESTION GENERATOR ENGINE (100% RANDOMIZED)
+// 3. QUESTION GENERATOR ENGINE (100% RANDOMIZED + WRITTEN STYLE + SMART HINTS)
 // ==========================================
 const buildOptions = (answer, minVal = 1, maxVal = 20) => {
   const set = new Set([answer]);
@@ -327,9 +328,16 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: askBig ? '請同小朋友一齊撳「大大個」嗰個！' : '請同小朋友一齊撳「細細個」嗰個！',
-      promptEn: askBig ? 'Tap the BIG one!' : 'Tap the SMALL one!',
-      parentTipZh: '家長伴玩：用雙手張大講「大～」，合埋手指講「細～」，加強身體記憶！',
+      promptZh: askBig ? `請選出較「大」的${item.zh}。` : `請選出較「小」的${item.zh}。`,
+      speechZh: askBig ? `請搵出大大個嘅${item.zh}！` : `請搵出細細個嘅${item.zh}！`,
+      promptEn: askBig ? `Tap the BIG ${item.en}!` : `Tap the SMALL ${item.en}!`,
+      hintZh: askBig
+        ? '提示：比較兩個圖案的大小，體積較大的是較大的物件。'
+        : '提示：比較兩個圖案的大小，體積較小的是較小的物件。',
+      hintEn: askBig
+        ? 'Hint: Compare both sizes and pick the larger one.'
+        : 'Hint: Compare both sizes and pick the smaller one.',
+      parentTipZh: '家長伴玩：可與小朋友一同張開雙手表示「大」，合攏手指表示「小」，加深大小概念。',
       parentTipEn: 'Parent Tip: Stretch arms wide for "Big" and pinch fingers for "Small"!',
       payload: {
         emoji: item.emoji,
@@ -344,9 +352,9 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
 
   if (widgetType === 'spatial_hide') {
     const targets = [
-      { id: 'on', labelZh: '木頭上面', labelEn: 'On the log' },
-      { id: 'under', labelZh: '荷葉下面', labelEn: 'Under the leaf' },
-      { id: 'in', labelZh: '盒入面', labelEn: 'Inside the box' },
+      { id: 'on', labelZh: '木頭上面', speechZh: '木頭上面', labelEn: 'On the log' },
+      { id: 'under', labelZh: '荷葉下面', speechZh: '荷葉下面', labelEn: 'Under the leaf' },
+      { id: 'in', labelZh: '盒內', speechZh: '盒入面', labelEn: 'Inside the box' },
     ];
     const target = targets[randInt(0, 2)];
     return {
@@ -354,9 +362,12 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: `小貓咪匿埋喺邊度？搵出「${target.labelZh}」嘅貓咪！`,
+      promptZh: `小貓在什麼位置？請選出「${target.labelZh}」的圖片。`,
+      speechZh: `小貓匿埋喺邊度？搵出「${target.speechZh}」嘅貓咪！`,
       promptEn: `Where is kitty hiding? Find the kitty ${target.labelEn.toLowerCase()}!`,
-      parentTipZh: '家長伴玩：攞個杯同公仔，同小朋友玩「擺入去、擺上面、收下面」躲貓貓！',
+      hintZh: `提示：留意小貓與其他物件的上下或內外位置（${target.labelZh}）。`,
+      hintEn: `Hint: Look closely at where the kitty is (${target.labelEn}).`,
+      parentTipZh: '家長伴玩：可用日常玩具與杯子示範「上面、下面、入面」，建立方位詞彙。',
       parentTipEn: 'Parent Tip: Play hide-and-seek with a cup and toy using "in, on, under"!',
       payload: { answer: target.id, scenes: shuffle(targets) },
       attempts: 0,
@@ -371,20 +382,25 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
     const moreLeft = Math.random() > 0.5;
     const fewCount = randInt(1, 2);
     const manyCount = randInt(fewCount + 4, 9);
+    const ansSide = (askMore && moreLeft) || (!askMore && !moreLeft) ? 'left' : 'right';
+    const ansCount = ansSide === 'left' ? (moreLeft ? manyCount : fewCount) : moreLeft ? fewCount : manyCount;
     return {
       id: `q_${Date.now()}_${index}_${Math.random()}`,
       index,
       op: 'add',
       widgetType,
-      promptZh: askMore ? '邊隻碟有「好多好多」生果？撳佢啦！' : '邊隻碟得「少少」生果？撳佢啦！',
-      promptEn: askMore ? 'Which plate has MANY fruits?' : 'Which plate has FEW fruits?',
-      parentTipZh: '家長伴玩：一手抓一把積木（「好多！」），另一手攞一粒（「少少！」）俾小朋友對比！',
-      parentTipEn: 'Parent Tip: Compare a handful of blocks ("Many!") vs one block ("Few!")!',
+      promptZh: askMore ? '哪一碟的水果數量較「多」？請點選該碟。' : '哪一碟的水果數量較「少」？請點選該碟。',
+      speechZh: askMore ? '邊隻碟有好多生果？撳佢啦！' : '邊隻碟得少少生果？撳佢啦！',
+      promptEn: askMore ? 'Which plate has MORE fruits?' : 'Which plate has FEWER fruits?',
+      hintZh: `提示：逐一數算左右兩碟的水果數量，${askMore ? '數量較多' : '數量較少'}的一邊共有 ${ansCount} 個。`,
+      hintEn: `Hint: Count each plate; the ${askMore ? 'larger' : 'smaller'} side has ${ansCount}.`,
+      parentTipZh: '家長伴玩：可抓一把積木與一粒積木作對比，讓小朋友感受「多」與「少」。',
+      parentTipEn: 'Parent Tip: Compare a handful of blocks vs one block!',
       payload: {
         fruit,
         leftCount: moreLeft ? manyCount : fewCount,
         rightCount: moreLeft ? fewCount : manyCount,
-        answer: (askMore && moreLeft) || (!askMore && !moreLeft) ? 'left' : 'right',
+        answer: ansSide,
       },
       attempts: 0,
       isCorrect: false,
@@ -392,6 +408,7 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
   }
 
   if (widgetType === 'color_sort') {
+    const colorNameMap = { red: '紅色', yellow: '黃色', blue: '藍色' };
     const items = [
       { emoji: '🍎', color: 'red' },
       { emoji: '🍓', color: 'red' },
@@ -406,17 +423,20 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: '幫呢個圖案搵返「同顏色」嘅屋企籃仔啦！',
+      promptZh: '請為圖中物件配對「相同顏色」的籃子。',
+      speechZh: '幫呢個圖案搵返同顏色嘅籃仔啦！',
       promptEn: 'Match this item to the basket of the SAME color!',
-      parentTipZh: '家長伴玩：同小朋友喺屋企搵一件同畫面一樣顏色嘅衫或玩具！',
+      hintZh: `提示：圖中物件屬於${colorNameMap[picked.color]}，請選擇對應顏色的籃子。`,
+      hintEn: `Hint: Match the ${picked.color} color basket.`,
+      parentTipZh: '家長伴玩：可在家中尋找與畫面同色的物品進行顏色分類遊戲。',
       parentTipEn: 'Parent Tip: Find a toy or shirt at home with the exact same color!',
       payload: {
         emoji: picked.emoji,
         answer: picked.color,
         baskets: [
-          { id: 'yellow', labelZh: '黃色籃仔', labelEn: 'Yellow', bg: '#FFF6D6', border: '#F4C063' },
-          { id: 'blue', labelZh: '藍色籃仔', labelEn: 'Blue', bg: '#E3F2FD', border: '#64B5F6' },
-          { id: 'red', labelZh: '紅色籃仔', labelEn: 'Red', bg: '#FFEBEE', border: '#E57373' },
+          { id: 'yellow', labelZh: '黃色籃子', labelEn: 'Yellow', bg: '#FFF6D6', border: '#F4C063' },
+          { id: 'blue', labelZh: '藍色籃子', labelEn: 'Blue', bg: '#E3F2FD', border: '#64B5F6' },
+          { id: 'red', labelZh: '紅色籃子', labelEn: 'Red', bg: '#FFEBEE', border: '#E57373' },
         ],
       },
       attempts: 0,
@@ -433,8 +453,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: '快啲睇清楚有幾多粒果實！一陣樹葉會遮住㗎！',
-      promptEn: 'Count the fruits quickly before the leaves cover them!',
+      promptZh: '請數一數圖中共有多少個水果，並選擇正確數字。',
+      speechZh: '快啲睇清楚有幾多粒果實！一陣樹葉會遮住㗎！',
+      promptEn: 'Count the fruits and pick the right number!',
+      hintZh: `提示：可按「再看一次」重新顯示水果，再逐一數出總數（答案介乎 ${Math.max(1, count - 1)} 至 ${count + 1}）。`,
+      hintEn: `Hint: Tap Look Again to recount carefully (around ${count}).`,
       payload: { count, fruit, answer: count, options: buildOptions(count, 1, 10) },
       attempts: 0,
       isCorrect: false,
@@ -451,8 +474,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'sub',
         widgetType,
-        promptZh: `用手指切開呢條長積木，分成 ${partA} 同 ${total - partA} 兩份！`,
-        promptEn: `Tap the scissors to split this block into ${partA} and ${total - partA}!`,
+        promptZh: `請在積木間點擊剪刀 ✂️，將總數 ${total} 分拆成 ${partA} 和 ${total - partA}。`,
+        speechZh: `用手指切開呢條長積木，分成 ${partA} 同 ${total - partA} 兩份！`,
+        promptEn: `Tap ✂️ to split ${total} into ${partA} and ${total - partA}!`,
+        hintZh: `提示：由左邊第 1 格數起，數到第 ${partA} 格右邊的位置就是分拆點。`,
+        hintEn: `Hint: Count ${partA} blocks from the left to find the cut position.`,
         payload: { mode: 'split', total, partA, partB: total - partA, answer: partA },
         attempts: 0,
         isCorrect: false,
@@ -471,8 +497,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: `斷橋有缺口！已經有 ${startVal} 格，仲差幾多格先夠 ${total}？`,
-      promptEn: `Fill the bridge gap! ${startVal} placed, how many more to make ${total}?`,
+      promptZh: `斷橋已有 ${startVal} 格，還需要多少格才能湊成 ${total}？`,
+      speechZh: `斷橋有缺口！已經有 ${startVal} 格，仲差幾多格先夠 ${total}？`,
+      promptEn: `Bridge has ${startVal}. How many more to make ${total}?`,
+      hintZh: `提示：由 ${startVal} 向上數到 ${total}，看看一共數了多少步（${total} − ${startVal} = ${answer}）。`,
+      hintEn: `Hint: Count up from ${startVal} to ${total} (${total} − ${startVal}).`,
       payload: { mode: 'build', total, startVal, answer, options },
       attempts: 0,
       isCorrect: false,
@@ -492,8 +521,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: '神祕果實解碼！睇下提示牌，幫天秤左右兩邊變得一樣重！',
-        promptEn: 'Decode the mystery fruit and balance both sides of the scale!',
+        promptZh: '根據提示數值計算左盤總和，再選出使天秤平衡的數字。',
+        speechZh: '睇下提示牌，幫天秤左右兩邊變得一樣重！',
+        promptEn: 'Use the fruit value to balance both sides of the scale!',
+        hintZh: `提示：左盤總數為 ${fruitVal} + ${knownLeft} = ${fruitVal + knownLeft}；右盤已有 ${knownRight}，需要加上 ${answer}。`,
+        hintEn: `Hint: Left side is ${fruitVal + knownLeft}. Right has ${knownRight}, so add ${answer}.`,
         payload: {
           mode: 'mystery',
           fruitEmoji: '🍍',
@@ -517,8 +549,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: '左邊重咗！放積木去右邊，令天秤變得平平穩穩！',
-        promptEn: 'Left side is heavier! Add a block to the right to balance it!',
+        promptZh: '請在右盤選擇合適的積木，使天秤左右兩邊保持平衡。',
+        speechZh: '左邊重咗！放積木去右邊，令天秤變得平平穩穩！',
+        promptEn: 'Pick a block on the right to balance the scale!',
+        hintZh: `提示：左盤數值是 ${target}，右盤也需要放 ${target} 才會平衡。`,
+        hintEn: `Hint: Left side is ${target}, so pick ${target} to balance.`,
         payload: {
           mode: 'basic',
           leftItems: [{ type: 'num', value: target }],
@@ -541,8 +576,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'sub',
       widgetType,
-      promptZh: `右邊已經有 ${c}，仲要放幾多先同左邊一樣重？`,
-      promptEn: `Right side already has ${c}. Add how much to balance the left?`,
+      promptZh: `右盤已有 ${c}，需加上多少才與左盤（${a} + ${b}）相等？`,
+      speechZh: `右邊已經有 ${c}，仲要放幾多先同左邊一樣重？`,
+      promptEn: `Right has ${c}. How much more to match ${a} + ${b}?`,
+      hintZh: `提示：左盤總和是 ${a + b}，先用 ${a + b} 減去已有的 ${c}，得出 ${answer}。`,
+      hintEn: `Hint: Left sum is ${a + b}; ${a + b} − ${c} = ${answer}.`,
       payload: {
         mode: 'equation',
         leftItems: [
@@ -567,8 +605,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: '撳「轉一轉」把積木轉啱方向，放落去森林剪影！',
-        promptEn: 'Tap Rotate to match the forest silhouette!',
+        promptZh: '請旋轉三角形至符合右方剪影的方向，再放入剪影中。',
+        speechZh: '撳「轉一轉」把積木轉啱方向，放落去森林剪影！',
+        promptEn: 'Rotate the triangle to match the silhouette!',
+        hintZh: `提示：每次按「轉一轉」順時針轉 90°，目標角度為 ${targetAngle}°。`,
+        hintEn: `Hint: Each tap rotates 90° clockwise; target is ${targetAngle}°.`,
         payload: { mode: 'rotate', targetAngle, answer: targetAngle },
         attempts: 0,
         isCorrect: false,
@@ -591,8 +632,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: '幫蝴蝶右邊翅膀貼上「鏡像對稱」嘅寶石，貼完撳摺埋對比！',
+        promptZh: '請在右翼擺放與左翼成「鏡像對稱」的圖案，完成後按摺疊檢查。',
+        speechZh: '幫蝴蝶右邊翅膀貼上鏡像對稱嘅寶石，貼完撳摺埋對比！',
         promptEn: 'Place mirror-symmetric gems on the right butterfly wing!',
+        hintZh: '提示：以中間虛線為軸，左邊最靠近中線的一格，對應右邊最靠近中線的一格。',
+        hintEn: 'Hint: Mirror across the center dashed line, like folding paper in half.',
         payload: { mode: 'symmetry', leftGrid, gems, answer: 'symmetry_ok' },
         attempts: 0,
         isCorrect: false,
@@ -621,8 +665,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: '小心睇清楚底層收埋咗嘅積木！總共有幾多粒正方體？',
+      promptZh: '請計算圖中共有多少粒正方體（包括底層被遮擋的積木）。',
+      speechZh: '小心睇清楚底層收埋咗嘅積木！總共有幾多粒正方體？',
       promptEn: 'Count all cubes including hidden ones at the bottom!',
+      hintZh: `提示：可按「分層透視看清楚」分開底層（${bottomCoords.length} 粒）與上層（${topCoords.length} 粒）點算。`,
+      hintEn: `Hint: Use X-Ray Layers to see bottom (${bottomCoords.length}) and top (${topCoords.length}).`,
       payload: {
         mode: 'cubes',
         cubes,
@@ -647,8 +694,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: '每級積木樓梯都按規律長高緊！下一級有幾高？',
+        promptZh: '觀察積木階梯的高度變化規律，選出下一級應有的數量。',
+        speechZh: '每級積木樓梯都按規律長高緊！下一級有幾高？',
         promptEn: 'The block stairs grow in a pattern! How tall is the next step?',
+        hintZh: `提示：相鄰階梯相差 +${step} 粒積木，現時最後一級為 ${cols[cols.length - 1]} 粒。`,
+        hintEn: `Hint: Each step adds +${step} block(s) from ${cols[cols.length - 1]}.`,
         payload: { mode: 'stairs', cols, answer, options: buildOptions(answer, 2, 10) },
         attempts: 0,
         isCorrect: false,
@@ -670,8 +720,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
         index,
         op: 'add',
         widgetType,
-        promptZh: `聽下火車樂器節奏（${instMap[A].labelZh}／${instMap[B].labelZh}）！漏咗嗰卡車廂應該放邊個？`,
+        promptZh: '觀察前方車廂的排列規律，選出問號處應填補的樂器。',
+        speechZh: `聽下火車樂器節奏（${instMap[A].labelZh}／${instMap[B].labelZh}）！漏咗嗰卡車廂應該放邊個？`,
         promptEn: 'Listen to the rhythm! Which instrument goes in the missing carriage?',
+        hintZh: '提示：先找出前面重複出現的節奏組合，再推算空格位置。',
+        hintEn: 'Hint: Find the repeating rhythm pattern from the earlier carriages.',
         payload: {
           mode: 'train',
           sequence,
@@ -698,8 +751,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: 'add',
       widgetType,
-      promptZh: '中間漏咗一卡車廂！補啱樂器令音樂火車順暢開出！',
+      promptZh: '找出車廂排列的規律，選出正確的樂器填補空缺。',
+      speechZh: '中間漏咗一卡車廂！補啱樂器令音樂火車順暢開出！',
       promptEn: 'A carriage is missing! Pick the right instrument to complete the pattern!',
+      hintZh: '提示：把整組節奏分組對照，看看哪一個樂器出現在相同位置。',
+      hintEn: 'Hint: Compare groups of carriages to see which instrument repeats.',
       payload: {
         mode: 'train',
         sequence,
@@ -724,8 +780,11 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
       index,
       op: isSub ? 'sub' : 'add',
       widgetType,
-      promptZh: `數一數十格條同小方塊：${a} ${isSub ? '−' : '+'} ${b} 等於幾多？`,
+      promptZh: `請計算 ${a} ${isSub ? '−' : '+'} ${b} 的結果，並選出正確答案。`,
+      speechZh: `數一數十格條同小方塊：${a} ${isSub ? '減' : '加'} ${b} 等於幾多？`,
       promptEn: `Count the tens rods and ones cubes: ${a} ${isSub ? '−' : '+'} ${b} = ?`,
+      hintZh: `提示：每條長積木代表 10，每粒小方塊代表 1；先處理十位與個位再計算。`,
+      hintEn: `Hint: Each rod = 10 and each small cube = 1. Calculate ${a} ${isSub ? '−' : '+'} ${b}.`,
       payload: {
         a,
         b,
@@ -750,11 +809,20 @@ const generateSingleQuestion = (index, ageTier, enabledOps, forcedWidget = null)
     op: isDiv ? 'div' : 'mul',
     widgetType: 'array_grid',
     promptZh: isDiv
+      ? `將 ${total} 粒方塊平均分成 ${rows} 排，每排有多少粒？`
+      : `計算 ${rows} 排 × ${cols} 列的方格陣共有多少格。`,
+    speechZh: isDiv
       ? `把 ${total} 粒方塊平均分成 ${rows} 排，每排有幾多粒？`
-      : `睇下呢個 ${rows} 排 × ${cols} 列嘅方格陣，總共有幾多格？`,
+      : `睇下呢個 ${rows} 排乘 ${cols} 列嘅方格陣，總共有幾多格？`,
     promptEn: isDiv
       ? `Divide ${total} blocks equally into ${rows} rows. How many in each row?`
       : `How many squares in a ${rows} × ${cols} array grid?`,
+    hintZh: isDiv
+      ? `提示：把 ${total} 粒方塊平均分入 ${rows} 排，數一數其中一排有幾多粒。`
+      : `提示：每排有 ${cols} 格，共有 ${rows} 排，可用加法或乘法計算總數。`,
+    hintEn: isDiv
+      ? `Hint: Share ${total} equally into ${rows} rows and count one row.`
+      : `Hint: ${rows} rows with ${cols} squares in each row.`,
     payload: {
       mode: isDiv ? 'div' : 'mul',
       rows,
@@ -1315,10 +1383,16 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
     setPlayingCar(-1);
 
     if (widgetType === 'subitizing') {
-      const timer = setTimeout(() => setLeafHidden(true), 2200);
+      const timer = setTimeout(() => setLeafHidden(true), 2400);
       return () => clearTimeout(timer);
     }
   }, [question.id, widgetType]);
+
+  const hintBanner = showHint && question.hintZh && (
+    <div className="w-full max-w-xl px-4 py-3 rounded-2xl bg-[#FFF8E6] border-2 border-[#E8C97A] text-base sm:text-lg font-extrabold text-[#7A5412] text-center shadow-xs">
+      💡 {t(question.hintZh, question.hintEn)}
+    </div>
+  );
 
   if (widgetType === 'size_compare') {
     const { emoji, bigOnLeft } = payload;
@@ -1347,8 +1421,9 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             </>
           )}
         </div>
+        {hintBanner}
         {question.parentTipZh && (
-          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">
+          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
             👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
           </div>
         )}
@@ -1364,7 +1439,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             <button
               key={sc.id}
               onClick={() => onAnswer(sc.id)}
-              className="flex flex-col items-center justify-between p-4 rounded-3xl bg-white border-4 border-[#E6DFD1] hover:border-[#4E7A56] active:scale-95 transition shadow-sm min-h-[140px]"
+              className="flex flex-col items-center justify-between p-4 rounded-3xl bg-white border-4 border-[#E6DFD1] hover:border-[#4E7A56] active:scale-95 transition shadow-sm min-h-[144px]"
             >
               <div className="relative flex flex-col items-center justify-center h-20 w-full">
                 {sc.id === 'on' && (
@@ -1386,14 +1461,15 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                   </div>
                 )}
               </div>
-              <span className="font-extrabold text-sm text-[#4A3B2C] mt-2">
+              <span className="font-extrabold text-base sm:text-lg text-[#4A3B2C] mt-2">
                 {t(sc.labelZh, sc.labelEn)}
               </span>
             </button>
           ))}
         </div>
+        {hintBanner}
         {question.parentTipZh && (
-          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">
+          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
             👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
           </div>
         )}
@@ -1420,8 +1496,9 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
           {renderPlate('left', payload.leftCount)}
           {renderPlate('right', payload.rightCount)}
         </div>
+        {hintBanner}
         {question.parentTipZh && (
-          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">
+          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
             👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
           </div>
         )}
@@ -1442,14 +1519,15 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               className="p-4 rounded-3xl border-4 hover:scale-105 active:scale-95 transition shadow-sm flex flex-col items-center gap-2"
             >
               <span className="text-4xl">🧺</span>
-              <span className="font-extrabold text-sm text-[#4A3B2C]">
+              <span className="font-extrabold text-base text-[#4A3B2C]">
                 {t(b.labelZh, b.labelEn)}
               </span>
             </button>
           ))}
         </div>
+        {hintBanner}
         {question.parentTipZh && (
-          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-xs sm:text-sm font-bold text-[#8A6216] text-center max-w-lg">
+          <div className="px-4 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-dashed border-[#E8CFA0] text-sm sm:text-base font-bold text-[#8A6216] text-center max-w-lg">
             👨‍👩‍👧 {t(question.parentTipZh, question.parentTipEn)}
           </div>
         )}
@@ -1460,11 +1538,11 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
   if (widgetType === 'subitizing') {
     return (
       <div className="flex flex-col items-center gap-5 py-2">
-        <div className="w-full max-w-md min-h-[140px] rounded-3xl bg-[#F3F8F1] border-2 border-dashed border-[#B7D3B9] flex items-center justify-center p-5">
+        <div className="w-full max-w-md min-h-[144px] rounded-3xl bg-[#F3F8F1] border-2 border-dashed border-[#B7D3B9] flex items-center justify-center p-5">
           {leafHidden && feedback !== 'correct' ? (
             <div className="text-center space-y-2">
-              <div className="text-2xl font-extrabold text-[#4E7A56]">
-                🍃 {t('樹葉遮住咗啦！揀答案或者再睇一次！', 'Covered by leaves! Pick or peek again!')}
+              <div className="text-xl sm:text-2xl font-extrabold text-[#4E7A56]">
+                🍃 {t('水果已暫時遮蓋，請作答或按「再看一次」。', 'Covered by leaves! Pick or peek again!')}
               </div>
             </div>
           ) : (
@@ -1482,20 +1560,22 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
           onClick={() => {
             if (soundEnabled) soundFX.playClick();
             setLeafHidden(false);
-            setTimeout(() => setLeafHidden(true), 2000);
+            setTimeout(() => setLeafHidden(true), 2200);
           }}
-          className="px-4 py-2 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-sm text-[#4A3B2C] hover:bg-[#FAF7F0] flex items-center gap-1.5 shadow-xs"
+          className="px-5 py-2.5 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-base text-[#4A3B2C] hover:bg-[#FAF7F0] flex items-center gap-2 shadow-xs"
         >
           <Eye className="w-4 h-4 text-[#4E7A56]" />
-          {t('再睇一次', 'Look Again')}
+          {t('再看一次', 'Look Again')}
         </button>
+
+        {hintBanner}
 
         <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
           {payload.options.map((opt) => (
             <button
               key={opt}
               onClick={() => onAnswer(opt)}
-              className="py-4 rounded-2xl bg-white border-b-4 border-2 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C] active:translate-y-0.5 transition"
+              className="py-4 rounded-2xl bg-white border-b-4 border-2 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl sm:text-3xl font-black text-[#4A3B2C] active:translate-y-0.5 transition"
             >
               {opt}
             </button>
@@ -1507,13 +1587,13 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
 
   if (widgetType === 'bridge_ten') {
     if (payload.mode === 'split') {
-      const { total, partA, partB } = payload;
+      const { total, partA } = payload;
       return (
         <div className="flex flex-col items-center gap-5 py-4 w-full">
-          <div className="px-4 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-sm sm:text-base text-[#8A6216] text-center">
-            {splitCut !== null && (splitCut === partA || splitCut === partB)
+          <div className="px-4 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-base sm:text-lg text-[#8A6216] text-center">
+            {splitCut !== null && (splitCut === partA || splitCut === total - partA)
               ? `${total} = ${splitCut} + ${total - splitCut}`
-              : t(`撳積木中間嘅小剪刀 ✂️ 切開成 ${partA} 同 ${partB}`, `Tap ✂️ between blocks to split into ${partA} & ${partB}`)}
+              : t(`點擊積木中間的剪刀 ✂️ 分拆成 ${partA} 與 ${total - partA}`, `Tap ✂️ between blocks to split into ${partA} & ${total - partA}`)}
           </div>
           <div className="w-full overflow-x-auto pb-2">
             <div className="flex flex-nowrap items-center justify-center gap-0.5 sm:gap-1 p-3 sm:p-4 rounded-3xl bg-white border-2 border-[#E6DFD1] min-w-max mx-auto">
@@ -1523,7 +1603,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                 return (
                   <React.Fragment key={idx}>
                     <div
-                      className={`w-7 h-11 sm:w-10 sm:h-14 rounded-xl border-2 flex items-center justify-center font-black text-sm sm:text-base transition shrink-0 ${
+                      className={`w-8 h-12 sm:w-10 sm:h-14 rounded-xl border-2 flex items-center justify-center font-black text-base sm:text-lg transition shrink-0 ${
                         isLeft
                           ? 'bg-[#8CC272] border-[#6EA355] text-white'
                           : isRight
@@ -1538,14 +1618,14 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                         onClick={() => {
                           const cutVal = idx + 1;
                           setSplitCut(cutVal);
-                          if (cutVal === partA || cutVal === partB) {
+                          if (cutVal === partA || cutVal === total - partA) {
                             onAnswer(partA);
                           } else {
                             onAnswer(-1);
                           }
                         }}
                         className="flex flex-col items-center justify-center px-1 py-1.5 rounded-xl hover:bg-[#FFF0D6] active:scale-90 transition shrink-0"
-                        title={t(`切喺第 ${idx + 1} 同第 ${idx + 2} 格中間`, `Cut between ${idx + 1} and ${idx + 2}`)}
+                        title={t(`在第 ${idx + 1} 與第 ${idx + 2} 格之間分拆`, `Cut between ${idx + 1} and ${idx + 2}`)}
                       >
                         <span className="text-base sm:text-lg leading-none">✂️</span>
                         <span className="w-0.5 h-3 border-r-2 border-dashed border-[#D9A043] mt-0.5" />
@@ -1556,6 +1636,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               })}
             </div>
           </div>
+          {hintBanner}
         </div>
       );
     }
@@ -1568,7 +1649,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
     return (
       <div className="flex flex-col items-center gap-5 py-2 w-full">
         <div className="w-full max-w-xl rounded-3xl bg-gradient-to-b from-[#EDF7FB] to-[#DFF0F8] border-2 border-[#C7E0EC] p-5 flex flex-col items-center gap-4">
-          <div className="px-4 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-lg text-[#4A3B2C]">
+          <div className="px-5 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-xl sm:text-2xl text-[#4A3B2C]">
             {startVal} + {bridgePicked ?? '?'} = {total}
           </div>
 
@@ -1591,7 +1672,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                   borderColor: startColor.border,
                   color: startColor.text,
                 }}
-                className="h-full rounded-lg border-2 flex items-center justify-center font-black text-base transition-all"
+                className="h-full rounded-lg border-2 flex items-center justify-center font-black text-lg transition-all"
               >
                 {startVal}
               </div>
@@ -1603,7 +1684,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                     borderColor: pickedColor.border,
                     color: pickedColor.text,
                   }}
-                  className="h-full rounded-lg border-2 flex items-center justify-center font-black text-base transition-all"
+                  className="h-full rounded-lg border-2 flex items-center justify-center font-black text-lg transition-all"
                 >
                   {bridgePicked}
                 </div>
@@ -1629,12 +1710,12 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                   setBridgePicked(n);
                 }}
                 style={{
-                  width: `${Math.max(46, n * 28)}px`,
+                  width: `${Math.max(48, n * 28)}px`,
                   backgroundColor: c.bg,
                   borderColor: active ? '#4A3B2C' : c.border,
                   color: c.text,
                 }}
-                className={`h-11 rounded-xl border-2 font-black text-lg shadow-xs transition active:scale-95 ${
+                className={`h-12 rounded-xl border-2 font-black text-xl shadow-xs transition active:scale-95 ${
                   active ? 'ring-4 ring-[#4E7A56]/40 scale-105' : ''
                 }`}
               >
@@ -1643,6 +1724,8 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             );
           })}
         </div>
+
+        {hintBanner}
 
         <button
           disabled={bridgePicked === null}
@@ -1654,9 +1737,9 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               onAnswer(bridgePicked);
             }
           }}
-          className="px-7 py-3 rounded-2xl bg-[#4E7A56] disabled:opacity-40 text-white font-extrabold text-base shadow-md hover:bg-[#3F6646] active:scale-95 transition"
+          className="px-7 py-3 rounded-2xl bg-[#4E7A56] disabled:opacity-40 text-white font-extrabold text-lg shadow-md hover:bg-[#3F6646] active:scale-95 transition"
         >
-          🦊 {foxWalking ? t('行緊過橋……', 'Walking across...') : t('試下行過橋！', 'Try Crossing!')}
+          🦊 {foxWalking ? t('正在過橋……', 'Walking across...') : t('確認過橋', 'Try Crossing!')}
         </button>
       </div>
     );
@@ -1673,16 +1756,16 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
     return (
       <div className="flex flex-col items-center gap-5 py-2 w-full">
         {payload.mode === 'mystery' && (
-          <div className="px-4 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-base text-[#4A3B2C]">
+          <div className="px-4 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-lg text-[#4A3B2C]">
             {payload.fruitEmoji} = {payload.fruitVal}
           </div>
         )}
 
-        <div className="px-5 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-lg text-[#4A3B2C] flex items-center gap-2">
+        <div className="px-5 py-1.5 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-black text-xl sm:text-2xl text-[#4A3B2C] flex items-center gap-2">
           <span>
             {payload.leftItems.map((it) => (it.type === 'fruit' ? it.emoji : it.value)).join(' + ')}
           </span>
-          <span className={isBalanced ? 'text-[#4E7A56] text-xl' : ''}>
+          <span className={isBalanced ? 'text-[#4E7A56] text-2xl' : ''}>
             {isBalanced ? '=' : '⚖️'}
           </span>
           <span>
@@ -1709,7 +1792,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                           ? { backgroundColor: '#FFF5D6', borderColor: '#E5C46D' }
                           : { backgroundColor: c.bg, borderColor: c.border, color: c.text }
                       }
-                      className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg"
+                      className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-xl"
                     >
                       {it.type === 'fruit' ? it.emoji : it.value}
                     </div>
@@ -1724,7 +1807,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                     <div
                       key={idx}
                       style={{ backgroundColor: c.bg, borderColor: c.border, color: c.text }}
-                      className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg"
+                      className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-xl"
                     >
                       {it.value}
                     </div>
@@ -1737,7 +1820,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                       borderColor: (BLOCK_COLORS[scalePicked] || BLOCK_COLORS[4]).border,
                       color: (BLOCK_COLORS[scalePicked] || BLOCK_COLORS[4]).text,
                     }}
-                    className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-lg animate-bounce"
+                    className="w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-xl animate-bounce"
                   >
                     {scalePicked}
                   </div>
@@ -1764,13 +1847,14 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                   onAnswer(n);
                 }}
                 style={{ backgroundColor: c.bg, borderColor: c.border, color: c.text }}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 border-b-4 font-black text-xl active:scale-95 transition shadow-xs"
+                className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl border-2 border-b-4 font-black text-2xl active:scale-95 transition shadow-xs"
               >
                 {n}
               </button>
             );
           })}
         </div>
+        {hintBanner}
       </div>
     );
   }
@@ -1795,10 +1879,10 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                   if (soundEnabled) soundFX.playClick();
                   setRotAngle((prev) => (prev + 90) % 360);
                 }}
-                className="px-4 py-2 rounded-full bg-white border-2 border-[#D6CBB8] font-extrabold text-sm flex items-center gap-1.5 hover:bg-[#FAF7F0] active:scale-95"
+                className="px-4 py-2 rounded-full bg-white border-2 border-[#D6CBB8] font-extrabold text-base flex items-center gap-1.5 hover:bg-[#FAF7F0] active:scale-95"
               >
                 <RotateCw className="w-4 h-4 text-[#4E7A56]" />
-                {t('轉一轉 (90°)', 'Rotate 90°')}
+                {t('旋轉 90°', 'Rotate 90°')}
               </button>
             </div>
 
@@ -1807,7 +1891,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             <button
               onClick={() => onAnswer(rotAngle)}
               className="w-28 h-28 rounded-3xl bg-[#F5F1E8] border-4 border-dashed border-[#B7A995] hover:border-[#4E7A56] flex items-center justify-center active:scale-95 transition"
-              title={t('撳呢度放入剪影', 'Tap to place into silhouette')}
+              title={t('點擊放入剪影', 'Tap to place into silhouette')}
             >
               <svg
                 viewBox="0 0 60 60"
@@ -1818,11 +1902,12 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               </svg>
             </button>
           </div>
+          {hintBanner}
           <button
             onClick={() => onAnswer(rotAngle)}
-            className="px-7 py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md hover:bg-[#3F6646]"
+            className="px-7 py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold text-lg shadow-md hover:bg-[#3F6646]"
           >
-            {t('放入森林剪影！', 'Fit Silhouette!')}
+            {t('放入剪影', 'Fit Silhouette!')}
           </button>
         </div>
       );
@@ -1862,13 +1947,13 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             ))}
             <button
               onClick={() => setSelectedGem(null)}
-              className={`px-3 h-11 rounded-full border-2 text-xs font-extrabold transition ${
+              className={`px-3 h-11 rounded-full border-2 text-sm font-extrabold transition ${
                 selectedGem === null
                   ? 'bg-[#FFE8E0] border-[#E88D72] text-[#A84A32]'
                   : 'bg-white border-[#E6DFD1] text-[#6E5D4D]'
               }`}
             >
-              🧽 {t('擦走', 'Erase')}
+              🧽 {t('清除', 'Erase')}
             </button>
           </div>
 
@@ -1913,11 +1998,13 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             </div>
           </div>
 
+          {hintBanner}
+
           <button
             onClick={checkSymmetry}
-            className="px-7 py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md hover:bg-[#3F6646]"
+            className="px-7 py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold text-lg shadow-md hover:bg-[#3F6646]"
           >
-            🦋 {t('摺埋對比！', 'Fold & Check!')}
+            🦋 {t('摺疊檢查', 'Fold & Check!')}
           </button>
         </div>
       );
@@ -1954,7 +2041,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
             if (soundEnabled) soundFX.playClick();
             setShowXray((p) => !p);
           }}
-          className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm flex items-center gap-1.5 transition ${
+          className={`px-5 py-2 rounded-full border-2 font-extrabold text-sm sm:text-base flex items-center gap-1.5 transition ${
             showXray
               ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
               : 'bg-white border-[#E6DFD1] text-[#4A3B2C]'
@@ -1963,15 +2050,17 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
           <Layers className="w-4 h-4" />
           {showXray
             ? t(`底層有 ${payload.bottomCount} 粒 ＋ 上層有 ${payload.topCount} 粒`, `Bottom: ${payload.bottomCount} + Top: ${payload.topCount}`)
-            : t('👁️ 分層透視睇清楚', '👁️ X-Ray Layers')}
+            : t('👁️ 分層透視看清楚', '👁️ X-Ray Layers')}
         </button>
+
+        {hintBanner}
 
         <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
           {payload.options.map((opt) => (
             <button
               key={opt}
               onClick={() => onAnswer(opt)}
-              className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C]"
+              className="py-4 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl sm:text-3xl font-black text-[#4A3B2C]"
             >
               {opt}
             </button>
@@ -1999,7 +2088,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
                       />
                     ))}
                   </div>
-                  <span className="font-black text-sm text-[#4A3B2C]">{h}</span>
+                  <span className="font-black text-base text-[#4A3B2C]">{h}</span>
                 </div>
               );
             })}
@@ -2007,15 +2096,16 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               <div className="w-12 h-28 rounded-xl border-2 border-dashed border-[#D9A043] bg-[#FFF8E6] flex items-center justify-center font-black text-2xl text-[#8A6216]">
                 ?
               </div>
-              <span className="font-black text-sm text-[#8A6216]">?</span>
+              <span className="font-black text-base text-[#8A6216]">?</span>
             </div>
           </div>
+          {hintBanner}
           <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
             {payload.options.map((opt) => (
               <button
                 key={opt}
                 onClick={() => onAnswer(opt)}
-                className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C]"
+                className="py-4 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl sm:text-3xl font-black text-[#4A3B2C]"
               >
                 {opt}
               </button>
@@ -2080,17 +2170,19 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
               className="w-24 py-3 rounded-2xl border-2 border-b-4 flex flex-col items-center gap-1 hover:scale-105 active:scale-95 transition"
             >
               <span className="text-3xl">{ch.emoji}</span>
-              <span className="text-sm font-black text-[#4A3B2C]">{ch.labelZh}</span>
+              <span className="text-base font-black text-[#4A3B2C]">{ch.labelZh}</span>
             </button>
           ))}
         </div>
 
+        {hintBanner}
+
         <button
           onClick={playTrainSong}
-          className="px-5 py-2 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-sm text-[#4A3B2C] hover:bg-[#FAF7F0] flex items-center gap-2"
+          className="px-5 py-2.5 rounded-full bg-white border-2 border-[#E6DFD1] font-extrabold text-base text-[#4A3B2C] hover:bg-[#FAF7F0] flex items-center gap-2"
         >
           <Music className="w-4 h-4 text-[#4E7A56]" />
-          {t('開動音樂火車！', 'Play Rhythm Train!')}
+          {t('播放節奏火車', 'Play Rhythm Train!')}
         </button>
       </div>
     );
@@ -2130,7 +2222,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
 
     return (
       <div className="flex flex-col items-center gap-5 py-2">
-        <div className="text-3xl font-black text-[#4A3B2C] bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">
+        <div className="text-3xl sm:text-4xl font-black text-[#4A3B2C] bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">
           {payload.a} {payload.opSymbol} {payload.b} = ?
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -2138,17 +2230,13 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
           <span className="text-3xl font-black text-[#8E7F6F]">{payload.opSymbol}</span>
           {renderBlocks(payload.b, '#F4C063')}
         </div>
-        {showHint && (
-          <div className="text-xs font-extrabold text-[#4E7A56] bg-[#EBF5ED] px-4 py-1.5 rounded-full">
-            💡 {t('每條長積木代表 10，每粒小方塊代表 1！', 'Each long rod = 10, each small cube = 1!')}
-          </div>
-        )}
+        {hintBanner}
         <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
           {payload.options.map((opt) => (
             <button
               key={opt}
               onClick={() => onAnswer(opt)}
-              className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C]"
+              className="py-4 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl sm:text-3xl font-black text-[#4A3B2C]"
             >
               {opt}
             </button>
@@ -2160,7 +2248,7 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
 
   return (
     <div className="flex flex-col items-center gap-5 py-2">
-      <div className="text-3xl font-black text-[#4A3B2C] bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">
+      <div className="text-3xl sm:text-4xl font-black text-[#4A3B2C] bg-[#FFF8E6] px-6 py-2 rounded-full border-2 border-[#F0DCA8]">
         {payload.mode === 'mul'
           ? `${payload.rows} × ${payload.cols} = ?`
           : `${payload.total} ÷ ${payload.rows} = ?`}
@@ -2184,12 +2272,14 @@ const MathWidget = ({ question, onAnswer, feedback, showHint, lang, soundEnabled
         ))}
       </div>
 
+      {hintBanner}
+
       <div className="grid grid-cols-4 gap-3 w-full max-w-sm">
         {payload.options.map((opt) => (
           <button
             key={opt}
             onClick={() => onAnswer(opt)}
-            className="py-3.5 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl font-black text-[#4A3B2C]"
+            className="py-4 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] text-2xl sm:text-3xl font-black text-[#4A3B2C]"
           >
             {opt}
           </button>
@@ -2237,45 +2327,45 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#E6DFD1] pb-4">
         <button
           onClick={onBack}
-          className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm flex items-center gap-1.5 hover:bg-[#F1EAD9]"
+          className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-base flex items-center gap-1.5 hover:bg-[#F1EAD9]"
         >
           <ArrowLeft className="w-4 h-4" />
           {t('返回主頁', 'Back')}
         </button>
-        <div className="font-extrabold text-lg text-[#4A3B2C] flex items-center gap-2">
+        <div className="font-extrabold text-xl text-[#4A3B2C] flex items-center gap-2">
           🎨 {t('小小出題家樹屋', 'Creator Treehouse')}
         </div>
         <div className="px-3 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-xs font-extrabold text-[#8A6216]">
-          🏆 {t(`已考考大人 ${creatorWins} 次`, `${creatorWins} Challenges Won`)}
+          🏆 {t(`已挑戰成功 ${creatorWins} 次`, `${creatorWins} Challenges Won`)}
         </div>
       </div>
 
       {phase === 'design' && (
         <div className="flex flex-col items-center gap-5">
-          <p className="text-sm font-bold text-[#6E5D4D] text-center">
-            {t('你今日做小老師！自由擺出謎題，然後撳「出好題目」考下爸爸媽媽！', 'Be the teacher today! Design a puzzle and challenge your parents!')}
+          <p className="text-base font-bold text-[#6E5D4D] text-center">
+            {t('請設定題目內容，完成後按「鎖定題目」考驗家長。', 'Be the teacher today! Design a puzzle and challenge your parents!')}
           </p>
 
           <div className="flex gap-2">
             <button
               onClick={() => setPuzzleType('bridge')}
-              className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm ${
+              className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm sm:text-base ${
                 puzzleType === 'bridge'
                   ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
                   : 'bg-white border-[#E6DFD1]'
               }`}
             >
-              🌉 {t('出斷橋謎題', 'Bridge Puzzle')}
+              🌉 {t('斷橋題目', 'Bridge Puzzle')}
             </button>
             <button
               onClick={() => setPuzzleType('scale')}
-              className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm ${
+              className={`px-4 py-2 rounded-full border-2 font-extrabold text-sm sm:text-base ${
                 puzzleType === 'scale'
                   ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
                   : 'bg-white border-[#E6DFD1]'
               }`}
             >
-              ⚖️ {t('出天秤謎題', 'Scale Puzzle')}
+              ⚖️ {t('天秤題目', 'Scale Puzzle')}
             </button>
           </div>
 
@@ -2283,7 +2373,7 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
             <div className="w-full max-w-lg space-y-4 flex flex-col items-center">
               <div className="flex flex-wrap justify-center gap-4">
                 <div className="flex items-center gap-2 bg-[#FFF8E6] px-3 py-1.5 rounded-full border border-[#F0DCA8]">
-                  <span className="font-extrabold text-sm">{t(`總長：${bridgeTotal}`, `Total: ${bridgeTotal}`)}</span>
+                  <span className="font-extrabold text-base">{t(`總長：${bridgeTotal}`, `Total: ${bridgeTotal}`)}</span>
                   <button
                     onClick={() => {
                       const next = Math.max(5, bridgeTotal - 1);
@@ -2303,7 +2393,7 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
                 </div>
 
                 <div className="flex items-center gap-2 bg-[#FFF8E6] px-3 py-1.5 rounded-full border border-[#F0DCA8]">
-                  <span className="font-extrabold text-sm">{t(`預放：${bridgeStart}`, `Placed: ${bridgeStart}`)}</span>
+                  <span className="font-extrabold text-base">{t(`已放：${bridgeStart}`, `Placed: ${bridgeStart}`)}</span>
                   <button
                     onClick={() => setBridgeStart(Math.max(1, bridgeStart - 1))}
                     className="w-7 h-7 rounded-full bg-white border font-black"
@@ -2324,7 +2414,7 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
                 <div className="flex-1 h-11 rounded-xl border-2 border-dashed border-[#8DB7C9] bg-white/60 p-1 flex">
                   <div
                     style={{ width: `${(bridgeStart / bridgeTotal) * 100}%` }}
-                    className="h-full rounded-lg bg-[#9E7CC1] text-white font-black flex items-center justify-center"
+                    className="h-full rounded-lg bg-[#9E7CC1] text-white font-black flex items-center justify-center text-lg"
                   >
                     {bridgeStart}
                   </div>
@@ -2335,8 +2425,8 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
           ) : (
             <div className="w-full max-w-md space-y-4 flex flex-col items-center">
               <div className="p-4 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] w-full flex flex-col items-center gap-2">
-                <div className="text-xs font-bold text-[#7C6A58]">
-                  {t('點擊下方積木加去左盤（最多 2 塊）：', 'Tap blocks to add to left pan (max 2):')}
+                <div className="text-sm font-bold text-[#7C6A58]">
+                  {t('點擊下方積木加至左盤（最多 2 塊）：', 'Tap blocks to add to left pan (max 2):')}
                 </div>
                 <div className="flex gap-2 min-h-[48px] items-center">
                   {scaleLeft.map((n, i) => (
@@ -2384,26 +2474,26 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
               setSolveGuess(null);
               setPhase('solve');
             }}
-            className="px-7 py-3 rounded-2xl bg-[#D98829] disabled:opacity-40 text-white font-extrabold shadow-md hover:bg-[#BF741F]"
+            className="px-7 py-3 rounded-2xl bg-[#D98829] disabled:opacity-40 text-white font-extrabold text-lg shadow-md hover:bg-[#BF741F]"
           >
-            🔒 {t('出好題目！考考爸爸媽媽', 'Lock Puzzle & Quiz Parents!')}
+            🔒 {t('鎖定題目，請家長作答', 'Lock Puzzle & Quiz Parents!')}
           </button>
         </div>
       )}
 
       {phase === 'solve' && (
         <div className="flex flex-col items-center gap-5 py-3">
-          <div className="px-5 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-[#8A6216]">
-            👨‍👩‍👧 {t('爸爸媽媽請答題！', 'Parents, solve this puzzle!')}
+          <div className="px-5 py-2 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] font-extrabold text-base text-[#8A6216]">
+            👨‍👩‍👧 {t('請家長選出答案：', 'Parents, solve this puzzle!')}
           </div>
-          <div className="text-3xl font-black text-[#4A3B2C]">
+          <div className="text-3xl sm:text-4xl font-black text-[#4A3B2C]">
             {puzzleType === 'bridge'
               ? `${bridgeStart} + ? = ${bridgeTotal}`
               : `${scaleLeft.join(' + ')} = ?`}
           </div>
           {wrongMsg && (
-            <div className="text-sm font-extrabold text-[#D95B5B]">
-              {t('哎呀！爸爸媽媽再計多次啦～', 'Oops! Try calculating again!')}
+            <div className="text-base font-extrabold text-[#D95B5B]">
+              {t('答案未正確，請再計算一次。', 'Oops! Try calculating again!')}
             </div>
           )}
           <div className="flex flex-wrap justify-center gap-2.5 max-w-md">
@@ -2411,7 +2501,7 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
               <button
                 key={n}
                 onClick={() => handleSolveAttempt(n)}
-                className="w-12 h-12 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] font-black text-xl text-[#4A3B2C]"
+                className="w-13 h-13 rounded-2xl bg-white border-2 border-b-4 border-[#DDD2BE] hover:border-[#4E7A56] font-black text-2xl text-[#4A3B2C]"
               >
                 {n}
               </button>
@@ -2424,13 +2514,13 @@ const CreatorTreehouse = ({ lang, soundEnabled, creatorWins, onWin, onBack }) =>
         <div className="flex flex-col items-center gap-4 py-6 text-center">
           <div className="text-6xl">🎉🏆</div>
           <h3 className="text-2xl font-black text-[#4E7A56]">
-            {t(`答啱啦！答案係 ${expectedAnswer}！`, `Correct! The answer is ${expectedAnswer}!`)}
+            {t(`回答正確！答案是 ${expectedAnswer}。`, `Correct! The answer is ${expectedAnswer}!`)}
           </h3>
           <button
             onClick={() => setPhase('design')}
-            className="px-7 py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold shadow-md"
+            className="px-7 py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold text-lg shadow-md"
           >
-            {t('再出一題考大人！', 'Create Another Puzzle!')}
+            {t('再出一題', 'Create Another Puzzle!')}
           </button>
         </div>
       )}
@@ -2452,6 +2542,7 @@ export default function App() {
   const [showPracticeMilestone, setShowPracticeMilestone] = useState(false);
 
   const [feedback, setFeedback] = useState(null);
+  const [hintOpened, setHintOpened] = useState(false);
   const [shake, setShake] = useState(false);
   const [avatarBounce, setAvatarBounce] = useState(false);
 
@@ -2478,6 +2569,14 @@ export default function App() {
 
   const lang = save.profile.language || 'zh-HK';
   const t = useCallback((zh, en) => (lang === 'zh-HK' ? zh : en), [lang]);
+  const getSpeechPrompt = useCallback(
+    (q) => {
+      if (!q) return '';
+      if (lang === 'zh-HK') return q.speechZh || q.promptZh;
+      return q.promptEn;
+    },
+    [lang]
+  );
 
   useEffect(() => {
     try {
@@ -2558,8 +2657,9 @@ export default function App() {
     const q = generateSingleQuestion(1, save.profile.ageTier, save.profile.enabledOps, widgetType);
     setPracticeQ(q);
     setFeedback(null);
+    setHintOpened(false);
     setView('practice');
-    speak(lang === 'zh-HK' ? q.promptZh : q.promptEn);
+    speak(getSpeechPrompt(q));
   };
 
   const activeQuestion =
@@ -2570,10 +2670,16 @@ export default function App() {
       : null;
 
   useEffect(() => {
-    if (view === 'daily' && activeQuestion) {
-      speak(lang === 'zh-HK' ? activeQuestion.promptZh : activeQuestion.promptEn);
+    if ((view === 'daily' || view === 'practice') && activeQuestion) {
+      setHintOpened(false);
     }
-  }, [view, save.dailyChallenge.currentIndex, speak]);
+  }, [view, activeQuestion?.id]);
+
+  useEffect(() => {
+    if (view === 'daily' && activeQuestion) {
+      speak(getSpeechPrompt(activeQuestion));
+    }
+  }, [view, save.dailyChallenge.currentIndex, speak, getSpeechPrompt]);
 
   const handleAnswer = (selected) => {
     if (!activeQuestion || feedback === 'correct') return;
@@ -2589,6 +2695,7 @@ export default function App() {
 
       setTimeout(() => {
         setFeedback(null);
+        setHintOpened(false);
         if (view === 'daily') {
           setSave((prev) => {
             const dc = { ...prev.dailyChallenge };
@@ -2652,13 +2759,19 @@ export default function App() {
             practiceWidget
           );
           setPracticeQ(nextQ);
-          speak(lang === 'zh-HK' ? nextQ.promptZh : nextQ.promptEn);
+          speak(getSpeechPrompt(nextQ));
         }
       }, 950);
     } else {
+      setHintOpened(true);
       if (save.profile.soundEnabled) {
         soundFX.playWrong();
-        speak(t('爭少少咋，再試多一次啦！', 'Almost! Try one more time!'), true);
+        speak(
+          activeQuestion.hintZh
+            ? `爭少少咋，聽下提示再試多次啦！${activeQuestion.hintZh}`
+            : t('爭少少咋，再試多一次啦！', 'Almost! Try one more time!'),
+          true
+        );
       }
       setFeedback('wrong');
       setShake(true);
@@ -2775,6 +2888,8 @@ export default function App() {
     ? 10
     : save.dailyChallenge.currentIndex;
 
+  const isHintVisible = hintOpened || (activeQuestion?.attempts || 0) >= 1;
+
   return (
     <div className="min-h-screen bg-[#FAF7F0] text-[#4A3B2C] font-sans pb-10">
       <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#E6DFD1] px-3 sm:px-5 py-2.5">
@@ -2782,7 +2897,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setView('home')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EBF5ED] border-2 border-[#C8DEC9] font-black text-[#3B6443] text-sm sm:text-base hover:bg-[#DEF0E2] transition"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EBF5ED] border-2 border-[#C8DEC9] font-black text-[#3B6443] text-base sm:text-lg hover:bg-[#DEF0E2] transition"
             >
               🌱 {t('森林數數樂', 'Forest Math Fun')}
             </button>
@@ -2791,7 +2906,7 @@ export default function App() {
                 <button
                   key={tier.id}
                   onClick={() => handleChangeAgeTier(tier.id)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-extrabold transition ${
+                  className={`px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${
                     save.profile.ageTier === tier.id
                       ? 'bg-[#4E7A56] text-white'
                       : 'text-[#7C6A58] hover:bg-[#FAF7F0]'
@@ -2911,7 +3026,7 @@ export default function App() {
                           profile: { ...prev.profile, gender: g.id },
                         }));
                       }}
-                      className={`flex-1 py-1 rounded-full text-xs font-extrabold transition ${
+                      className={`flex-1 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${
                         (save.profile.gender || 'boy') === g.id
                           ? 'bg-[#4E7A56] text-white shadow-xs'
                           : 'text-[#7C6A58] hover:bg-white'
@@ -2923,7 +3038,7 @@ export default function App() {
                 </div>
 
                 <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#F1F8EE] to-[#E5F1E0] border-2 border-[#D7E8D2] py-4 flex flex-col items-center">
-                  <span className="absolute top-2.5 right-3 text-[11px] font-bold bg-white/80 px-2.5 py-0.5 rounded-full text-[#6E5D4D]">
+                  <span className="absolute top-2.5 right-3 text-xs font-bold bg-white/80 px-2.5 py-0.5 rounded-full text-[#6E5D4D]">
                     {t('點我跳一跳！', 'Tap to jump!')}
                   </span>
                   <CharacterAvatar
@@ -2946,7 +3061,7 @@ export default function App() {
                       if (save.profile.soundEnabled) soundFX.playClick();
                       setView('wardrobe');
                     }}
-                    className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] font-extrabold text-sm flex items-center justify-center gap-1.5 transition active:scale-95"
+                    className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 transition active:scale-95"
                   >
                     <Shirt className="w-4 h-4 text-[#4E7A56]" />
                     {t('衣櫃換裝', 'Wardrobe')}
@@ -2957,7 +3072,7 @@ export default function App() {
                       setGachaResult(null);
                       setView('gacha');
                     }}
-                    className="py-3 rounded-2xl bg-[#F4B841] hover:bg-[#E5A72F] text-[#4A3B2C] font-black text-sm flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95"
+                    className="py-3 rounded-2xl bg-[#F4B841] hover:bg-[#E5A72F] text-[#4A3B2C] font-black text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95"
                   >
                     <Gift className="w-4 h-4" />
                     {t('扭蛋機', 'Gacha')}
@@ -2973,14 +3088,14 @@ export default function App() {
               <div className="bg-gradient-to-r from-[#4E7A56] to-[#63946C] rounded-3xl p-5 sm:p-6 text-white shadow-md">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-xs font-extrabold">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-xs sm:text-sm font-extrabold">
                       <Sparkles className="w-3.5 h-3.5 text-[#F4B841]" />
-                      {t('每日 10 題冒險挑戰', 'Daily 10-Question Challenge')}
+                      {t('每日 10 題挑戰', 'Daily 10-Question Challenge')}
                     </div>
                     <h2 className="text-xl sm:text-2xl font-black">
                       {save.dailyChallenge.isCompleted
-                        ? t('今日挑戰已完成！聽日再嚟儲扭蛋幣！', 'Daily Challenge Complete! See you tomorrow!')
-                        : t(`仲差 ${10 - dailyDoneCount} 題就可以拎扭蛋幣喇！`, `${10 - dailyDoneCount} more to win a Gacha Coin!`)}
+                        ? t('今日 10 題挑戰已完成，明天可再獲取扭蛋幣。', 'Daily Challenge Complete! See you tomorrow!')
+                        : t(`完成餘下 ${10 - dailyDoneCount} 題即可獲得扭蛋幣。`, `${10 - dailyDoneCount} more to win a Gacha Coin!`)}
                     </h2>
                   </div>
 
@@ -2991,14 +3106,15 @@ export default function App() {
                         setView('gacha');
                       } else {
                         setFeedback(null);
+                        setHintOpened(false);
                         setView('daily');
                       }
                     }}
-                    className="px-6 py-3 rounded-2xl bg-[#F4B841] hover:bg-[#E8AA30] text-[#4A3B2C] font-black text-base shadow-md active:scale-95 transition flex items-center gap-2"
+                    className="px-6 py-3 rounded-2xl bg-[#F4B841] hover:bg-[#E8AA30] text-[#4A3B2C] font-black text-base sm:text-lg shadow-md active:scale-95 transition flex items-center gap-2"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     {save.dailyChallenge.isCompleted
-                      ? t('去抽扭蛋！', 'Go to Gacha!')
+                      ? t('前往扭蛋機', 'Go to Gacha!')
                       : dailyDoneCount > 0
                       ? t('繼續挑戰', 'Continue')
                       : t('開始每日挑戰', 'Start Daily')}
@@ -3019,13 +3135,13 @@ export default function App() {
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-black text-lg text-[#4A3B2C]">
-                    🏝️ {t('自由探索小島', 'Explore Math Islands')}
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-black text-lg sm:text-xl text-[#4A3B2C]">
+                    🏝️ {t('自由練習小島', 'Explore Math Islands')}
                   </h3>
                   <button
                     onClick={() => setShowAllIslands((p) => !p)}
-                    className="text-xs font-extrabold text-[#4E7A56] bg-[#EBF5ED] px-3 py-1.5 rounded-full hover:bg-[#DCF0E0]"
+                    className="text-xs sm:text-sm font-extrabold text-[#4E7A56] bg-[#EBF5ED] px-3.5 py-1.5 rounded-full hover:bg-[#DCF0E0]"
                   >
                     {showAllIslands
                       ? t('只顯示適合此年齡', 'Filter by Age')
@@ -3044,15 +3160,15 @@ export default function App() {
                         <span className="w-11 h-11 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-center text-2xl">
                           {island.icon}
                         </span>
-                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF5ED] text-[#4E7A56]">
+                        <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF5ED] text-[#4E7A56]">
                           {island.badgeZh}
                         </span>
                       </div>
                       <div>
-                        <div className="font-black text-base text-[#4A3B2C]">
+                        <div className="font-black text-base sm:text-lg text-[#4A3B2C]">
                           {t(island.titleZh, island.titleEn)}
                         </div>
-                        <div className="text-xs font-bold text-[#8E7F6F] mt-0.5">
+                        <div className="text-xs sm:text-sm font-bold text-[#8E7F6F] mt-0.5">
                           {t(island.descZh, island.descEn)}
                         </div>
                       </div>
@@ -3066,29 +3182,45 @@ export default function App() {
 
         {(view === 'daily' || view === 'practice') && activeQuestion && (
           <div className="space-y-4">
-            <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-3.5 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xs">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <CharacterAvatar
                   equipped={save.wardrobe.equipped}
                   customImages={customImages}
                   gender={save.profile.gender || 'boy'}
-                  size={54}
+                  size={60}
                   headOnly
                   bounce={avatarBounce}
                 />
-                <p className="font-extrabold text-sm sm:text-base text-[#4A3B2C] leading-snug">
+                <p className="font-black text-lg sm:text-2xl text-[#4A3B2C] leading-snug">
                   {t(activeQuestion.promptZh, activeQuestion.promptEn)}
                 </p>
               </div>
-              <button
-                onClick={() =>
-                  speak(t(activeQuestion.promptZh, activeQuestion.promptEn), true)
-                }
-                className="p-3 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] text-[#8A6216] hover:bg-[#FFEFBF] active:scale-95 transition shrink-0"
-                title={t('讀出題目', 'Read Aloud')}
-              >
-                <Volume2 className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {activeQuestion.hintZh && !isHintVisible && (
+                  <button
+                    onClick={() => {
+                      setHintOpened(true);
+                      if (save.profile.soundEnabled) {
+                        soundFX.playClick();
+                        speak(lang === 'zh-HK' ? activeQuestion.hintZh : activeQuestion.hintEn, true);
+                      }
+                    }}
+                    className="px-3.5 py-2.5 rounded-2xl bg-[#FFF8E6] border-2 border-[#F0DCA8] text-[#8A6216] hover:bg-[#FFEFBF] active:scale-95 transition font-extrabold text-sm sm:text-base flex items-center gap-1.5"
+                    title={t('查看提示', 'Show Hint')}
+                  >
+                    <Bell className="w-4 h-4 text-[#D98829]" />
+                    <span>{t('提示', 'Hint')}</span>
+                  </button>
+                )}
+                <button
+                  onClick={() => speak(getSpeechPrompt(activeQuestion), true)}
+                  className="p-3 rounded-full bg-[#FFF8E6] border-2 border-[#F0DCA8] text-[#8A6216] hover:bg-[#FFEFBF] active:scale-95 transition"
+                  title={t('朗讀題目', 'Read Aloud')}
+                >
+                  <Volume2 className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <div
@@ -3103,21 +3235,21 @@ export default function App() {
               <div className="flex items-center justify-between border-b border-dashed border-[#E6DFD1] pb-3 mb-5">
                 <button
                   onClick={() => setView('home')}
-                  className="px-3.5 py-1.5 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-xs sm:text-sm flex items-center gap-1"
+                  className="px-3.5 py-1.5 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm sm:text-base flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t('返回主頁', 'Home')}
                 </button>
 
                 {view === 'daily' ? (
-                  <div className="flex items-center gap-2 font-black text-sm text-[#4E7A56]">
+                  <div className="flex items-center gap-2 font-black text-base sm:text-lg text-[#4E7A56]">
                     <span>
                       {t(`每日挑戰第 ${save.dailyChallenge.currentIndex + 1} / 10 題`, `Daily ${save.dailyChallenge.currentIndex + 1} / 10`)}
                     </span>
                   </div>
                 ) : (
-                  <div className="px-3 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] font-extrabold text-xs text-[#8A6216]">
-                    ⭐ {t(`自由練習答啱：${practiceScore} 題`, `Score: ${practiceScore}`)}
+                  <div className="px-3.5 py-1 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] font-extrabold text-sm sm:text-base text-[#8A6216]">
+                    ⭐ {t(`已答對：${practiceScore} 題`, `Score: ${practiceScore}`)}
                   </div>
                 )}
               </div>
@@ -3126,19 +3258,19 @@ export default function App() {
                 question={activeQuestion}
                 onAnswer={handleAnswer}
                 feedback={feedback}
-                showHint={(activeQuestion.attempts || 0) >= 2}
+                showHint={isHintVisible}
                 lang={lang}
                 soundEnabled={save.profile.soundEnabled}
               />
 
               {feedback === 'correct' && (
-                <div className="mt-5 text-center font-black text-lg text-[#4E7A56]">
-                  ✨ {t('好叻呀！答啱晒！', 'Awesome! Correct!')}
+                <div className="mt-5 text-center font-black text-xl sm:text-2xl text-[#4E7A56]">
+                  ✨ {t('回答正確，表現很棒！', 'Awesome! Correct!')}
                 </div>
               )}
               {feedback === 'wrong' && (
-                <div className="mt-5 text-center font-extrabold text-sm text-[#D96B52]">
-                  💪 {t('爭少少咋，再試多一次啦！', 'Almost there! Try again!')}
+                <div className="mt-5 text-center font-extrabold text-base sm:text-lg text-[#D96B52]">
+                  💪 {t('答案未正確，請參考提示再試一次。', 'Almost there! Try again with the hint.')}
                 </div>
               )}
             </div>
@@ -3256,587 +3388,3 @@ export default function App() {
                       wardrobe: {
                         ...prev.wardrobe,
                         equipped: { hat: null, top: null, bottom: null, socks: null, shoes: null },
-                      },
-                    }))
-                  }
-                  className="text-xs font-extrabold text-[#8E7F6F] hover:text-[#4A3B2C]"
-                >
-                  {t('全部除低', 'Clear All')}
-                </button>
-              </div>
-
-              <div className="w-full rounded-3xl bg-[#F1F8EE] border-2 border-[#D7E8D2] py-5">
-                <CharacterAvatar
-                  equipped={save.wardrobe.equipped}
-                  customImages={customImages}
-                  gender={save.profile.gender || 'boy'}
-                  size={250}
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-black text-lg">👕 {t('森林衣櫃', 'Forest Wardrobe')}</h2>
-                <span className="px-3 py-1 rounded-full bg-[#F4F0FA] border border-[#DCCCF2] text-xs font-extrabold text-[#6B4C8A]">
-                  ⭐ {t(`星星碎片：${save.economy.starFragments}/3（滿 3 粒可兌換）`, `Stars: ${save.economy.starFragments}/3`)}
-                </span>
-              </div>
-
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {SLOTS.map((sl) => (
-                  <button
-                    key={sl.id}
-                    onClick={() => setActiveSlot(sl.id)}
-                    className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm shrink-0 transition ${
-                      activeSlot === sl.id
-                        ? 'bg-[#4E7A56] border-[#4E7A56] text-white'
-                        : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#6E5D4D]'
-                    }`}
-                  >
-                    {sl.icon} {t(sl.labelZh, sl.labelEn)}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {WARDROBE_CATALOG.filter((it) => it.slot === activeSlot).map((item) => {
-                  const isOwned = save.wardrobe.ownedIds.includes(item.id);
-                  const isEquipped = save.wardrobe.equipped[item.slot] === item.id;
-                  const setMeta = OUTFIT_SETS.find((s) => s.id === item.setId);
-                  return (
-                    <div
-                      key={item.id}
-                      className={`p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${
-                        isEquipped
-                          ? 'bg-[#EBF5ED] border-[#4E7A56]'
-                          : isOwned
-                          ? 'bg-[#FAF7F0] border-[#E6DFD1]'
-                          : 'bg-[#F8F6F2] border-dashed border-[#DDD4C5] opacity-80'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-11 h-11 rounded-xl bg-white border border-[#E6DFD1] flex items-center justify-center text-2xl shrink-0">
-                          {setMeta?.emoji}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="font-extrabold text-sm truncate">
-                            {t(item.nameZh, item.nameEn)}
-                          </div>
-                          <div className="text-[11px] font-bold text-[#8E7F6F]">
-                            {t(setMeta?.nameZh, setMeta?.nameEn)}
-                          </div>
-                        </div>
-                      </div>
-
-                      {isOwned ? (
-                        <button
-                          onClick={() => handleEquip(item)}
-                          className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs shrink-0 ${
-                            isEquipped
-                              ? 'bg-[#4E7A56] text-white'
-                              : 'bg-white border-2 border-[#E6DFD1] text-[#4A3B2C]'
-                          }`}
-                        >
-                          {isEquipped ? t('著緊', 'On') : t('著上身', 'Wear')}
-                        </button>
-                      ) : save.economy.starFragments >= 3 ? (
-                        <button
-                          onClick={() => handleRedeemFragment(item)}
-                          className="px-3 py-1.5 rounded-xl bg-[#8867A8] text-white font-extrabold text-xs shrink-0"
-                        >
-                          ⭐ {t('3碎片兌換', 'Redeem')}
-                        </button>
-                      ) : (
-                        <span className="text-xs font-bold text-[#A59887] flex items-center gap-1 shrink-0">
-                          <Lock className="w-3.5 h-3.5" /> {t('未解鎖', 'Locked')}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {view === 'parent' && (
-          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-5 sm:p-7 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#E6DFD1] pb-4">
-              <h2 className="font-black text-xl flex items-center gap-2">
-                👨‍👩‍👧 {t('家長專區與素材測試台', 'Parent Zone & Asset Tester')}
-              </h2>
-              <button
-                onClick={() => setView('home')}
-                className="px-4 py-2 rounded-full bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm"
-              >
-                {t('返回主頁', 'Back')}
-              </button>
-            </div>
-
-            {parentToast && (
-              <div className="px-4 py-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#4E7A56] text-[#3B6443] font-extrabold text-sm shadow-xs">
-                {parentToast}
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2 text-xs font-extrabold">
-              <span className="px-3 py-1.5 rounded-full bg-[#FFF8E6] border border-[#F0DCA8] text-[#8A6216]">
-                🪙 {t(`目前扭蛋幣：${save.economy.gachaCoins}`, `Coins: ${save.economy.gachaCoins}`)}
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-[#EBF5ED] border border-[#C8DEC9] text-[#4E7A56]">
-                👕 {t(`已解鎖服飾：${save.wardrobe.ownedIds.length} / ${WARDROBE_CATALOG.length}`, `Unlocked: ${save.wardrobe.ownedIds.length}/${WARDROBE_CATALOG.length}`)}
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-[#FAF7F0] border border-[#E6DFD1] text-[#6E5D4D]">
-                🖼️ {t(`暫存試穿圖：${Object.keys(customImages).length} 張`, `Temp PNGs: ${Object.keys(customImages).length}`)}
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-extrabold text-sm text-[#6E5D4D]">
-                {t('四則運算開關', 'Math Operations')}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { id: 'add', label: '➕ 加法 (+)' },
-                  { id: 'sub', label: '➖ 減法 (−)' },
-                  { id: 'mul', label: '✖️ 乘法 (×)' },
-                  { id: 'div', label: '➗ 除法 (÷)' },
-                ].map((op) => (
-                  <button
-                    key={op.id}
-                    onClick={() =>
-                      setSave((prev) => ({
-                        ...prev,
-                        profile: {
-                          ...prev.profile,
-                          enabledOps: {
-                            ...prev.profile.enabledOps,
-                            [op.id]: !prev.profile.enabledOps[op.id],
-                          },
-                        },
-                      }))
-                    }
-                    className={`px-4 py-2 rounded-2xl border-2 font-extrabold text-sm ${
-                      save.profile.enabledOps[op.id]
-                        ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
-                        : 'bg-[#FAF7F0] border-[#E6DFD1] text-[#A59887]'
-                    }`}
-                  >
-                    {op.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-extrabold text-sm text-[#6E5D4D]">
-                {t('快速測試工具（方便試玩扭蛋與換裝）', 'Quick Demo Tools')}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => {
-                    if (save.profile.soundEnabled) soundFX.playGachaPop();
-                    const nextCoins = save.economy.gachaCoins + 5;
-                    setSave((prev) => ({
-                      ...prev,
-                      economy: { ...prev.economy, gachaCoins: prev.economy.gachaCoins + 5 },
-                    }));
-                    triggerParentToast(
-                      t(`✅ 已增加 5 個扭蛋幣！目前共有 ${nextCoins} 個！`, `✅ Added 5 Gacha Coins! Total: ${nextCoins}`)
-                    );
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[#F4B841] hover:bg-[#E5A72F] active:scale-95 transition text-[#4A3B2C] font-extrabold text-sm cursor-pointer"
-                >
-                  +5 扭蛋幣
-                </button>
-                <button
-                  onClick={() => {
-                    if (save.profile.soundEnabled) soundFX.playGachaPop();
-                    setSave((prev) => ({
-                      ...prev,
-                      wardrobe: {
-                        ...prev.wardrobe,
-                        ownedIds: WARDROBE_CATALOG.map((c) => c.id),
-                      },
-                    }));
-                    triggerParentToast(
-                      t(`✅ 已解鎖全部 ${WARDROBE_CATALOG.length} 件服飾！而家可以返去「衣櫃換裝」試穿！`, `✅ All ${WARDROBE_CATALOG.length} outfits unlocked! Go to Wardrobe to try them on!`)
-                    );
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
-                >
-                  一鍵解鎖全 {WARDROBE_CATALOG.length} 件服飾
-                </button>
-                <button
-                  onClick={() => {
-                    if (save.profile.soundEnabled) soundFX.playGachaPop();
-                    setSave((prev) => ({
-                      ...prev,
-                      wardrobe: {
-                        ...prev.wardrobe,
-                        ownedIds: WARDROBE_CATALOG.map((c) => c.id),
-                      },
-                    }));
-                    triggerParentToast(
-                      t('✅ 已解鎖全部 25 件服飾！而家可以返去「衣櫃換裝」試穿！', '✅ All 25 outfits unlocked! Go to Wardrobe to try them on!')
-                    );
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[#4E7A56] hover:bg-[#3F6646] active:scale-95 transition text-white font-extrabold text-sm cursor-pointer"
-                >
-                  一鍵解鎖全 25 件服飾
-                </button>
-                <button
-                  onClick={() => {
-                    if (save.profile.soundEnabled) soundFX.playClick();
-                    try {
-                      localStorage.removeItem(SAVE_KEY);
-                    } catch {}
-                    setSave(createInitialSave());
-                    setCustomImages({});
-                    triggerParentToast(
-                      t('🔄 已重置全部遊戲進度、扭蛋幣同暫存試穿圖！', '🔄 All progress, coins & uploaded test images reset!')
-                    );
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[#FCE8E6] hover:bg-[#F9D6D2] active:scale-95 transition text-[#B83B2E] font-extrabold text-sm cursor-pointer"
-                >
-                  重置全部進度
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-2 border-t border-dashed border-[#E6DFD1]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-extrabold text-base text-[#4A3B2C] flex items-center gap-2">
-                  <Upload className="w-4 h-4 text-[#4E7A56]" />
-                  {t('Nano Banana 2 透明 PNG 疊圖試穿測試', 'Custom Transparent PNG Layer Tester')}
-                </h3>
-                {Object.keys(customImages).length > 0 && (
-                  <button
-                    onClick={() => {
-                      setCustomImages({});
-                      triggerParentToast(t('🧹 已清除所有暫存試穿圖片！', '🧹 Cleared all temporary test PNGs!'));
-                    }}
-                    className="px-3 py-1 rounded-xl bg-[#FAF7F0] border border-[#E6DFD1] text-xs font-extrabold text-[#B83B2E]"
-                  >
-                    {t('清除暫存試穿圖', 'Clear Temp PNGs')}
-                  </button>
-                )}
-              </div>
-              <p className="text-xs font-bold text-[#7C6A58]">
-                {t(
-                  '你可以直接上傳去背後嘅 char_base.png 同各套裝散件 PNG，畫面會即時 1:1 套落角色度檢查對位效果！',
-                  'Upload transparent PNGs for char_base and outfit pieces to preview 1:1 layering live.'
-                )}
-              </p>
-
-              <div className="flex justify-center py-2 rounded-2xl bg-[#F1F8EE] border border-[#D7E8D2]">
-                <CharacterAvatar
-                  equipped={save.wardrobe.equipped}
-                  customImages={customImages}
-                  gender={save.profile.gender || 'boy'}
-                  size={150}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
-                <label className="p-3 rounded-2xl bg-[#EBF5ED] border-2 border-[#C8DEC9] flex items-center justify-between cursor-pointer text-xs font-extrabold">
-                  <span>👦 男仔素體 (char_base)</span>
-                  <input
-                    type="file"
-                    accept="image/png,image/webp,image/jpeg"
-                    className="hidden"
-                    onChange={(e) => {
-                      handlePngUpload('char_base', e.target.files?.[0]);
-                      e.target.value = '';
-                      triggerParentToast(t('✅ 已載入男仔素體預覽！', '✅ Boy base preview loaded!'));
-                    }}
-                  />
-                  <span className="px-2 py-1 rounded-lg bg-white text-[#4E7A56]">
-                    {customImages.char_base ? '已上傳 ✓' : '上傳'}
-                  </span>
-                </label>
-
-                <label className="p-3 rounded-2xl bg-[#FDF0F3] border-2 border-[#F2C6D2] flex items-center justify-between cursor-pointer text-xs font-extrabold">
-                  <span>👧 女仔素體 (char_base_girl)</span>
-                  <input
-                    type="file"
-                    accept="image/png,image/webp,image/jpeg"
-                    className="hidden"
-                    onChange={(e) => {
-                      handlePngUpload('char_base_girl', e.target.files?.[0]);
-                      e.target.value = '';
-                      triggerParentToast(t('✅ 已載入女仔素體預覽！', '✅ Girl base preview loaded!'));
-                    }}
-                  />
-                  <span className="px-2 py-1 rounded-lg bg-white text-[#B84B6E]">
-                    {customImages.char_base_girl ? '已上傳 ✓' : '上傳'}
-                  </span>
-                </label>
-
-                {WARDROBE_CATALOG.map((item) => (
-                  <label
-                    key={item.id}
-                    className="p-3 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] flex items-center justify-between cursor-pointer text-xs font-bold"
-                  >
-                    <span className="truncate pr-2">{item.nameZh}</span>
-                    <input
-                      type="file"
-                      accept="image/png,image/webp,image/jpeg"
-                      className="hidden"
-                      onChange={(e) => {
-                        handlePngUpload(item.id, e.target.files?.[0]);
-                        e.target.value = '';
-                        triggerParentToast(t(`✅ 已載入「${item.nameZh}」預覽！`, `✅ Loaded ${item.nameEn}!`));
-                      }}
-                    />
-                    <span className="px-2 py-1 rounded-lg bg-white border border-[#E6DFD1] text-[#4E7A56] shrink-0">
-                      {customImages[item.id] ? '已上傳 ✓' : '上傳'}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {showParentLock && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-xs w-full text-center space-y-4 shadow-xl">
-            <div className="flex justify-between items-center">
-              <span className="font-extrabold text-base">🔒 {t('家長驗證', 'Parent Gate')}</span>
-              <button onClick={() => setShowParentLock(false)} className="p-1">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <p className="text-sm font-bold text-[#7C6A58]">
-              {t('請輸入正確答案進入家長專區：', 'Solve to enter Parent Zone:')}
-            </p>
-            <div className="text-2xl font-black text-[#4E7A56]">13 × 6 = ?</div>
-            <input
-              type="number"
-              value={parentLockInput}
-              onChange={(e) => {
-                setParentLockInput(e.target.value);
-                setParentLockError(false);
-              }}
-              placeholder="78"
-              className="w-full text-center text-xl font-black py-2.5 rounded-2xl border-2 border-[#E6DFD1] focus:border-[#4E7A56] outline-none"
-            />
-            {parentLockError && (
-              <div className="text-xs font-bold text-[#D95B5B]">
-                {t('答案唔啱，再試下！（提示：78）', 'Incorrect! (Hint: 78)')}
-              </div>
-            )}
-            <button
-              onClick={() => {
-                if (parentLockInput.trim() === '78') {
-                  setShowParentLock(false);
-                  setView('parent');
-                } else {
-                  setParentLockError(true);
-                }
-              }}
-              className="w-full py-2.5 rounded-2xl bg-[#4E7A56] text-white font-extrabold"
-            >
-              {t('確認進入', 'Unlock')}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showDailyComplete && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border-2 border-[#F4B841] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
-            <div className="text-6xl">🎉🎁</div>
-            <h3 className="text-2xl font-black text-[#4E7A56]">
-              {t('完成今日 10 題挑戰！', 'Daily 10 Complete!')}
-            </h3>
-            <p className="text-sm font-bold text-[#7C6A58]">
-              {t('你獲得咗 1 個森林扭蛋幣！快啲去抽新衫仔啦！', 'You won 1 Gacha Coin! Go spin for a new outfit!')}
-            </p>
-            <button
-              onClick={() => {
-                setShowDailyComplete(false);
-                setGachaResult(null);
-                setView('gacha');
-              }}
-              className="w-full py-3 rounded-2xl bg-[#F4B841] text-[#4A3B2C] font-black text-base shadow-md"
-            >
-              🪙 {t('即刻去扭蛋機！', 'Go to Gacha Machine!')}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showPracticeMilestone && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border-2 border-[#4E7A56] p-7 max-w-sm w-full text-center space-y-4 shadow-xl">
-            <div className="text-6xl">🌟🎉</div>
-            <h3 className="text-2xl font-black text-[#4E7A56]">
-              {t(`好叻呀！已經完成 ${practiceScore} 題！`, `Awesome! ${practiceScore} Questions Done!`)}
-            </h3>
-            <p className="text-sm font-bold text-[#7C6A58]">
-              {t('你想繼續玩多 10 題，定係返去首頁揀其他遊戲？', 'Want to keep playing or go back to the home screen?')}
-            </p>
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                onClick={() => {
-                  if (save.profile.soundEnabled) soundFX.playClick();
-                  setShowPracticeMilestone(false);
-                  const nextQ = generateSingleQuestion(
-                    practiceScore + 1,
-                    save.profile.ageTier,
-                    save.profile.enabledOps,
-                    practiceWidget
-                  );
-                  setPracticeQ(nextQ);
-                  speak(lang === 'zh-HK' ? nextQ.promptZh : nextQ.promptEn);
-                }}
-                className="py-3 rounded-2xl bg-[#4E7A56] hover:bg-[#3F6646] text-white font-black text-sm shadow-md"
-              >
-                {t('繼續遊戲', 'Continue')}
-              </button>
-              <button
-                onClick={() => {
-                  if (save.profile.soundEnabled) soundFX.playClick();
-                  setShowPracticeMilestone(false);
-                  setView('home');
-                }}
-                className="py-3 rounded-2xl bg-[#FAF7F0] border-2 border-[#E6DFD1] hover:border-[#4E7A56] text-[#4A3B2C] font-black text-sm"
-              >
-                {t('回到首頁', 'Back Home')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showRestModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border-2 border-[#C8DEC9] p-7 max-w-sm w-full text-center shadow-xl">
-            <div className="text-5xl mb-3">🌿👀</div>
-            <h3 className="text-xl font-extrabold text-[#4E7A56] mb-2">
-              {t('護眼小休息時間到啦！', 'Time for an Eye Break!')}
-            </h3>
-            <p className="text-sm font-bold text-[#7C6A58] mb-5">
-              {t('望吓遠處綠色植物休息 20 秒，保護精靈大眼睛！', 'Look far away for 20 seconds to rest your eyes!')}
-            </p>
-            <button
-              onClick={() => {
-                setShowRestModal(false);
-                setTimeLeftSec((save.profile.dailyTimeLimitMin || 15) * 60);
-              }}
-              className="w-full py-3 rounded-2xl bg-[#4E7A56] text-white font-extrabold"
-            >
-              {t('休息完畢，繼續玩！', 'Refreshed! Continue')}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showVoiceModal && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border-2 border-[#E6DFD1] p-6 max-w-md w-full shadow-xl">
-            <div className="flex justify-between items-center mb-3">
-              <h3 className="font-extrabold text-lg text-[#4A3B2C] flex items-center gap-2">
-                <Mic className="w-5 h-5 text-[#4E7A56]" />
-                {t('揀選廣東話聲線（女聲優先）', 'Choose Cantonese Voice')}
-              </h3>
-              <button
-                onClick={() => setShowVoiceModal(false)}
-                className="p-1 rounded-full hover:bg-[#FAF7F0]"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {cantoneseVoices.length > 0 ? (
-              <>
-                <p className="text-xs font-bold text-[#7C6A58] mb-3">
-                  {t(
-                    '已偵測到你部機支援嘅廣東話聲線，撳一下即可揀選並試聽：',
-                    'Detected Cantonese voices on this device. Tap to select & preview:'
-                  )}
-                </p>
-                <div className="space-y-2 max-h-60 overflow-y-auto pr-1 mb-4">
-                  {cantoneseVoices.map((v, idx) => {
-                    const isSelected = activeCantoneseVoice?.voiceURI === v.voiceURI;
-                    const isNaturalFemale =
-                      /hiugaai|hiumaan|sin-?ji|google|natural|neural|tracy|曉佳|曉曼|善怡/i.test(
-                        v.name
-                      );
-                    return (
-                      <button
-                        key={v.voiceURI}
-                        onClick={() => {
-                          setSave((prev) => ({
-                            ...prev,
-                            profile: { ...prev.profile, selectedVoiceURI: v.voiceURI },
-                          }));
-                          speak(
-                            '哈囉！歡迎嚟到森林數數樂！今日我哋一齊玩數學抽扭蛋啦！',
-                            true,
-                            v.voiceURI
-                          );
-                        }}
-                        className={`w-full text-left px-4 py-3 rounded-2xl border-2 flex items-center justify-between gap-2 transition ${
-                          isSelected
-                            ? 'bg-[#EBF5ED] border-[#4E7A56] text-[#4E7A56]'
-                            : 'bg-[#FAF7F0] border-[#E6DFD1] hover:border-[#4E7A56]/50'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="font-extrabold text-sm truncate">{v.name}</div>
-                          <div className="text-[11px] font-bold text-[#8E7F6F]">
-                            {v.lang}
-                            {isNaturalFemale ? ' • ✨ 推薦自然女聲' : idx === 0 ? ' • 預設' : ''}
-                          </div>
-                        </div>
-                        <Volume2 className="w-4 h-4 shrink-0 text-[#4E7A56]" />
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            ) : (
-              <div className="bg-[#FFF8E6] border-2 border-[#F0DCA8] rounded-2xl p-4 mb-4 text-xs font-bold text-[#8A6216] space-y-2 leading-relaxed">
-                <p className="text-sm font-extrabold">
-                  ⚠️ 呢個瀏覽器暫時未偵測到「廣東話（zh-HK）」語音包，所以系統先會自動跌落去講普通話！
-                </p>
-                <p>想即刻聽到超自然嘅廣東話女聲，有 2 個最簡單方法：</p>
-                <ul className="list-disc pl-4 space-y-1">
-                  <li>
-                    <strong>電腦用 Microsoft Edge 瀏覽器</strong>：免費內建真人級廣東話女聲（<strong>HiuGaai 曉佳</strong> / <strong>HiuMaan 曉曼</strong>），唔使安裝任何嘢！
-                  </li>
-                  <li>
-                    <strong>iPad / iPhone / Mac 用 Safari</strong>：內建香港廣東話女聲（<strong>Sinji 善怡</strong>）。
-                  </li>
-                </ul>
-              </div>
-            )}
-
-            <div className="flex gap-2">
-              <button
-                onClick={() =>
-                  speak('哈囉！歡迎嚟到森林數數樂！好叻呀！答啱晒！', true)
-                }
-                className="flex-1 py-2.5 rounded-xl bg-[#4E7A56] text-white font-extrabold text-sm hover:bg-[#3F6646] flex items-center justify-center gap-1.5"
-              >
-                <Volume2 className="w-4 h-4" />
-                {t('試聽目前聲線', 'Test Current Voice')}
-              </button>
-              <button
-                onClick={() => setShowVoiceModal(false)}
-                className="px-5 py-2.5 rounded-xl bg-[#FAF7F0] border-2 border-[#E6DFD1] font-extrabold text-sm"
-              >
-                {t('完成', 'Done')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
